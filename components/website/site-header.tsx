@@ -60,11 +60,11 @@ export function SiteHeader(props: { brandName: string; logoUrl: string; logoText
             // eslint-disable-next-line @next/next/no-img-element
             <img src={props.logoUrl} alt="" className="h-9 w-auto md:h-10" />
           ) : (
-            <span className="truncate font-display text-[1.5rem] leading-none tracking-[-0.01em] sm:text-[1.65rem] md:text-[1.85rem]">{mark}</span>
+            <span className="font-display text-[1.08rem] leading-[1.15] tracking-[-0.01em] sm:text-[1.3rem] xl:text-[1.4rem]">{mark}</span>
           )}
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-8">
             {props.links.map((l) => (
               <li key={l.href}>
@@ -89,7 +89,7 @@ export function SiteHeader(props: { brandName: string; logoUrl: string; logoText
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex size-11 items-center justify-center lg:hidden"
+            className="inline-flex size-11 items-center justify-center xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -110,7 +110,7 @@ export function SiteHeader(props: { brandName: string; logoUrl: string; logoText
         aria-modal="true"
         aria-label="Menu"
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto bg-[var(--paper)] md:top-[84px] lg:hidden"
+        className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto bg-[var(--paper)] md:top-[84px] xl:hidden"
       >
         <nav aria-label="Mobile" className="site-container flex min-h-full flex-col pb-10 pt-6">
           <ul className="flex-1 divide-y divide-[var(--line)] border-y border-[var(--line)]">
