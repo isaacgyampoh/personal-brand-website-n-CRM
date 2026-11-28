@@ -6,7 +6,10 @@ import { EnquiryForm } from "@/components/website/enquiry-form";
 import { SocialLinks } from "@/components/website/social-links";
 import { EmailLink, EmailText } from "@/components/shared/email-text";
 
-export const metadata: Metadata = { title: "Contact", alternates: { canonical: "/contact" } };
+export async function generateMetadata(): Promise<Metadata> {
+  const n = (await getPublicSettings()).brand.name;
+  return { title: "Contact", description: `Contact ${n} about LinkedIn coaching, corporate training, speaking and partnerships.`, alternates: { canonical: "/contact" } };
+}
 
 const TYPES = [
   { key: "contact", label: "General enquiry" },

@@ -4,6 +4,7 @@ import { getPublicSettings } from "@/lib/cache";
 import { getPublishedPage } from "@/features/website/application/public-queries";
 import { RenderBlocks } from "@/components/website/blocks";
 import type { PageData, PageSeo } from "@/features/website-builder/domain/blocks";
+import { personJsonLd, shareImage } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [page, s] = await Promise.all([getPublishedPage("home"), getPublicSettings()]);
@@ -12,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { absolute: seo.title || s.seo.defaultTitle || s.brand.name },
     description: seo.description || s.seo.defaultDescription || s.brand.tagline || undefined,
     alternates: { canonical: "/" },
-    openGraph: { images: seo.ogImageUrl || s.seo.ogImageUrl || undefined },
+    openGraph: { images: shareImage(seo.ogImageUrl || s.seo.ogImageUrl) },
   };
 }
 
@@ -33,18 +34,7 @@ export default async function HomePage() {
       </section>
     );
   }
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: s.profile.fullName || s.brand.name,
-    alternateName: s.profile.fullName && s.profile.fullName !== s.brand.name ? s.brand.name : undefined,
-    jobTitle: s.brand.professionalTitle || undefined,
-    knowsAbout: s.profile.expertise ? s.profile.expertise.split("\n").map((x) => x.trim()).filter(Boolean) : undefined,
-    description: s.brand.shortBio || s.brand.tagline || undefined,
-    url: process.env.APP_URL,
-    image: s.brand.portraitUrl || undefined,
-    sameAs: Object.values(s.social).filter(Boolean),
-  };
+  const jsonLd = personJsonLd(s);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />

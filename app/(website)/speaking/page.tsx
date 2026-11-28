@@ -1,3 +1,4 @@
+import { getPublicSettings } from "@/lib/cache";
 import type { Metadata } from "next";
 import { getPublicAppearances, getPublishedPage, getSpeakingTopics } from "@/features/website/application/public-queries";
 import { RenderBlocks } from "@/components/website/blocks";
@@ -5,7 +6,10 @@ import { PageHeader } from "@/components/website/page-header";
 import { EnquiryForm } from "@/components/website/enquiry-form";
 import type { PageData } from "@/features/website-builder/domain/blocks";
 
-export const metadata: Metadata = { title: "Speaking", alternates: { canonical: "/speaking" } };
+export async function generateMetadata(): Promise<Metadata> {
+  const n = (await getPublicSettings()).brand.name;
+  return { title: "Speaking", description: `Invite ${n} to speak or train on LinkedIn visibility, personal branding and digital presence for universities, businesses and professional communities.`, alternates: { canonical: "/speaking" } };
+}
 
 export default async function SpeakingPage() {
   const [page, topics, appearances] = await Promise.all([getPublishedPage("speaking"), getSpeakingTopics(), getPublicAppearances()]);

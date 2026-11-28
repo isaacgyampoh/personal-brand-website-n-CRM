@@ -41,6 +41,8 @@ export default async function DesignPage() {
           { name: "ogImageUrl", label: "Default social share image (1200×630)", type: "image" },
           { name: "xHandle", label: "X / Twitter handle", type: "text" },
           { name: "indexable", label: "Allow search engines to index the site (enable at launch)", type: "checkbox" },
+          { name: "googleVerification", label: "Google Search Console verification code", type: "text", hint: "Search Console → Add property → URL prefix → HTML tag: paste only the code inside content=\"…\"." },
+          { name: "bingVerification", label: "Bing Webmaster verification code (optional)", type: "text" },
         ]} />
       </Panel>
     </div>

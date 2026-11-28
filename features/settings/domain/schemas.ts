@@ -88,6 +88,9 @@ export const settingSchemas = {
     ogImageUrl: url.default(""),
     xHandle: z.string().max(30).default(""),
     indexable: z.boolean().default(false),
+    /** Search Console / Bing Webmaster "HTML tag" verification codes (the content="…" value only). */
+    googleVerification: z.string().trim().max(100).regex(/^[A-Za-z0-9_-]*$/, "Paste only the code inside content=\"…\"").default(""),
+    bingVerification: z.string().trim().max(100).regex(/^[A-Za-z0-9_-]*$/, "Paste only the code inside content=\"…\"").default(""),
   }),
   navigation: z.object({
     header: z.array(link).max(8).default([

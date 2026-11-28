@@ -1,10 +1,14 @@
+import { getPublicSettings } from "@/lib/cache";
 import type { Metadata } from "next";
 import { getPublicEvents } from "@/features/website/application/public-queries";
 import { PageHeader, EmptyState } from "@/components/website/page-header";
 import { EventCard } from "@/components/website/cards";
 import { NewsletterForm } from "@/components/website/newsletter-form";
 
-export const metadata: Metadata = { title: "Masterclasses & events", alternates: { canonical: "/masterclasses" } };
+export async function generateMetadata(): Promise<Metadata> {
+  const n = (await getPublicSettings()).brand.name;
+  return { title: "Masterclasses & events", description: `Live LinkedIn masterclasses, workshops and programmes with ${n} — practical sessions to build a visible, credible professional brand.`, alternates: { canonical: "/masterclasses" } };
+}
 
 export default async function MasterclassesPage() {
   const events = await getPublicEvents();

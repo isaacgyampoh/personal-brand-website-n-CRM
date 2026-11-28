@@ -1,10 +1,14 @@
+import { getPublicSettings } from "@/lib/cache";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPublicServices } from "@/features/website/application/public-queries";
 import { PageHeader, EmptyState } from "@/components/website/page-header";
 import { priceLabel } from "@/components/website/cards";
 
-export const metadata: Metadata = { title: "Services", alternates: { canonical: "/services" } };
+export async function generateMetadata(): Promise<Metadata> {
+  const n = (await getPublicSettings()).brand.name;
+  return { title: "Services", description: `LinkedIn profile optimisation, visibility coaching, personal branding and corporate LinkedIn training with ${n}.`, alternates: { canonical: "/services" } };
+}
 
 export default async function ServicesPage() {
   const services = await getPublicServices();

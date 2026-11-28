@@ -7,6 +7,7 @@ import { getPublicSettings } from "@/lib/cache";
 import { PageHeader } from "@/components/website/page-header";
 import { EmailLink } from "@/components/shared/email-text";
 import type { PageData, PageSeo } from "@/features/website-builder/domain/blocks";
+import { personJsonLd, shareImage } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string[] }> };
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Fall back to the site description so every page has one (search snippets, link previews).
     description: seo.description || site.seo.defaultDescription || site.brand.shortBio || undefined,
     alternates: { canonical: seo.canonical || `/${slug}` },
-    openGraph: { images: seo.ogImageUrl || undefined },
+    openGraph: { images: shareImage(seo.ogImageUrl) },
     robots: seo.noindex ? { index: false } : undefined,
   };
 }
@@ -52,8 +53,10 @@ export default async function CmsPage({ params }: Props) {
   }
   const content = page.published_content as PageData;
   const startsWithHero = content.content[0]?.type === "Hero";
+  const site = slug === "about" ? await getPublicSettings() : null;
   return (
     <>
+      {site && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...personJsonLd(site), "@context": "https://schema.org" }).replace(/</g, "\\u003c") }} />}
       {!startsWithHero && <PageHeader eyebrow={page.kind === "legal" ? "Legal" : undefined} title={page.title} />}
       {page.kind === "legal" && page.requires_legal_review && (
         <div className="site-container">

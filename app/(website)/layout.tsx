@@ -2,6 +2,7 @@ import { themeCss as themeCssFor } from "@/lib/theme";
 import "../site.css";
 import type { Metadata } from "next";
 import { getPublicSettings } from "@/lib/cache";
+import { shareImage } from "@/lib/seo";
 import { SiteHeader } from "@/components/website/site-header";
 import { SiteFooter } from "@/components/website/site-footer";
 import { AnnouncementBar } from "@/components/website/announcement-bar";
@@ -14,7 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: s.seo.defaultTitle || s.brand.name, template: s.seo.titleTemplate.includes("%s") ? s.seo.titleTemplate : `%s | ${s.brand.name}` },
     description: s.seo.defaultDescription || s.brand.tagline || undefined,
-    openGraph: { siteName: s.brand.name, type: "website", images: s.seo.ogImageUrl ? [s.seo.ogImageUrl] : undefined },
+    openGraph: { siteName: s.brand.name, type: "website", images: s.seo.ogImageUrl ? [shareImage(s.seo.ogImageUrl)!] : undefined },
+    verification: { google: s.seo.googleVerification || undefined, other: s.seo.bingVerification ? { "msvalidate.01": s.seo.bingVerification } : undefined },
     twitter: { card: "summary_large_image", site: s.seo.xHandle || undefined },
     robots: index ? { index: true, follow: true } : { index: false, follow: false },
     ...(s.brand.faviconUrl ? { icons: { icon: s.brand.faviconUrl, apple: s.brand.faviconUrl } } : {}),
