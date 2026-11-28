@@ -1,3 +1,4 @@
+import { shareImage } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const e = await getPublicEvent((await params).slug);
   if (!e) return { robots: { index: false } };
   const image = e.flyerUrl ?? e.coverUrl;
-  const abs = image ? new URL(image, process.env.APP_URL).toString() : undefined;
+  const abs = image ? new URL(shareImage(image)!, process.env.APP_URL).toString() : undefined; // JPEG for LinkedIn previews
   return {
     title: e.seo.title || e.title,
     description: e.seo.description || e.summary,

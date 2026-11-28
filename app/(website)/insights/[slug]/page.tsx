@@ -1,3 +1,4 @@
+import { shareImage } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: a.seo.title || a.title,
     description: a.seo.description || a.excerpt,
     alternates: { canonical: `/insights/${a.slug}` },
-    openGraph: { type: "article", publishedTime: a.publishedAt, images: a.coverUrl ? [a.coverUrl] : undefined, title: a.title, description: a.excerpt },
+    openGraph: { type: "article", publishedTime: a.publishedAt, images: a.coverUrl ? [shareImage(a.coverUrl)!] : undefined, title: a.title, description: a.excerpt },
   };
 }
 
