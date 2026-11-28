@@ -173,7 +173,7 @@ export async function setEventPopup(eventId: string, on: boolean, actorId: strin
   const e = await db.one<{ title: string }>("select title from events where id = $1", [eventId]);
   if (!e) throw new UserError("Event not found.");
   const row = await db.one<{ id: string }>(
-    `insert into site_popups (name, kind, event_id, layout, status, priority, created_by) values ($1, 'event', $2, 'countdown', 'active', 10, $3) returning id`,
+    `insert into site_popups (name, kind, event_id, layout, status, priority, delay_seconds, dismiss_days, created_by) values ($1, 'event', $2, 'countdown', 'active', 10, 3, 0, $3) returning id`,
     [`${e.title} — registration`.slice(0, 120), eventId, actorId]);
   await audit({ actorId, action: "popup.create", entityType: "popup", entityId: row!.id, data: { eventId } });
   return row!.id;

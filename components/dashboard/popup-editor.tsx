@@ -114,11 +114,11 @@ export function PopupEditor({ initial, events, theme }: {
             <Field label="Delay after the page opens (seconds)" name="delaySeconds" type="number" min={0} max={120} defaultValue={initial.delaySeconds} />
             <Field label="Priority (higher wins)" name="priority" type="number" min={-100} max={100} defaultValue={initial.priority} hint="Only one pop-up shows at a time." />
             <Select label="How often" name="frequency" defaultValue={initial.frequency} className="sm:col-span-2" options={[
-              ["dismiss_period", "Once per visit, then pause after it is closed"],
-              ["session", "Once per visit"],
+              ["dismiss_period", "Once per visit (a new visit starts after 30 minutes away)"],
+              ["session", "Once per visit, ignoring the days below"],
               ["every_page", "On every page until it is closed"],
             ]} />
-            <Field label="After closing, hide for (days)" name="dismissDays" type="number" min={0} max={365} defaultValue={initial.dismissDays} />
+            <Field label="After closing, hide for (days)" name="dismissDays" type="number" min={0} max={365} defaultValue={initial.dismissDays} hint="0 = show again on their next visit" />
             <Field label="Start showing (optional)" name="startsAt" type="datetime-local" defaultValue={initial.startsAt} />
             <Field label="Stop showing (optional)" name="endsAt" type="datetime-local" defaultValue={initial.endsAt} />
           </fieldset>

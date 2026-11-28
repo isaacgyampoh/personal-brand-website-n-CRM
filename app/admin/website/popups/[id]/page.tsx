@@ -46,7 +46,7 @@ export default async function PopupPage({ params, searchParams }: { params: Prom
     frequency: row.frequency, dismissDays: String(row.dismiss_days), priority: String(row.priority), startsAt: toLocalInput(row.starts_at, tz), endsAt: toLocalInput(row.ends_at, tz),
   } : {
     id: "", name: "", kind, eventId: "", layout: "editorial", eyebrow: "", heading: "", body: "", buttonText: "", destination: "", imageMediaId: "",
-    accent: "", background: "", text: "", pages: "all", pagePaths: "", devices: "all", delaySeconds: "5", frequency: "dismiss_period", dismissDays: "7",
+    accent: "", background: "", text: "", pages: "all", pagePaths: "", devices: "all", delaySeconds: "3", frequency: "dismiss_period", dismissDays: "1",
     priority: "0", startsAt: "", endsAt: "", ...d,
   } as PopupFormValues;
 

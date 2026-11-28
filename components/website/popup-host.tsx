@@ -9,21 +9,33 @@ import type { PublicPopup } from "@/features/popups/domain/popups";
 const PopupView = dynamic(() => import("./popup-view").then((m) => m.PopupView), { ssr: false });
 
 const DAY = 86_400_000;
+/** A visit ends after 30 minutes without a page view (phones keep tabs open for days, so tabs can't define a visit). */
+const VISIT_GAP = 30 * 60_000;
 const store = {
   get(k: string) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k: string, v: string) { try { localStorage.setItem(k, v); } catch {} },
-  sget(k: string) { try { return sessionStorage.getItem(k); } catch { return null; } },
-  sset(k: string, v: string) { try { sessionStorage.setItem(k, v); } catch {} },
 };
 
+/** Current visit id (stored in the browser only): a new one starts after 30 minutes of inactivity. */
+function currentVisit(): string {
+  const now = Date.now();
+  const last = Number(store.get("pp:last") ?? 0);
+  let visit = store.get("pp:visit");
+  if (!visit || now - last > VISIT_GAP) { visit = String(now); store.set("pp:visit", visit); }
+  store.set("pp:last", String(now));
+  return visit;
+}
+
 /** Frequency rules, applied in the browser (no tracking cookie). */
-function allowed(p: PublicPopup, isMobile: boolean): boolean {
+function allowed(p: PublicPopup, isMobile: boolean, visit: string): boolean {
   if (p.devices === "mobile" && !isMobile) return false;
   if (p.devices === "desktop" && isMobile) return false;
-  if (store.sget(`pp:closed:${p.id}`)) return false; // dismissed or clicked in this visit
-  const closedAt = Number(store.get(`pp:closed:${p.id}`) ?? 0);
-  if (closedAt && Date.now() - closedAt < p.dismissDays * DAY) return false;
-  if (p.frequency !== "every_page" && store.sget(`pp:seen:${p.id}`)) return false; // once per visit
+  // Closed (or its button used) in this visit → not again this visit; and for the chosen number of days.
+  const closed = (store.get(`pp:closed:${p.id}`) ?? "").split("|");
+  if (closed[0] === visit) return false;
+  if (p.frequency !== "session" && closed[1] && Date.now() - Number(closed[1]) < p.dismissDays * DAY) return false;
+  // "Once per visit" / "once per visit, pause after closing": shown already in this visit → not again.
+  if (p.frequency !== "every_page" && store.get(`pp:seen:${p.id}`) === visit) return false;
   return true;
 }
 
@@ -54,14 +66,15 @@ export function PopupHost() {
         if (!res.ok || cancelled) return;
         const { popups } = (await res.json()) as { popups: PublicPopup[] };
         const isMobile = window.matchMedia("(max-width: 767px)").matches;
-        const pick = popups.find((p) => allowed(p, isMobile));
+        const visit = currentVisit();
+        const pick = popups.find((p) => allowed(p, isMobile, visit));
         if (!pick || cancelled) return;
         const wait = Math.max(0, pick.delaySeconds * 1000 - (Date.now() - started));
         timer = setTimeout(() => {
           // Never stack on another open dialog (e.g. the mobile menu). Hidden dialogs in the DOM don't count.
           const openDialog = Array.from(document.querySelectorAll<HTMLElement>("[role=dialog][aria-modal=true]")).some((el) => !el.hidden && el.getClientRects().length > 0);
           if (cancelled || openDialog) return;
-          store.sset(`pp:seen:${pick.id}`, "1");
+          store.set(`pp:seen:${pick.id}`, store.get("pp:visit") ?? "");
           setActive(pick);
           track(pick.id, "impression", path);
         }, wait);
@@ -76,8 +89,7 @@ export function PopupHost() {
   const close = useCallback((reason: "dismiss" | "expired") => {
     setActive((p) => {
       if (p && reason === "dismiss") {
-        store.sset(`pp:closed:${p.id}`, "1");
-        store.set(`pp:closed:${p.id}`, String(Date.now()));
+        store.set(`pp:closed:${p.id}`, `${store.get("pp:visit") ?? ""}|${Date.now()}`);
         track(p.id, "dismiss", path);
       }
       return null;
@@ -86,8 +98,7 @@ export function PopupHost() {
 
   const cta = useCallback(() => {
     if (!active) return;
-    store.sset(`pp:closed:${active.id}`, "1");
-    store.set(`pp:closed:${active.id}`, String(Date.now()));
+    store.set(`pp:closed:${active.id}`, `${store.get("pp:visit") ?? ""}|${Date.now()}`);
     track(active.id, "click", path);
     if (active.kind !== "newsletter") setActive(null);
   }, [active, path]);
