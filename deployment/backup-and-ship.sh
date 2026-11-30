@@ -6,12 +6,13 @@
 # Secrets: deployment/.env.production (app) + deployment/.env.backup (backup-only), both chmod 600.
 set -uo pipefail
 cd "$(dirname "$0")"
+. ./dc.sh
 set -a; [ -f ./.env ] && . ./.env; . "${BACKUP_ENV_FILE:-.env.backup}"; set +a   # stack name, backup dir, passphrase
 LOG="${BACKUP_LOG:-/var/log/brand-backup.log}"
 REMOTE_KEEP_DAYS="${REMOTE_KEEP_DAYS:-35}"
 exec >>"$LOG" 2>&1
 echo "=== $(date -u +%FT%TZ) backup start"
-run() { docker compose --profile tools run --rm -T tools "$@"; }
+run() { dc run --rm -T tools "$@"; }
 
 fail() {
   echo "FAILED: $1"
@@ -24,7 +25,7 @@ fail() {
 run scripts/backup.sh /backups || fail "backup step failed"
 # Media stored on this server (uploads before R2 was connected, generated files) — encrypted archive.
 MEDIA="media-$(date -u +%Y%m%dT%H%M%SZ).tgz.enc"
-docker compose run --rm -T --no-deps --entrypoint sh web -c 'tar -czf - -C /app/.data storage' \
+dc run --rm -T --no-deps --entrypoint sh web -c 'tar -czf - -C /app/.data storage' \
   | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:BACKUP_PASSPHRASE -out "${BACKUP_DIR:-/var/backups/brand-platform}/$MEDIA" || fail "media archive failed"
 chmod 644 "${BACKUP_DIR:-/var/backups/brand-platform}/$MEDIA"
 ls -1t "${BACKUP_DIR:-/var/backups/brand-platform}"/media-*.tgz.enc 2>/dev/null | tail -n +8 | xargs -r rm -f
