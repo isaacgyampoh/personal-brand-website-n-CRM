@@ -101,9 +101,9 @@ export function PopupEditor({ initial, events, theme }: {
 
           <fieldset className="grid gap-3 rounded-xl border p-4 sm:grid-cols-3">
             <legend className="px-1 text-sm font-semibold">Colours <span className="font-normal text-muted-foreground">(empty = your brand colours)</span></legend>
-            <Field label="Button colour" name="accent" defaultValue={initial.accent} placeholder="#8c2350" pattern="#[0-9a-fA-F]{6}" />
-            <Field label="Background" name="background" defaultValue={initial.background} placeholder="#fbf8f4" pattern="#[0-9a-fA-F]{6}" />
-            <Field label="Text" name="text" defaultValue={initial.text} placeholder="#1d1a17" pattern="#[0-9a-fA-F]{6}" />
+            <Field label="Button colour" name="accent" defaultValue={initial.accent} placeholder="#7f3d0e" pattern="#[0-9a-fA-F]{6}" />
+            <Field label="Background" name="background" defaultValue={initial.background} placeholder="#ffffff" pattern="#[0-9a-fA-F]{6}" />
+            <Field label="Text" name="text" defaultValue={initial.text} placeholder="#432102" pattern="#[0-9a-fA-F]{6}" />
           </fieldset>
 
           <fieldset className="grid gap-3 rounded-xl border p-4 sm:grid-cols-2">

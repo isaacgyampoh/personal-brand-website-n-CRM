@@ -30,17 +30,17 @@ export const settingSchemas = {
     achievements: z.string().trim().max(4000).default(""),
   }),
   theme: z.object({
-    ink: hex.default("#1f1418"),
+    ink: hex.default("#432102"),
     paper: hex.default("#ffffff"),
     /** Alternate section background (soft tint). */
-    surface: hex.default("#f8eef0"),
-    accent: hex.default("#8c2350"),
+    surface: hex.default("#fbf3e4"),
+    accent: hex.default("#7f3d0e"),
     accentInk: hex.default("#ffffff"),
-    muted: hex.default("#6b5a60"),
+    muted: hex.default("#6e5440"),
     /** Background of dark feature sections, the hero and the footer. */
-    deep: hex.default("#3a1526"),
+    deep: hex.default("#522607"),
     /** Small details on dark sections (labels, numbers). */
-    highlight: hex.default("#d4a66a"),
+    highlight: hex.default("#f3aa14"),
     fontPair: z.enum(["signature", "editorial", "classic", "modern", "system"]).default("signature"),
     corners: z.enum(["square", "soft"]).default("square"),
   }),

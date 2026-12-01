@@ -234,7 +234,7 @@ export function Stats(p: BlockProps<"Stats">) {
         <SectionHead eyebrow={p.eyebrow} heading={p.heading} align="left" />
         <dl className={`grid grid-cols-2 gap-x-6 gap-y-8 md:gap-x-8 md:gap-y-10 [&>div:last-child:nth-child(odd)]:col-span-2 ${items.length === 3 ? "lg:grid-cols-3 lg:[&>div:last-child:nth-child(odd)]:col-span-1" : "lg:grid-cols-4"}`}>
           {items.map((i, n) => (
-            <div key={n} className="reveal border-t-2 border-[var(--brand-accent)] pt-6 [.tone-ink_&]:border-[var(--highlight)]">
+            <div key={n} className="reveal border-t-[3px] border-[var(--highlight)] pt-6">
               <dt className="sr-only">{i.label}</dt>
               <dd className="font-display text-[clamp(2.3rem,5.4vw,4.2rem)] leading-none tracking-[-0.03em] text-[var(--brand-accent)] [.tone-ink_&]:text-[var(--highlight)]">{i.value}</dd>
               <dd className="mt-4 text-sm font-semibold">{i.label}</dd>

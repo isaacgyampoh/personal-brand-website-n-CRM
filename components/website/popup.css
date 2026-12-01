@@ -4,9 +4,9 @@
    frames (desktop / mobile) render exactly like the live site. */
 
 .pp-root {
-  --pp-a: var(--pp-accent, var(--brand-accent, #8c2350));
-  --pp-bg: var(--pp-background, var(--paper, #fbf8f4));
-  --pp-fg: var(--pp-text, var(--ink, #1d1a17));
+  --pp-a: var(--pp-accent, var(--brand-accent, #7f3d0e));
+  --pp-bg: var(--pp-background, var(--paper, #ffffff));
+  --pp-fg: var(--pp-text, var(--ink, #432102));
   --pp-muted: color-mix(in oklab, var(--pp-fg) 62%, var(--pp-bg));
   --pp-line: color-mix(in oklab, var(--pp-fg) 14%, var(--pp-bg));
   --pp-a-ink: var(--brand-accent-ink, #fff);

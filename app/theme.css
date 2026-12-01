@@ -142,14 +142,14 @@
    injected as CSS variables (lib/theme.ts). Nothing here hard-codes a brand.
    ========================================================================== */
 :root {
-  --ink: #1f1418;
+  --ink: #432102;
   --paper: #ffffff;
-  --surface: #f8eef0;
-  --brand-accent: #8c2350;
+  --surface: #fbf3e4;
+  --brand-accent: #7f3d0e;
   --brand-accent-ink: #ffffff;
-  --muted-ink: #6b5a60;
-  --deep: #3a1526;
-  --highlight: #d4a66a;
+  --muted-ink: #6e5440;
+  --deep: #522607;
+  --highlight: #f3aa14;
   --line: color-mix(in oklab, var(--ink) 12%, transparent);
   --site-radius: 6px;
   --display-scale: 1;
@@ -236,17 +236,18 @@
 .tone-ink .eyebrow { color: var(--highlight); }
 .tone-ink .display-xl em, .tone-ink .display-lg em, .tone-ink .display-md em, .tone-ink .display-sm em { color: var(--highlight); }
 .tone-ink .lede { color: color-mix(in oklab, #fff 84%, var(--deep)); }
-.tone-ink .btn-primary { background: #fff; color: var(--deep); }
-.tone-ink .btn-primary:hover { background: var(--highlight); color: var(--deep); box-shadow: none; }
+.tone-ink .btn-primary { background: var(--highlight); color: var(--deep); }
+.tone-ink .btn-primary:hover { background: color-mix(in oklab, var(--highlight) 82%, #fff); color: var(--deep); box-shadow: none; }
 .tone-ink .btn-accent { background: var(--brand-accent); color: var(--brand-accent-ink); }
 .tone-ink .btn-link { color: #fff; }
 .tone-ink .btn-outline:hover { background: #fff; color: var(--deep); border-color: #fff; }
 .tone-ink .card-frame { background: color-mix(in oklab, #fff 6%, var(--deep)); border-color: var(--line); }
 .tone-accent { background: var(--brand-accent); color: var(--brand-accent-ink); --muted-ink: color-mix(in oklab, var(--brand-accent-ink) 78%, var(--brand-accent)); --line: color-mix(in oklab, var(--brand-accent-ink) 25%, transparent); }
-.tone-accent .eyebrow { color: color-mix(in oklab, var(--brand-accent-ink) 80%, var(--brand-accent)); }
+.tone-accent .eyebrow { color: var(--highlight); }
+.tone-accent .display-xl em, .tone-accent .display-lg em { color: var(--highlight); }
 .tone-accent .display-xl em, .tone-accent .display-lg em, .tone-accent .display-md em { color: inherit; }
-.tone-accent .btn-primary, .tone-accent .btn-accent { background: var(--brand-accent-ink); color: var(--brand-accent); }
-.tone-accent .btn-primary:hover, .tone-accent .btn-accent:hover { background: var(--deep); color: #fff; box-shadow: none; }
+.tone-accent .btn-primary, .tone-accent .btn-accent { background: var(--highlight); color: var(--deep); }
+.tone-accent .btn-primary:hover, .tone-accent .btn-accent:hover { background: color-mix(in oklab, var(--highlight) 82%, #fff); color: var(--deep); box-shadow: none; }
 .tone-accent .btn-link { color: inherit; }
 .tone-accent .lede { color: inherit; opacity: .92; }
 

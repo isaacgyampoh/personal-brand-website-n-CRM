@@ -21,7 +21,7 @@ export const POPUP_LAYOUTS = [
 export type PopupKind = (typeof POPUP_KINDS)[number][0];
 export type PopupLayout = (typeof POPUP_LAYOUTS)[number][0];
 
-const hex = z.union([z.literal(""), z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a colour like #8c2350")]);
+const hex = z.union([z.literal(""), z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a colour like #7f3d0e")]);
 const dest = z.string().trim().max(500).refine((v) => v === "" || /^\/(?!\/)/.test(v) || /^https:\/\/[^\s]+$/.test(v), "Use a page on this site (starting with /) or a full https:// link");
 
 /** Studio form input. Dates arrive already converted to Date by the action. */

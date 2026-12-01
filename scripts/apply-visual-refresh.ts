@@ -15,8 +15,8 @@ import { requestRevalidation } from "@/features/automation/application/scheduled
 type Block = { type: string; props: Record<string, unknown> };
 
 const THEME = {
-  ink: "#1f1418", paper: "#ffffff", surface: "#f8eef0", accent: "#8c2350", accentInk: "#ffffff",
-  muted: "#6b5a60", deep: "#3a1526", highlight: "#d4a66a", fontPair: "signature", corners: "soft",
+  ink: "#432102", paper: "#ffffff", surface: "#fbf3e4", accent: "#7f3d0e", accentInk: "#ffffff",
+  muted: "#6e5440", deep: "#522607", highlight: "#f3aa14", fontPair: "system", corners: "soft",
 } as const;
 
 /** Section tone per block type on the homepage (in order of appearance). */
