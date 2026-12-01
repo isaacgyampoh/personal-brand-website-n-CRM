@@ -34,7 +34,7 @@ export default async function LinksPage() {
         </div>
         <ul className="mt-10 space-y-3">
           {next && (
-            <li><Link href={`/masterclasses/${next.slug}`} className="block rounded-[calc(var(--site-radius)*2)] border border-[var(--brand-accent)] bg-[var(--brand-accent)] px-5 py-4 text-center text-[var(--brand-accent-ink)]"><span className="eyebrow block !text-[inherit] opacity-80">Next masterclass</span><span className="mt-1 block font-semibold">{next.title}</span></Link></li>
+            <li><Link href={`/masterclasses/${next.slug}`} className="block rounded-[calc(var(--site-radius)*2)] border border-[var(--highlight)] bg-[var(--highlight)] px-5 py-4 text-center text-[var(--deep)] transition hover:brightness-105"><span className="eyebrow block !text-[inherit]">Next masterclass</span><span className="mt-1 block font-semibold">{next.title}</span></Link></li>
           )}
           {s.contact.whatsapp && (
             <li><a href={`https://wa.me/${s.contact.whatsapp.replace(/[^\d]/g, "")}`} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-center rounded-[calc(var(--site-radius)*2)] border border-[var(--line)] bg-[var(--surface)] px-5 py-4 text-center font-semibold hover:border-[var(--brand-accent)] hover:text-[var(--brand-accent)]">Chat on WhatsApp</a></li>
