@@ -243,7 +243,7 @@
 .tone-ink .btn-outline:hover { background: #fff; color: var(--deep); border-color: #fff; }
 .tone-ink .card-frame { background: color-mix(in oklab, #fff 6%, var(--deep)); border-color: var(--line); }
 .tone-accent { background: var(--brand-accent); color: var(--brand-accent-ink); --muted-ink: color-mix(in oklab, var(--brand-accent-ink) 78%, var(--brand-accent)); --line: color-mix(in oklab, var(--brand-accent-ink) 25%, transparent); }
-.tone-accent .eyebrow { color: var(--highlight); }
+.tone-accent .eyebrow { color: color-mix(in oklab, var(--highlight) 55%, #fff); } /* small text on the mid brown needs >= 4.5:1 */
 .tone-accent .display-xl em, .tone-accent .display-lg em { color: var(--highlight); }
 .tone-accent .display-xl em, .tone-accent .display-lg em, .tone-accent .display-md em { color: inherit; }
 .tone-accent .btn-primary, .tone-accent .btn-accent { background: var(--highlight); color: var(--deep); }
