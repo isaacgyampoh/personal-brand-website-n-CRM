@@ -21,4 +21,6 @@ export const FONT_PAIRS = {
   editorial: { display: "var(--font-cormorant)", body: "var(--font-manrope)", displayScale: 1.08, displayWeight: 400 },
   classic: { display: "var(--font-playfair)", body: "var(--font-source-sans)", displayScale: 0.92, displayWeight: 400 },
   modern: { display: "var(--font-instrument)", body: "var(--font-inter)", displayScale: 1, displayWeight: 400 },
+  // Built into every device: nothing to download.
+  system: { display: '"Times New Roman", Times, "Liberation Serif", serif', body: 'Verdana, Geneva, "DejaVu Sans", sans-serif', displayScale: 0.95, displayWeight: 400 },
 } as const;

@@ -41,7 +41,7 @@ export const settingSchemas = {
     deep: hex.default("#3a1526"),
     /** Small details on dark sections (labels, numbers). */
     highlight: hex.default("#d4a66a"),
-    fontPair: z.enum(["signature", "editorial", "classic", "modern"]).default("signature"),
+    fontPair: z.enum(["signature", "editorial", "classic", "modern", "system"]).default("signature"),
     corners: z.enum(["square", "soft"]).default("square"),
   }),
   contact: z.object({
