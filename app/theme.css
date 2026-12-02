@@ -238,7 +238,8 @@
 .tone-ink .lede { color: color-mix(in oklab, #fff 84%, var(--deep)); }
 .tone-ink .btn-primary { background: var(--highlight); color: var(--deep); }
 .tone-ink .btn-primary:hover { background: color-mix(in oklab, var(--highlight) 82%, #fff); color: var(--deep); box-shadow: none; }
-.tone-ink .btn-accent { background: var(--brand-accent); color: var(--brand-accent-ink); }
+.tone-ink .btn-accent { background: var(--highlight); color: var(--deep); }
+.tone-ink .btn-accent:hover { background: color-mix(in oklab, var(--highlight) 82%, #fff); color: var(--deep); }
 .tone-ink .btn-link { color: #fff; }
 .tone-ink .btn-outline:hover { background: #fff; color: var(--deep); border-color: #fff; }
 .tone-ink .card-frame { background: color-mix(in oklab, #fff 6%, var(--deep)); border-color: var(--line); }
@@ -315,3 +316,6 @@
 }
 .cover-type .monogram { color: var(--highlight); }
 }
+
+/* Text over a darkened photo (page banners, photo-card hero): emphasis in gold, never the brown accent. */
+.photo-banner .display-xl em, .photo-banner .display-lg em, .photo-banner .display-md em { color: var(--highlight); }

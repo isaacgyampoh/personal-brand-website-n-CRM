@@ -22,7 +22,9 @@ export default async function SpeakingPage() {
   const content = page?.published_content as PageData | null;
   return (
     <>
-      {content?.content.length ? <RenderBlocks blocks={content.content} /> : <PageHeader eyebrow="Speaking" title="Keynotes, panels & *workshops*" intro="Talks on personal branding, executive presence and building authority online — tailored to your audience." />}
+      {/* The page always opens with a banner and its main heading, unless the Studio content starts with its own hero. */}
+      {(content?.content[0] as { type?: string } | undefined)?.type !== "Hero" && <PageHeader eyebrow="Speaking" title="Keynotes, panels & *workshops*" intro="Talks on personal branding, executive presence and building authority online — tailored to your audience." />}
+      {content?.content.length ? <RenderBlocks blocks={content.content} /> : null}
       {topics.length > 0 && (
         <section className="site-container section-y-sm" aria-labelledby="topics">
           <h2 id="topics" className="eyebrow mb-10">Signature topics</h2>
@@ -55,9 +57,11 @@ export default async function SpeakingPage() {
           </div>
         </section>
       ))}
-      <section id="enquire" className="site-container section-y grid gap-12 lg:grid-cols-12" aria-labelledby="enquire-h">
-        <div className="lg:col-span-4"><p className="eyebrow eyebrow-rule">Invite</p><h2 id="enquire-h" className="display-md mt-5">Speaking enquiry</h2><p className="mt-4 text-[var(--muted-ink)]">Share your event, audience, date and format, and you&apos;ll receive a reply with availability.</p></div>
-        <div className="lg:col-span-7 lg:col-start-6"><EnquiryForm form="speaking" showOrg showEventFields submitLabel="Send invitation" /></div>
+      <section id="enquire" className="tone-surface section-y" aria-labelledby="enquire-h">
+        <div className="site-container">
+          <div className="mx-auto max-w-2xl text-center"><p className="eyebrow">Invite</p><h2 id="enquire-h" className="display-md mt-3">Speaking enquiry</h2><p className="mt-4 text-[var(--muted-ink)]">Share your event, audience, date and format, and you&apos;ll receive a reply with availability.</p></div>
+          <div className="mx-auto mt-10 max-w-3xl rounded-[var(--site-radius)] border border-[var(--line)] bg-[var(--paper)] p-6 md:p-10"><EnquiryForm form="speaking" showOrg showEventFields submitLabel="Send invitation" /></div>
+        </div>
       </section>
     </>
   );

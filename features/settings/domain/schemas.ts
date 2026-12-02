@@ -16,6 +16,8 @@ export const settingSchemas = {
     logoText: z.string().trim().max(40).default(""),
     portraitUrl: url.default(""),
     portraitAlt: z.string().trim().max(200).default(""),
+    /** Photo behind the title banner at the top of inner pages (falls back to the portrait). */
+    bannerUrl: url.default(""),
     altLogoUrl: url.default(""),
     faviconUrl: url.default(""),
   }),
@@ -101,7 +103,8 @@ export const settingSchemas = {
       { label: "Insights", href: "/insights" },
       { label: "Speaking", href: "/speaking" },
     ]),
-    cta: link.default({ label: "Book a session", href: "/book" }),
+    /** Header button — leave the label empty for no button. */
+    cta: z.object({ label: z.string().trim().max(60), href: url }).default({ label: "Book a session", href: "/book" }),
     footerColumns: z
       .array(z.object({ title: z.string().max(40), links: z.array(link).max(10) }))
       .max(4)

@@ -1,13 +1,13 @@
 import Link from "next/link";
 import type { Block, BlockProps } from "@/features/website-builder/domain/blocks";
 import {
-  getPublicArticles, getPublicCourses, getPublicEvents, getPublicServices, getPublicTestimonials,
+  getPublicArticles, getPublicCourses, getPublicEvents, getPublicServices, getPublicTestimonials, type PublicTestimonial,
 } from "@/features/website/application/public-queries";
 import { ArticleCard, CourseCard, EventCard, ServiceCard, priceLabel } from "./cards";
 import { Emphasis, Paragraphs } from "./emphasis";
 import { getPublicSettings } from "@/lib/cache";
 import { srcSetsFor } from "@/features/media/application/srcset";
-import { Eyebrow, Img, SectionHead, toneClass, Hero, Introduction, Statement, EditorialText, ImageText, Stats, Logos, Timeline, Speaking, Gallery, Video, Faq, Pricing, Newsletter, CallToAction, Assessment, Spacer } from "./blocks-static";
+import { Eyebrow, Img, SectionHead, toneClass, Pathways, Hero, Introduction, Statement, EditorialText, ImageText, Stats, Logos, Timeline, Speaking, Gallery, Video, Faq, Pricing, Newsletter, CallToAction, Assessment, Spacer } from "./blocks-static";
 
 /* Data-backed blocks (server only) ---------------------------------------- */
 
@@ -82,32 +82,42 @@ async function Articles(p: BlockProps<"Articles">) {
   );
 }
 
+/** A genuine review card: initials, name, verified badge only when the CRM proves a purchase, date, stars, quote. */
+export function ReviewCard({ t }: { t: PublicTestimonial }) {
+  const initials = t.authorName.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+  const when = t.date ? new Date(t.date).toLocaleDateString("en-GB", { month: "short", year: "numeric" }) : "";
+  return (
+    <figure className="flex h-full flex-col rounded-xl border border-[var(--line)] bg-[var(--paper)] p-6 md:p-7">
+      <figcaption className="flex items-center gap-3">
+        {t.photoUrl
+          ? <Img src={t.photoUrl} alt="" className="size-11 rounded-full object-cover" />
+          : <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-[var(--brand-accent)] text-sm font-semibold text-[var(--brand-accent-ink)]">{initials}</span>}
+        <span className="min-w-0">
+          <span className="flex flex-wrap items-center gap-x-2 text-sm font-semibold">{t.authorName}
+            {t.verifiedPurchase && <span className="text-xs font-normal text-[var(--brand-accent)]">• Verified purchase</span>}</span>
+          <span className="block text-xs text-[var(--muted-ink)]">{[t.authorTitle || t.company, when].filter(Boolean).join(" · ")}</span>
+        </span>
+      </figcaption>
+      {t.rating && <p className="mt-4 text-[var(--highlight)]" aria-label={`${t.rating} out of 5`}>{"★".repeat(t.rating)}<span className="text-[var(--line)]">{"★".repeat(5 - t.rating)}</span></p>}
+      <blockquote className="mt-3 flex-1 leading-relaxed">“{t.quote}”</blockquote>
+    </figure>
+  );
+}
+
 async function Testimonials(p: BlockProps<"Testimonials">) {
   const all = await getPublicTestimonials();
   const items = (p.featuredOnly ? all.filter((t) => t.featured) : all).slice(0, p.limit);
-  if (!items.length) return null;
-  const [lead, ...rest] = items;
+  if (!items.length) return null; // only genuine, approved reviews — never placeholders
   return (
     <section className={`${toneClass(p.tone)} section-y`}>
       <div className="site-container">
-        <SectionHead eyebrow={p.eyebrow} heading={p.heading} />
-        <figure className="reveal max-w-4xl">
-          <blockquote className="display-md"><span className="text-[var(--brand-accent)]">“</span>{lead.quote}”</blockquote>
-          <figcaption className="mt-8 flex items-center gap-4">
-            {lead.photoUrl && <Img src={lead.photoUrl} alt="" className="size-14 rounded-full object-cover" />}
-            <span><span className="block font-semibold">{lead.authorName}</span><span className="text-sm text-[var(--muted-ink)]">{[lead.authorTitle, lead.company].filter(Boolean).join(", ")}</span></span>
-          </figcaption>
-        </figure>
-        {rest.length > 0 && (
-          <div className="mt-20 grid gap-12 border-t border-[var(--line)] pt-14 md:grid-cols-2 lg:grid-cols-3">
-            {rest.map((t) => (
-              <figure key={t.id} className="reveal">
-                <blockquote className="text-[1.05rem] leading-relaxed">“{t.quote}”</blockquote>
-                <figcaption className="mt-6 text-sm"><span className="font-semibold">{t.authorName}</span>{(t.authorTitle || t.company) && <span className="text-[var(--muted-ink)]"> — {[t.authorTitle, t.company].filter(Boolean).join(", ")}</span>}</figcaption>
-              </figure>
-            ))}
-          </div>
-        )}
+        <div className="mb-8 flex flex-col gap-3 md:mb-10 md:flex-row md:items-end md:justify-between">
+          <div><Eyebrow text={p.eyebrow} />{p.heading && <h2 className="display-md mt-3"><Emphasis text={p.heading} /></h2>}</div>
+          <Link href="/testimonials" className="text-sm font-semibold text-[var(--brand-accent)] underline decoration-[1.5px] underline-offset-4">See all reviews</Link>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {items.slice(0, 3).map((t) => <div key={t.id} className="reveal"><ReviewCard t={t} /></div>)}
+        </div>
       </div>
     </section>
   );
@@ -148,31 +158,37 @@ async function Profile(p: BlockProps<"Profile">) {
   ].filter((x): x is { title: string; items: string[] } => Boolean(x && x.items.length));
   const image = p.imageUrl || s.brand.portraitUrl;
   const srcSet = image ? (await srcSetsFor([image]).catch(() => ({} as Record<string, string>)))[image] : undefined;
+  const cards = [
+    ...(p.showMission && s.profile.mission ? [{ title: "Mission", body: s.profile.mission }] : []),
+    ...(p.showMission && s.profile.vision ? [{ title: "Vision", body: s.profile.vision }] : []),
+  ];
   return (
     <section className={`${toneClass(p.tone)} section-y`}>
-      <div className="site-container grid gap-12 lg:grid-cols-12 lg:gap-16">
-        {image && (
-          <div className="reveal lg:col-span-5">
-            <div className="img-frame aspect-[4/5] lg:sticky lg:top-28"><Img src={image} alt={p.imageAlt || s.brand.portraitAlt || s.profile.fullName || s.brand.name} srcSet={srcSet} sizes="(min-width: 1024px) 40vw, 90vw" className="absolute inset-0 size-full object-cover" /></div>
+      <div className="site-container max-w-4xl">
+        <div className="reveal flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
+          {image && <Img src={image} alt={p.imageAlt || s.brand.portraitAlt || s.profile.fullName || s.brand.name} srcSet={srcSet} sizes="128px" className="size-24 shrink-0 rounded-full object-cover object-top md:size-32" />}
+          <div>
+            <Eyebrow text={p.eyebrow} />
+            {p.heading && <h2 className="display-md mt-3"><Emphasis text={p.heading} /></h2>}
+          </div>
+        </div>
+        <Paragraphs text={bio} className="prose-site reveal mt-10" />
+        {(cards.length > 0 || lists.length > 0) && (
+          <div className="mt-12 grid gap-4 md:grid-cols-2">
+            {cards.map((c) => (
+              <div key={c.title} className="reveal rounded-xl bg-[var(--surface)] p-6 md:p-7">
+                <p className="eyebrow">{c.title}</p>
+                <p className="mt-3 leading-relaxed">{c.body}</p>
+              </div>
+            ))}
+            {lists.map((l) => (
+              <div key={l.title} className="reveal rounded-xl border border-[var(--line)] p-6 md:p-7">
+                <p className="eyebrow">{l.title}</p>
+                <ul className="mt-4 space-y-2.5">{l.items.map((i) => <li key={i} className="flex gap-3 leading-relaxed"><span aria-hidden className="mt-[0.65em] size-1.5 shrink-0 rounded-full bg-[var(--highlight)]" />{i}</li>)}</ul>
+              </div>
+            ))}
           </div>
         )}
-        <div className={`reveal ${image ? "lg:col-span-6 lg:col-start-7" : "lg:col-span-8"}`}>
-          <Eyebrow text={p.eyebrow} />
-          {p.heading && <h2 className="display-lg mt-5"><Emphasis text={p.heading} /></h2>}
-          <Paragraphs text={bio} className="prose-site mt-8" />
-          {p.showMission && (s.profile.mission || s.profile.vision) && (
-            <dl className="mt-12 grid gap-8 border-t border-[var(--line)] pt-10 sm:grid-cols-2">
-              {s.profile.mission && <div><dt className="eyebrow">Mission</dt><dd className="mt-3 leading-relaxed">{s.profile.mission}</dd></div>}
-              {s.profile.vision && <div><dt className="eyebrow">Vision</dt><dd className="mt-3 leading-relaxed">{s.profile.vision}</dd></div>}
-            </dl>
-          )}
-          {lists.map((l) => (
-            <div key={l.title} className="mt-12 border-t border-[var(--line)] pt-10">
-              <p className="eyebrow">{l.title}</p>
-              <ul className="mt-5 space-y-3">{l.items.map((i) => <li key={i} className="flex gap-3 leading-relaxed"><span aria-hidden className="mt-[0.7em] h-px w-5 shrink-0 bg-[var(--brand-accent)]" />{i}</li>)}</ul>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );
@@ -181,7 +197,7 @@ async function Profile(p: BlockProps<"Profile">) {
 /* Registry --------------------------------------------------------------- */
 
 const RENDERERS: { [K in Block["type"]]: (p: BlockProps<K>) => React.ReactNode | Promise<React.ReactNode> } = {
-  Hero, Introduction, Statement, EditorialText, ImageText, Services, Events, Courses, Articles, Testimonials, Stats, Logos,
+  Hero, Pathways, Introduction, Statement, EditorialText, ImageText, Services, Events, Courses, Articles, Testimonials, Stats, Logos,
   Timeline, Speaking, Gallery, Video, Faq, Pricing, Newsletter, CallToAction, BookingCard, Assessment, Spacer, Profile,
 };
 

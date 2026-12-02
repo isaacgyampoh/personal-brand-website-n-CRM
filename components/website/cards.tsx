@@ -75,6 +75,61 @@ export function EventCard({ e, featured = false }: { e: PublicEvent; featured?: 
   );
 }
 
+/** Horizontal listing card: the flyer on the left, details and a Register button on the right. */
+export function EventRow({ e, live = false }: { e: PublicEvent; live?: boolean }) {
+  const start = new Date(e.startsAt);
+  const date = formatInZone(start, e.timezone, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const time = formatInZone(start, e.timezone, { hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
+  const price = e.fromPriceMinor === null ? null : e.fromPriceMinor === 0 ? "Free to attend" : `From ${formatMoney(e.fromPriceMinor, e.currency)}`;
+  const img = e.flyerUrl || e.coverUrl;
+  return (
+    <article className="grid overflow-hidden rounded-[var(--site-radius)] border border-[var(--line)] bg-[var(--paper)] md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <Link href={`/masterclasses/${e.slug}`} className="relative block bg-[var(--surface)]" tabIndex={-1} aria-hidden>
+        {img ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={img} alt="" loading="lazy" decoding="async" className="block h-full max-h-[34rem] w-full object-contain" />
+        ) : <Cover src={null} alt="" label={e.title} ratio="aspect-[4/5]" />}
+      </Link>
+      <div className="flex flex-col p-6 md:p-10">
+        <p className="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[0.16em]">
+          <span className="rounded-[0.25rem] bg-[var(--deep)] px-2.5 py-1 text-white">{live ? "Live now" : "Registration open"}</span>
+          <span className="text-[var(--muted-ink)] capitalize">{e.format.replace("_", " ")} · {e.kind.replace("_", " ")}</span>
+        </p>
+        <h3 className="display-md mt-5"><Link href={`/masterclasses/${e.slug}`} className="hover:text-[var(--brand-accent)]">{e.title}</Link></h3>
+        {e.subtitle && <p className="mt-2 font-display text-lg text-[var(--muted-ink)]">{e.subtitle}</p>}
+        <dl className="mt-6 grid gap-x-8 gap-y-3 border-y border-[var(--line)] py-5 text-sm sm:grid-cols-2">
+          <div><dt className="eyebrow">Date</dt><dd className="mt-1">{date}</dd></div>
+          <div><dt className="eyebrow">Time</dt><dd className="mt-1">{time}</dd></div>
+          {e.venueName && <div><dt className="eyebrow">Where</dt><dd className="mt-1">{e.venueName}</dd></div>}
+          {price && <div><dt className="eyebrow">Fee</dt><dd className="mt-1 font-semibold">{price}</dd></div>}
+        </dl>
+        {e.summary && <p className="mt-5 leading-relaxed text-[var(--muted-ink)]">{e.summary}</p>}
+        <div className="mt-auto pt-8">
+          <Link href={`/masterclasses/${e.slug}`} className="btn btn-primary w-full justify-center sm:w-auto">Register now</Link>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/** Past programme: the flyer (or cover) with its title — a record, not a promotion. */
+export function EventPoster({ e }: { e: PublicEvent }) {
+  const img = e.flyerUrl || e.coverUrl;
+  const date = formatInZone(new Date(e.startsAt), e.timezone, { month: "long", year: "numeric" });
+  return (
+    <Link href={`/masterclasses/${e.slug}`} className="group block">
+      <div className="overflow-hidden rounded-[var(--site-radius)] border border-[var(--line)] bg-[var(--surface)]">
+        {img ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={img} alt="" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
+        ) : <Cover src={null} alt="" label={e.title} ratio="aspect-[4/5]" />}
+      </div>
+      <p className="eyebrow mt-4">{date}</p>
+      <h3 className="mt-1 font-display text-xl leading-snug group-hover:text-[var(--brand-accent)]">{e.title}</h3>
+    </Link>
+  );
+}
+
 export function CourseCard({ c }: { c: PublicCourse }) {
   return (
     <Link href={`/academy/${c.slug}`} className="group block">

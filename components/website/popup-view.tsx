@@ -102,6 +102,28 @@ export function PopupView({ popup: p, onClose, onCta, mode = "live" }: Props) {
       {modal && <div className="pp-backdrop" aria-hidden onClick={() => onClose("dismiss")} />}
       <div ref={card} className="pp-card" role="dialog" aria-modal={modal || undefined} aria-labelledby={`${uid}-h`} aria-describedby={p.body ? `${uid}-d` : undefined} tabIndex={-1}>
         <button type="button" className="pp-close" aria-label="Close" onClick={() => onClose("dismiss")}><span aria-hidden>×</span></button>
+        {p.layout === "flyer" ? (
+          <>
+            <div className="pp-head">
+              <p className="pp-eyebrow">{e ? "Registration open" : p.eyebrow}</p>
+              <h2 id={`${uid}-h`} className="pp-heading">{p.heading}</h2>
+              {e ? <p className="pp-meta-line">{[e.dateLabel, e.priceLabel, e.seatsLabel].filter(Boolean).join(" · ")}{e.deadlineLabel ? <><br />{e.deadlineLabel}</> : null}</p>
+                : p.body && <p id={`${uid}-d`} className="pp-meta-line">{p.body}</p>}
+            </div>
+            {p.image && (
+              <figure className="pp-poster">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.image.src} srcSet={p.image.srcSet} sizes="(max-width: 640px) 100vw, 480px" alt={p.image.alt} decoding="async" />
+              </figure>
+            )}
+            <div className="pp-foot">
+              {p.kind === "newsletter" ? <Newsletter popupId={p.id} buttonText={p.buttonText} onSubmit={onCta} /> : (
+                <a className="pp-cta" href={p.href || "#"} onClick={(ev) => { if (mode !== "live") { ev.preventDefault(); return; } onCta(); }}
+                  {...(external ? { target: "_blank", rel: "noopener" } : {})}>{p.buttonText || "Register now"}</a>
+              )}
+            </div>
+          </>
+        ) : <>
         {showImage && (
           <figure className="pp-media">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -129,10 +151,11 @@ export function PopupView({ popup: p, onClose, onCta, mode = "live" }: Props) {
                 {...(external ? { target: "_blank", rel: "noopener" } : {})}>
                 {p.buttonText || "Learn more"}
               </a>
-              {p.layout !== "flyer" && p.layout !== "sheet" && <button type="button" className="pp-later" onClick={() => onClose("dismiss")}>Maybe later</button>}
+              {p.layout !== "sheet" && <button type="button" className="pp-later" onClick={() => onClose("dismiss")}>Maybe later</button>}
             </div>
           )}
         </div>
+        </>}
       </div>
       </div>
     </div>

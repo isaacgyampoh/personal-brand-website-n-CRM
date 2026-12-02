@@ -77,6 +77,37 @@ export function Hero(p: BlockProps<"Hero">) {
     </div>
   );
 
+  const srcSet = (p as { imageSrcSet?: string }).imageSrcSet;
+  // Rounded photo card with the introduction over the photo (homepage opener).
+  if (p.variant === "photo-card" && p.imageUrl) {
+    return (
+      <section className="px-3 pb-6 pt-3 md:px-6 md:pt-4">
+        <div className="relative isolate flex min-h-[78svh] items-end overflow-hidden rounded-[1.5rem] text-white md:min-h-[84svh] md:rounded-[1.75rem]">
+          <Img src={p.imageUrl} alt={p.imageAlt} priority srcSet={srcSet} sizes="100vw" className="absolute inset-0 -z-10 size-full object-cover object-[70%_18%]" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,color-mix(in_oklab,var(--deep)_88%,transparent)_0%,color-mix(in_oklab,var(--deep)_55%,transparent)_45%,transparent_80%)] max-md:bg-[linear-gradient(0deg,color-mix(in_oklab,var(--deep)_92%,transparent)_15%,color-mix(in_oklab,var(--deep)_35%,transparent)_60%,transparent)]" />
+          <div className="w-full max-w-2xl px-6 pb-12 pt-40 md:px-14 md:pb-20">
+            {p.eyebrow && <p className="eyebrow !text-white/85">{p.eyebrow}</p>}
+            <h1 className="display-lg mt-4 !leading-[1.04] text-white">{p.headline}{p.emphasis && <> <em className="!text-[var(--highlight)]">{p.emphasis}</em></>}</h1>
+            {p.body && <p className="mt-6 max-w-xl text-[1.02rem] leading-relaxed text-white/90 md:text-[1.08rem]">{p.body}</p>}
+            {(p.primaryCta.label || p.secondaryCta.label) && (
+              <div className="mt-8 flex flex-wrap gap-3">
+                {p.primaryCta.label && <Link href={p.primaryCta.href} className="btn btn-outline !border-white !text-white hover:!bg-white hover:!text-[var(--deep)]">{p.primaryCta.label}</Link>}
+                {p.secondaryCta.label && <Link href={p.secondaryCta.href} className="btn btn-link !text-white">{p.secondaryCta.label}</Link>}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // Full-width photo banner with a centred title (inner pages).
+  if (p.variant === "banner" && p.imageUrl) {
+    return <PhotoBanner image={p.imageUrl} imageAlt={p.imageAlt} srcSet={srcSet} eyebrow={p.eyebrow} title={p.headline} intro={p.body}>
+      {(p.primaryCta.label || p.secondaryCta.label) && <div className="mt-8 flex flex-wrap justify-center gap-3"><Cta cta={p.primaryCta} variant="primary" /><Cta cta={p.secondaryCta} variant="outline" /></div>}
+    </PhotoBanner>;
+  }
+
   if (p.variant === "statement" || (!p.imageUrl && !embed)) {
     return (
       <section className={`${toneClass(p.tone)} relative overflow-hidden`}>
@@ -142,6 +173,47 @@ export function Hero(p: BlockProps<"Hero">) {
             </div>
           )}
         </div>
+      </div>
+    </section>
+  );
+}
+
+/** Full-width photo banner with a centred title — the opener of every inner page. */
+export function PhotoBanner({ image, imageAlt = "", srcSet, eyebrow, title, intro, children }: { image: string; imageAlt?: string; srcSet?: string; eyebrow?: string; title: string; intro?: string; children?: React.ReactNode }) {
+  return (
+    <section className="photo-banner relative isolate flex min-h-[min(72svh,46rem)] items-center justify-center overflow-hidden text-center text-white">
+      <Img src={image} alt={imageAlt} priority srcSet={srcSet} sizes="100vw" className="absolute inset-0 -z-10 size-full object-cover object-[50%_22%]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[color-mix(in_oklab,var(--deep)_68%,transparent)]" />
+      <div className="site-container max-w-3xl py-24 md:py-32">
+        {eyebrow && <p className="eyebrow !text-white/85">{eyebrow}</p>}
+        <h1 className="display-lg mt-4 text-white"><Emphasis text={title} /></h1>
+        {intro && <p className="mx-auto mt-6 max-w-2xl text-[1.02rem] leading-relaxed text-white/90 md:text-[1.1rem]">{intro}</p>}
+        {children}
+      </div>
+    </section>
+  );
+}
+
+/** "What are you looking for?" — stacked choices, each linking to the page that serves it. */
+export function Pathways(p: BlockProps<"Pathways">) {
+  const items = p.items.filter((i) => i.title && i.href);
+  if (!items.length) return null;
+  return (
+    <section className={`${toneClass(p.tone)} section-y`}>
+      <div className="site-container max-w-2xl text-center">
+        {p.eyebrow && <p className="eyebrow">{p.eyebrow}</p>}
+        {p.heading && <h2 className="display-md mt-4"><Emphasis text={p.heading} /></h2>}
+        {p.intro && <p className="mx-auto mt-4 max-w-lg leading-relaxed text-[var(--muted-ink)]">{p.intro}</p>}
+        <ul className="mt-10 space-y-3 text-left">
+          {items.map((i, n) => (
+            <li key={n}>
+              <Link href={i.href} className="block rounded-xl border border-[var(--line)] bg-[var(--paper)] px-5 py-4 transition hover:border-[var(--brand-accent)] hover:shadow-[0_10px_30px_-22px_rgb(0_0_0/.45)] md:px-6 md:py-5">
+                <span className="block font-semibold">{i.title}</span>
+                {i.description && <span className="mt-1 block text-sm leading-relaxed text-[var(--muted-ink)]">{i.description}</span>}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -319,12 +391,48 @@ export function Speaking(p: BlockProps<"Speaking">) {
 export function Gallery(p: BlockProps<"Gallery">) {
   const images = p.images.filter((i) => i.url);
   if (!images.length) return null;
+  const head = (p.heading || p.eyebrow) && (
+    <div className="reveal mb-8 flex flex-col gap-3 md:mb-10 md:flex-row md:items-end md:justify-between">
+      <div>
+        {p.eyebrow && <p className="eyebrow">{p.eyebrow}</p>}
+        {p.heading && <h2 className="display-md mt-3"><Emphasis text={p.heading} /></h2>}
+      </div>
+      {p.caption && <p className="text-sm text-[var(--muted-ink)] md:max-w-sm md:text-right">{p.caption}</p>}
+    </div>
+  );
+  if (p.layout === "feature") {
+    const [first, ...more] = images;
+    // Rows always fill: 1–5 photos sit in one row, 6–7 in rows of three, 8 in rows of four.
+    const rest = more.slice(0, more.length === 7 ? 6 : 8);
+    const cols = ["", "md:grid-cols-1", "md:grid-cols-2", "md:grid-cols-3", "md:grid-cols-4", "md:grid-cols-5", "md:grid-cols-3", "", "md:grid-cols-4"][rest.length];
+    return (
+      <section className={`${toneClass(p.tone)} section-y`}>
+        <div className="site-container">
+          {head}
+          <figure className="reveal">
+            <div className="img-frame aspect-[16/10] md:aspect-[16/9]"><Img src={first.url} alt={first.alt} className="absolute inset-0 size-full object-cover" /></div>
+            {first.caption && <figcaption className="mt-3 text-sm text-[var(--muted-ink)]">{first.caption}</figcaption>}
+          </figure>
+          {rest.length > 0 && (
+            <div className={`mt-4 grid grid-cols-2 gap-3 md:mt-6 md:gap-4 ${cols}`}>
+              {rest.map((i, n) => (
+                <figure key={n} className={`reveal ${rest.length % 2 && n === rest.length - 1 ? "col-span-2 md:col-span-1" : ""}`}>
+                  <div className="img-frame aspect-square"><Img src={i.url} alt={i.alt} className="absolute inset-0 size-full object-cover" /></div>
+                  {i.caption && <figcaption className="mt-2 text-xs leading-snug text-[var(--muted-ink)]">{i.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  }
+  // Small sets (2 or 4 photos) use an even grid so no photo sits alone on a row.
+  const even = p.layout === "row" || images.length === 2 || images.length === 4;
   return (
     <section className={`${toneClass(p.tone)} section-y`}>
       <div className="site-container">
-        {p.heading && <h2 className="display-md reveal mb-12"><Emphasis text={p.heading} /></h2>}
-        {/* Small sets (2 or 4 photos) use an even grid so no photo sits alone on a row. */}
-        {(() => { const even = p.layout === "row" || images.length === 2 || images.length === 4; return (
+        {head}
         <div className={even ? `grid gap-4 sm:grid-cols-2 md:gap-6 ${images.length === 4 ? "lg:grid-cols-4" : images.length === 2 ? "" : "lg:grid-cols-3"}` : "columns-1 gap-4 sm:columns-2 md:gap-6 lg:columns-3"}>
           {images.map((i, n) => (
             <figure key={n} className={`reveal ${even ? "" : "mb-4 break-inside-avoid md:mb-6"}`}>
@@ -333,7 +441,6 @@ export function Gallery(p: BlockProps<"Gallery">) {
             </figure>
           ))}
         </div>
-        ); })()}
       </div>
     </section>
   );

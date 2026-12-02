@@ -1,21 +1,25 @@
+import { getPublicSettings } from "@/lib/cache";
+import { srcSetsFor } from "@/features/media/application/srcset";
+import { PhotoBanner } from "./blocks-static";
 import { Emphasis } from "./emphasis";
 
-export function PageHeader({ eyebrow, title, intro, children }: { eyebrow?: string; title: string; intro?: string; children?: React.ReactNode }) {
+/**
+ * Inner-page opener: a full-width photo banner with a centred title (photo from
+ * Studio → Business profile → Page banner photo, else the profile photo).
+ */
+export async function PageHeader({ eyebrow, title, intro, children }: { eyebrow?: string; title: string; intro?: string; children?: React.ReactNode }) {
+  const s = await getPublicSettings();
+  const image = s.brand.bannerUrl || s.brand.portraitUrl;
+  if (image) {
+    const srcSet = (await srcSetsFor([image]).catch(() => ({} as Record<string, string>)))[image];
+    return <PhotoBanner image={image} srcSet={srcSet} eyebrow={eyebrow} title={title} intro={intro}>{children && <div className="mt-8 flex flex-wrap justify-center gap-3">{children}</div>}</PhotoBanner>;
+  }
   return (
-    <header className="site-container pb-14 pt-10 md:pb-20 md:pt-16">
-      <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-8">
-          {eyebrow && <p className="eyebrow eyebrow-rule">{eyebrow}</p>}
-          <h1 className="display-xl mt-6"><Emphasis text={title} /></h1>
-        </div>
-        {(intro || children) && (
-          <div className="lg:col-span-4">
-            {intro && <p className="lede">{intro}</p>}
-            {children}
-          </div>
-        )}
-      </div>
-      <hr className="rule mt-14 md:mt-20" />
+    <header className="site-container pb-14 pt-10 text-center md:pb-20 md:pt-16">
+      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+      <h1 className="display-lg mt-4"><Emphasis text={title} /></h1>
+      {intro && <p className="lede mx-auto mt-6 max-w-2xl">{intro}</p>}
+      {children}
     </header>
   );
 }

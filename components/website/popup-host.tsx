@@ -55,6 +55,8 @@ function track(id: string, name: "impression" | "click" | "dismiss", path: strin
 export function PopupHost() {
   const path = usePathname();
   const [active, setActive] = useState<PublicPopup | null>(null);
+  /** Event pop-up kept as a small "Registration open" card after it has been closed (reopens on tap). */
+  const [reminder, setReminder] = useState<PublicPopup | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -68,6 +70,9 @@ export function PopupHost() {
         const isMobile = window.matchMedia("(max-width: 767px)").matches;
         const visit = currentVisit();
         const pick = popups.find((p) => allowed(p, isMobile, visit));
+        // An event already seen or closed this visit stays reachable from the corner card.
+        const ev = popups.find((p) => p.kind === "event" && p !== pick && (p.devices === "all" || (p.devices === "mobile") === isMobile));
+        if (!cancelled && ev && (!pick || pick.id !== ev.id)) setReminder(ev);
         if (!pick || cancelled) return;
         const wait = Math.max(0, pick.delaySeconds * 1000 - (Date.now() - started));
         timer = setTimeout(() => {
@@ -83,7 +88,7 @@ export function PopupHost() {
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
     if (w.requestIdleCallback) w.requestIdleCallback(() => void run(), { timeout: 2500 });
     else timer = setTimeout(() => void run(), 1200);
-    return () => { cancelled = true; if (timer) clearTimeout(timer); setActive(null); };
+    return () => { cancelled = true; if (timer) clearTimeout(timer); setActive(null); setReminder(null); };
   }, [path]);
 
   const close = useCallback((reason: "dismiss" | "expired") => {
@@ -91,6 +96,7 @@ export function PopupHost() {
       if (p && reason === "dismiss") {
         store.set(`pp:closed:${p.id}`, `${store.get("pp:visit") ?? ""}|${Date.now()}`);
         track(p.id, "dismiss", path);
+        if (p.kind === "event") setReminder(p);
       }
       return null;
     });
@@ -103,6 +109,22 @@ export function PopupHost() {
     if (active.kind !== "newsletter") setActive(null);
   }, [active, path]);
 
-  if (!active) return null;
-  return <PopupView popup={active} onClose={close} onCta={cta} />;
+  const reopen = useCallback(() => {
+    if (!reminder) return;
+    setActive(reminder);
+    track(reminder.id, "impression", path);
+  }, [reminder, path]);
+
+  if (active) return <PopupView popup={active} onClose={close} onCta={cta} />;
+  if (reminder) {
+    const e = reminder.event;
+    return (
+      <button type="button" onClick={reopen} className="pp-reminder" aria-label={`Registration open: ${reminder.heading}. Show details`}>
+        <span className="pp-reminder-eyebrow">Registration open</span>
+        <span className="pp-reminder-title">{reminder.heading}</span>
+        {e && <span className="pp-reminder-meta">{[e.dateLabel.replace(/ at .*/, ""), e.priceLabel].join(" · ")}</span>}
+      </button>
+    );
+  }
+  return null;
 }

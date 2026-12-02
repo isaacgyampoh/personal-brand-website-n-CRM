@@ -34,7 +34,7 @@ const id = z.string().max(80).optional();
 export const blockSchemas = {
   Hero: z.object({
     id,
-    variant: z.enum(["editorial", "statement", "portrait-full"]).default("editorial"),
+    variant: z.enum(["editorial", "statement", "portrait-full", "photo-card", "banner"]).default("editorial"),
     eyebrow: text(80),
     headline: text(160),
     emphasis: text(60),
@@ -97,9 +97,14 @@ export const blockSchemas = {
     items: z.array(z.object({ title: text(120), detail: text(160) })).max(12).default([]), cta, tone,
   }),
   Gallery: z.object({
-    id, heading: text(160),
+    id, eyebrow: text(80), heading: text(160), caption: text(200),
     images: z.array(z.object({ url: safeImage, alt: text(200), caption: text(200) })).max(24).default([]),
-    layout: z.enum(["mosaic", "row"]).default("mosaic"), tone,
+    layout: z.enum(["mosaic", "row", "feature"]).default("mosaic"), tone,
+  }),
+  /** "What are you looking for?" — one option per path, each linking to the right page. */
+  Pathways: z.object({
+    id, eyebrow: text(80), heading: text(160), intro: text(400),
+    items: z.array(z.object({ title: text(120), description: text(200), href: safeHref })).max(10).default([]), tone,
   }),
   Video: z.object({ id, heading: text(160), url: videoUrl, caption: text(300), tone }),
   Faq: z.object({

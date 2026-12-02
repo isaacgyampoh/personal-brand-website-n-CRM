@@ -139,3 +139,34 @@
 /* Keep headings clear of the close button when there is no image above them. */
 .pp-card:not(:has(.pp-media)) .pp-heading { padding-right: 2.75rem; }
 .pp-minimal .pp-card .pp-heading { padding-inline: 2.75rem; }
+
+/* Flyer layout: title header → full flyer → full-width registration button. */
+.pp-flyer .pp-card { display: flex; flex-direction: column; width: min(100%, 520px); max-height: min(94dvh, 860px); }
+.pp-head { padding: 1.35rem 4.25rem 1.1rem 1.5rem; }
+.pp-head .pp-heading { font-size: clamp(1.35rem, 4.8cqi, 1.75rem); margin-top: 0.35rem; }
+.pp-meta-line { margin: 0.45rem 0 0; font-size: 0.84rem; line-height: 1.5; color: var(--pp-muted); }
+.pp-poster { margin: 0; padding: 1rem 1.25rem; background: color-mix(in oklab, var(--pp-a) 7%, var(--pp-bg)); border-block: 1px solid var(--pp-line); min-height: 0; flex: 1 1 auto; overflow: hidden; display: grid; place-items: center; }
+.pp-poster img { display: block; max-width: 100%; max-height: min(58dvh, 560px); width: auto; height: auto; object-fit: contain; border-radius: calc(var(--site-radius, 6px) * 1.5); }
+.pp-foot { padding: 1rem 1.25rem 1.25rem; }
+.pp-foot .pp-cta { width: 100%; }
+@container pp (max-width: 640px) {
+  .pp-flyer .pp-card { max-height: 94dvh; }
+  .pp-poster img { max-height: 52dvh; }
+}
+
+/* Corner reminder after the pop-up is closed: "Registration open" card that reopens it. */
+.pp-reminder {
+  position: fixed; left: 1rem; bottom: 1rem; z-index: 70; max-width: min(17rem, calc(100vw - 2rem));
+  display: grid; gap: 0.2rem; text-align: left; cursor: pointer;
+  padding: 0.8rem 1rem 0.85rem; border-radius: 14px;
+  background: var(--deep, #522607); color: #fff; border: 1px solid rgb(255 255 255 / 0.22);
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.55);
+  font-family: var(--site-body, Verdana), sans-serif;
+  animation: pp-fade 300ms ease-out both;
+}
+.pp-reminder:hover { border-color: var(--highlight, #f3aa14); }
+.pp-reminder:focus-visible { outline: 2px solid var(--highlight, #f3aa14); outline-offset: 3px; }
+.pp-reminder-eyebrow { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--highlight, #f3aa14); }
+.pp-reminder-title { font-family: var(--site-display, Georgia), serif; font-size: 1.02rem; line-height: 1.2; }
+.pp-reminder-meta { font-size: 0.72rem; color: rgb(255 255 255 / 0.75); }
+@media (prefers-reduced-motion: reduce) { .pp-reminder { animation: none; } }

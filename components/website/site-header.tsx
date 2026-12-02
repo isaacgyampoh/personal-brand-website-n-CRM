@@ -45,7 +45,7 @@ export function SiteHeader(props: { brandName: string; logoUrl: string; logoText
     };
   }, [open]);
 
-  const isActive = (href: string) => href !== "/" && pathname.startsWith(href);
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : !href.includes("#") && pathname.startsWith(href));
   const mark = props.logoText || props.brandName;
 
   return (
@@ -60,17 +60,17 @@ export function SiteHeader(props: { brandName: string; logoUrl: string; logoText
             // eslint-disable-next-line @next/next/no-img-element
             <img src={props.logoUrl} alt="" className="h-9 w-auto md:h-10" />
           ) : (
-            <span className="font-display text-[1.08rem] leading-[1.15] tracking-[-0.01em] sm:text-[1.3rem] xl:text-[1.4rem]">{mark}</span>
+            <span className="font-display text-[0.86rem] font-bold uppercase leading-tight tracking-[0.16em] sm:text-[0.95rem]">{mark}</span>
           )}
         </Link>
 
         <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex items-center gap-8">
+          <ul className="flex items-center gap-6 2xl:gap-8">
             {props.links.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className={`relative py-2 text-[0.76rem] font-semibold uppercase tracking-[0.16em] transition-colors hover:text-[var(--brand-accent)] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:bg-[var(--brand-accent)] after:transition-transform ${isActive(l.href) ? "text-[var(--brand-accent)] after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100"}`}
+                  className={`relative py-2 text-[0.7rem] uppercase tracking-[0.16em] transition-colors hover:text-[var(--ink)] after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:bg-[var(--brand-accent)] after:transition-transform ${isActive(l.href) ? "font-semibold text-[var(--ink)] after:scale-x-100" : "text-[color-mix(in_oklab,var(--ink)_75%,transparent)] after:scale-x-0 hover:after:scale-x-100"}`}
                   aria-current={isActive(l.href) ? "page" : undefined}
                 >
                   {l.label}
@@ -110,13 +110,13 @@ export function SiteHeader(props: { brandName: string; logoUrl: string; logoText
         aria-modal="true"
         aria-label="Menu"
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto bg-[var(--paper)] md:top-[84px] xl:hidden"
+        className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto bg-[var(--deep)] text-white md:top-[84px] xl:hidden"
       >
         <nav aria-label="Mobile" className="site-container flex min-h-full flex-col pb-10 pt-6">
-          <ul className="flex-1 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+          <ul className="flex-1 divide-y divide-white/15">
             {props.links.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="flex min-h-16 items-center justify-between py-4 font-display text-[2rem] leading-none">
+                <Link href={l.href} onClick={() => setOpen(false)} className={`flex min-h-16 items-center justify-center py-4 text-center font-display text-[1.9rem] leading-none ${isActive(l.href) ? "text-[var(--highlight)]" : "text-white"}`}>
                   {l.label}
                 </Link>
               </li>

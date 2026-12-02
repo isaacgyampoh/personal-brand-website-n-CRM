@@ -56,6 +56,7 @@ export default async function BusinessProfile() {
           { name: "faviconUrl", label: "Browser tab icon (square, at least 192×192)", type: "image" },
           { name: "portraitUrl", label: "Profile photograph", type: "image" },
           { name: "portraitAlt", label: "Describe the photo (for screen readers)", type: "text" },
+          { name: "bannerUrl", label: "Page banner photo (top of inner pages; your profile photo is used if empty)", type: "image" },
         ]} />
         <div className="mt-6 border-t pt-6">
           <SettingsForm settingKey="seo" initial={s.seo} fields={[

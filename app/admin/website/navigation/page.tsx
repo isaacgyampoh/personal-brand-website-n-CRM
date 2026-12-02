@@ -15,7 +15,7 @@ export default async function NavigationPage() {
       <Panel title="Header & footer">
         <SettingsForm settingKey="navigation" initial={s.navigation} fields={[
           { name: "header", label: "Header menu", type: "links" },
-          { name: "cta", label: "Header button", type: "link" },
+          { name: "cta", label: "Header button", type: "link", hint: "Leave the label empty to show no button." },
           { name: "newsletterEyebrow", label: "Footer newsletter label", type: "text" },
           { name: "newsletterHeading", label: "Footer newsletter heading (*word* = italic)", type: "text" },
           { name: "footerColumns", label: "Footer columns", type: "columns" },

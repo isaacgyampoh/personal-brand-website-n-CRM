@@ -68,7 +68,7 @@ export function buildPuckConfig(rootClassName: string, themeCss: string): Config
       ),
     },
     categories: {
-      headers: { title: "Openers", components: ["Hero", "Statement"] },
+      headers: { title: "Openers", components: ["Hero", "Pathways", "Statement"] },
       story: { title: "Story & text", components: ["Profile", "Introduction", "EditorialText", "ImageText", "Timeline"] },
       offers: { title: "Offers (live data)", components: ["Services", "Events", "Courses", "BookingCard", "Pricing"] },
       proof: { title: "Proof", components: ["Testimonials", "Stats", "Logos", "Speaking"] },
@@ -78,7 +78,7 @@ export function buildPuckConfig(rootClassName: string, themeCss: string): Config
     },
     components: {
       Hero: C("Hero", "Hero", {
-        variant: select("Layout", [["editorial", "Editorial split (portrait)"], ["statement", "Typographic statement"], ["portrait-full", "Full-bleed portrait"]]),
+        variant: select("Layout", [["photo-card", "Photo card (rounded, text over photo)"], ["banner", "Photo banner (centred title)"], ["editorial", "Editorial split (portrait)"], ["statement", "Typographic statement"], ["portrait-full", "Full-bleed portrait"]]),
         eyebrow: text("Eyebrow"), headline: area("Headline (wrap words in *asterisks* for italics)"), emphasis: text("Highlighted ending (italic)"),
         body: area("Introduction"), primaryCta: cta("Primary button"), secondaryCta: cta("Secondary link"),
         imageUrl: image("Portrait / image"), imageAlt: text("Image description (alt text)"), videoUrl: text("Or video URL (YouTube/Vimeo)"),
@@ -124,9 +124,14 @@ export function buildPuckConfig(rootClassName: string, themeCss: string): Config
         items: { type: "array", label: "Engagements", arrayFields: { title: text("Event / talk"), detail: text("Detail") }, getItemSummary: (i: { title?: string }) => i.title || "Engagement" }, cta: cta("Button"), tone,
       }, (p) => <S.Speaking {...(p as object as Parameters<typeof S.Speaking>[0])} />),
       Gallery: C("Gallery", "Photo gallery", {
-        heading: text("Heading"), layout: select("Layout", [["mosaic", "Mosaic"], ["row", "Scrolling row"]]),
+        eyebrow: text("Small label"), heading: text("Heading"), caption: text("Caption (right of the heading)"),
+        layout: select("Layout", [["feature", "One large photo + grid"], ["mosaic", "Mosaic"], ["row", "Even grid"]]),
         images: { type: "array", label: "Images", arrayFields: { url: image("Image"), alt: text("Description"), caption: text("Caption") }, getItemSummary: (i: { caption?: string; alt?: string }) => i.caption || i.alt || "Image" }, tone,
       }, (p) => <S.Gallery {...(p as object as Parameters<typeof S.Gallery>[0])} />),
+      Pathways: C("Pathways", "What are you looking for? (choices)", {
+        eyebrow: text("Small label"), heading: text("Heading"), intro: area("Intro"),
+        items: { type: "array", label: "Choices", arrayFields: { title: text("Choice (e.g. I want a class)"), description: text("One line"), href: text("Goes to (/page or https://)") }, getItemSummary: (i: { title?: string }) => i.title || "Choice" }, tone,
+      }, (p) => <S.Pathways {...(p as object as Parameters<typeof S.Pathways>[0])} />),
       Video: C("Video", "Video", { heading: text("Heading"), url: text("YouTube or Vimeo URL"), caption: text("Caption"), tone }, (p) => <S.Video {...(p as object as Parameters<typeof S.Video>[0])} />),
       Faq: C("Faq", "FAQs", {
         eyebrow: text("Eyebrow"), heading: area("Heading"),

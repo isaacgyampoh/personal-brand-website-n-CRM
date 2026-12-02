@@ -148,18 +148,29 @@ export const getPublicProducts = unstable_cache(
   { tags: [TAGS.products], revalidate: 3600 },
 );
 
-export type PublicTestimonial = { id: string; authorName: string; authorTitle: string; company: string; quote: string; rating: number | null; photoUrl: string | null; featured: boolean };
+export type PublicTestimonial = {
+  id: string; authorName: string; authorTitle: string; company: string; quote: string; rating: number | null; photoUrl: string | null; featured: boolean;
+  /** True only when the reviewer's email matches a paid order or a confirmed registration/booking in the CRM. */
+  verifiedPurchase: boolean; date: string | null;
+};
 
 export const getPublicTestimonials = unstable_cache(
   withMedia(async (): Promise<PublicTestimonial[]> => {
     // Only approved testimonials with recorded consent (also enforced by a CHECK constraint).
     const rows = await db.query<Record<string, unknown>>(
-      `select t.*, m.storage_key from testimonials t left join media_assets m on m.id = t.photo_media_id
+      `select t.*, m.storage_key,
+         (t.submitted_by_email is not null and (
+            exists (select 1 from orders o where o.email = t.submitted_by_email and o.paid_at is not null)
+            or exists (select 1 from event_registrations r where r.attendee_email = t.submitted_by_email and r.status = 'confirmed')
+            or exists (select 1 from appointments a join contacts c on c.id = a.contact_id where c.email = t.submitted_by_email and a.status in ('confirmed','completed'))
+         )) as verified_purchase
+         from testimonials t left join media_assets m on m.id = t.photo_media_id
         where t.status = 'approved' and t.consent_confirmed order by t.featured desc, t.approved_at desc nulls last`,
     );
     return rows.map((t) => ({
       id: t.id as string, authorName: t.author_name as string, authorTitle: t.author_title as string, company: t.company as string,
       quote: t.quote as string, rating: t.rating as number | null, photoUrl: url(t.storage_key as string | null), featured: t.featured as boolean,
+      verifiedPurchase: Boolean(t.verified_purchase), date: t.approved_at ? new Date(t.approved_at as string).toISOString() : null,
     }));
   }),
   ["public-testimonials:v1"],

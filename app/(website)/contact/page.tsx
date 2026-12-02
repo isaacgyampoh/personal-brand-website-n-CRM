@@ -24,8 +24,14 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <PageHeader eyebrow="Contact" title="Let's *talk*" intro="Tell me a little about what you're working on. Every message is read personally." />
-      <div className="site-container grid gap-16 pb-28 lg:grid-cols-12">
-        <aside className="space-y-10 lg:col-span-4">
+      <div className="site-container section-y-sm grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <aside className="space-y-10 lg:col-span-5">
+          <div className="tone-ink rounded-[var(--site-radius)] p-8 md:p-10">
+            <p className="eyebrow">Get in touch</p>
+            <p className="display-sm mt-4">{s.brand.name}</p>
+            {s.brand.tagline && <p className="mt-3 leading-relaxed opacity-85">{s.brand.tagline}</p>}
+            <p className="mt-6 text-sm leading-relaxed opacity-85">Coaching, corporate training, speaking or partnerships — choose the type of enquiry and send a message. Every message is read personally.</p>
+          </div>
           <nav aria-label="Enquiry type" className="flex flex-col">
             {TYPES.map((t) => (
               <Link key={t.key} href={`/contact?type=${t.key}`} aria-current={type === t.key ? "true" : undefined}
@@ -45,7 +51,8 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           )}
           <SocialLinks social={s.social} />
         </aside>
-        <div className="lg:col-span-7 lg:col-start-6">
+        <div className="rounded-[var(--site-radius)] border border-[var(--line)] bg-[var(--paper)] p-6 md:p-10 lg:col-span-7">
+          <h2 className="display-sm mb-8">Send a message</h2>
           <EnquiryForm key={type} form={type} showOrg={type !== "contact"} showEventFields={type === "corporate_training"} defaultSubject={sp.service ? `Enquiry about ${sp.service.replace(/-/g, " ")}` : ""} />
         </div>
       </div>

@@ -16,23 +16,20 @@ export default async function ServicesPage() {
   for (const s of services) groups.set(s.category, [...(groups.get(s.category) ?? []), s]);
   return (
     <>
-      <PageHeader eyebrow="Work together" title="Ways to *work* together" intro="Choose the format that fits where you are — from a focused strategy session to sustained private mentorship." />
+      <PageHeader eyebrow="1-on-1" title="Work with *me*" intro="Choose the format that fits where you are — from a focused strategy session to sustained private mentorship." />
       {!services.length && <EmptyState title="Services are being updated." body="Please check back soon or get in touch directly."><Link href="/contact" className="btn btn-primary">Contact</Link></EmptyState>}
-      <div className="site-container pb-28">
+      <div className="site-container section-y-sm">
         {[...groups].map(([category, list]) => (
           <section key={category} className="mb-20" aria-labelledby={`cat-${category}`}>
-            <h2 id={`cat-${category}`} className="eyebrow mb-8 capitalize">{category.replace(/_/g, " ")}</h2>
-            <ul className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
+            <h2 id={`cat-${category}`} className="display-sm mb-8 text-center capitalize">{category.replace(/_/g, " ")}</h2>
+            <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {list.map((s) => (
-                <li key={s.id}>
-                  <Link href={`/services/${s.slug}`} className="group grid gap-4 py-10 md:grid-cols-12 md:items-baseline">
-                    <h3 className="display-md transition-colors group-hover:text-[var(--brand-accent)] md:col-span-5">{s.name}</h3>
-                    <p className="leading-relaxed text-[var(--muted-ink)] md:col-span-4">{s.summary}</p>
-                    <div className="flex items-center justify-between gap-4 md:col-span-3 md:flex-col md:items-end">
-                      <span className="font-semibold">{priceLabel(s.priceMinor, s.currency, s.priceDisplay)}</span>
-                      <span className="text-sm text-[var(--muted-ink)]">{s.durationMinutes} minutes</span>
-                    </div>
-                  </Link>
+                <li key={s.id} className="flex flex-col rounded-[var(--site-radius)] border border-[var(--line)] bg-[var(--paper)] p-6 md:p-8">
+                  <p className="eyebrow">{s.durationMinutes} minutes · {s.locationType === "online" ? "Online" : s.locationType === "phone" ? "Phone" : "In person"}</p>
+                  <h3 className="display-sm mt-4"><Link href={`/services/${s.slug}`} className="hover:text-[var(--brand-accent)]">{s.name}</Link></h3>
+                  <p className="mt-3 flex-1 leading-relaxed text-[var(--muted-ink)]">{s.summary}</p>
+                  <p className="mt-6 border-t border-[var(--line)] pt-5 font-display text-2xl">{priceLabel(s.priceMinor, s.currency, s.priceDisplay)}</p>
+                  <Link href={`/services/${s.slug}`} className="btn btn-primary mt-5 w-full justify-center">{s.bookingMode === "instant" ? "Book now" : s.bookingMode === "enquiry" ? "Enquire" : "View details"}</Link>
                 </li>
               ))}
             </ul>

@@ -2,7 +2,7 @@ import { getPublicSettings } from "@/lib/cache";
 import type { Metadata } from "next";
 import { getPublicEvents } from "@/features/website/application/public-queries";
 import { PageHeader, EmptyState } from "@/components/website/page-header";
-import { EventCard } from "@/components/website/cards";
+import { EventRow, EventPoster } from "@/components/website/cards";
 import { NewsletterForm } from "@/components/website/newsletter-form";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,21 +19,18 @@ export default async function MasterclassesPage() {
   return (
     <>
       <PageHeader eyebrow="Masterclasses" title="Learn in the *room*" intro="Live masterclasses, workshops and group programmes — online and in person." />
-      {live.length > 0 && (
-        <section className="site-container pb-16" aria-labelledby="live">
-          <h2 id="live" className="eyebrow mb-8">Happening now</h2>
-          <div className="grid gap-14 md:grid-cols-2">{live.map((e) => <EventCard key={e.id} e={e} />)}</div>
-        </section>
-      )}
-      <section className="site-container pb-24" aria-labelledby="upcoming">
-        <h2 id="upcoming" className="eyebrow mb-10">Upcoming</h2>
-        {upcoming.length ? (
-          <div className="space-y-20">
-            <EventCard e={upcoming[0]} featured />
-            {upcoming.length > 1 && <div className="grid gap-14 border-t border-[var(--line)] pt-14 md:grid-cols-2">{upcoming.slice(1).map((e) => <EventCard key={e.id} e={e} />)}</div>}
+      <section className="site-container section-y-sm" aria-labelledby="upcoming">
+        <div className="mx-auto mb-10 max-w-2xl text-center">
+          <p className="eyebrow">Classes</p>
+          <h2 id="upcoming" className="display-md mt-3">{live.length + upcoming.length ? "Register for a class" : "Upcoming classes"}</h2>
+        </div>
+        {live.length + upcoming.length ? (
+          <div className="mx-auto grid max-w-6xl gap-10">
+            {live.map((e) => <EventRow key={e.id} e={e} live />)}
+            {upcoming.map((e) => <EventRow key={e.id} e={e} />)}
           </div>
         ) : (
-          <div className="grid gap-10 md:grid-cols-2">
+          <div className="mx-auto grid max-w-4xl gap-10 md:grid-cols-2">
             <div><p className="display-sm">No dates are announced right now.</p><p className="mt-3 text-[var(--muted-ink)]">Join the newsletter to hear first when registration opens.</p></div>
             <NewsletterForm source="masterclasses" compact />
           </div>
@@ -42,8 +39,11 @@ export default async function MasterclassesPage() {
       {past.length > 0 && (
         <section className="tone-surface section-y-sm" aria-labelledby="past">
           <div className="site-container">
-            <h2 id="past" className="eyebrow mb-10">Previous sessions</h2>
-            <div className="grid gap-14 md:grid-cols-3">{past.map((e) => <EventCard key={e.id} e={e} />)}</div>
+            <div className="mx-auto mb-10 max-w-2xl text-center">
+              <p className="eyebrow">Programmes &amp; moments</p>
+              <h2 id="past" className="display-md mt-3">Previous classes</h2>
+            </div>
+            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">{past.map((e) => <EventPoster key={e.id} e={e} />)}</div>
           </div>
         </section>
       )}
