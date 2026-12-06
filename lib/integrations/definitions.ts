@@ -3,7 +3,7 @@
  * configure in Studio → Settings → Integrations. Shared by the UI (form
  * rendering) and the server (validation, status). Contains no secrets.
  */
-export type IntegrationProvider = "paystack" | "hubtel" | "google" | "zoom" | "smtp" | "r2" | "mnotify" | "ai";
+export type IntegrationProvider = "paystack" | "hubtel" | "google" | "zoom" | "smtp" | "r2" | "mnotify" | "ai" | "youtube" | "meta";
 
 export type FieldDef = {
   name: string;
@@ -22,7 +22,7 @@ export type FieldDef = {
 export type IntegrationDef = {
   provider: IntegrationProvider;
   name: string;
-  category: "Payments" | "Calendar & meetings" | "Communication" | "Storage" | "Content";
+  category: "Payments" | "Calendar & meetings" | "Communication" | "Storage" | "Content" | "Social media";
   summary: string;
   optional: boolean;
   modes: boolean;
@@ -173,6 +173,36 @@ export const INTEGRATIONS: IntegrationDef[] = [
     steps: ["Create an API key at console.anthropic.com, set a spending limit there, paste the key here, save and Test connection."],
   },
 ];
+
+INTEGRATIONS.push(
+  {
+    provider: "youtube", name: "YouTube figures", category: "Social media", optional: true, modes: false,
+    summary: "Optional: keeps the YouTube subscribers and total views in Social media & influence up to date (free YouTube Data API).",
+    fields: [
+      { name: "apiKey", label: "YouTube Data API key", type: "secret", required: true, placeholder: "AIza…" },
+      { name: "channelId", label: "Channel ID", type: "text", required: true, placeholder: "UC…", pattern: "^UC[A-Za-z0-9_-]{22}$", help: "YouTube → Settings → Advanced settings → Channel ID." },
+    ],
+    steps: [
+      "Open https://console.cloud.google.com, create (or choose) a project and enable “YouTube Data API v3”. It is free within Google's daily quota; no billing account is needed.",
+      "Create credentials → API key. Restrict it to the YouTube Data API v3.",
+      "Paste the key and the channel ID below, Save, then Test connection.",
+    ],
+  },
+  {
+    provider: "meta", name: "Instagram & Facebook figures", category: "Social media", optional: true, modes: false,
+    summary: "Optional: keeps Instagram followers and Facebook Page followers and likes up to date (free Meta Graph API).",
+    fields: [
+      { name: "accessToken", label: "Long-lived access token", type: "secret", required: true, help: "Needs instagram_basic and pages_read_engagement. Never shown again after saving." },
+      { name: "instagramUserId", label: "Instagram professional account ID", type: "text", pattern: "^[0-9]{5,30}$", help: "Only professional (Business/Creator) accounts linked to a Facebook Page have one." },
+      { name: "facebookPageId", label: "Facebook Page ID", type: "text", pattern: "^[0-9]{5,30}$", help: "Personal Facebook profiles have no API figures; a Page does." },
+    ],
+    steps: [
+      "Instagram must be a professional (Business or Creator) account linked to a Facebook Page. Personal profiles are updated by hand instead.",
+      "At https://developers.facebook.com create an app (type Business), add “Instagram Graph API”, and generate a long-lived Page access token with instagram_basic and pages_read_engagement. Meta does not charge for this.",
+      "Paste the token and IDs below, Save, then Test connection. Tokens expire after about 60 days; when the test fails, generate a new one.",
+    ],
+  },
+);
 
 export const integrationDef = (p: IntegrationProvider) => INTEGRATIONS.find((d) => d.provider === p)!;
 

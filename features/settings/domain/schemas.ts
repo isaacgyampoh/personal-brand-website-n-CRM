@@ -1,10 +1,18 @@
 import { z } from "zod";
+import { PLATFORMS } from "@/features/influence/domain/influence";
 
 const url = z.string().trim().max(500).refine((v) => v === "" || /^https:\/\//.test(v) || v.startsWith("/"), {
   message: "Must be an https:// URL or a site path",
 });
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a hex colour like #1a1a1a");
 const link = z.object({ label: z.string().trim().min(1).max(60), href: url });
+const metric = z.object({
+  value: z.number().int().min(0).max(100_000_000_000).nullable().default(null),
+  plus: z.boolean().default(false),
+  show: z.boolean().default(true),
+  updatedAt: z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/).default(""),
+  source: z.enum(["manual", "client", "api"]).default("manual"),
+});
 
 export const settingSchemas = {
   brand: z.object({
@@ -64,8 +72,25 @@ export const settingSchemas = {
     youtube: url.default(""),
     tiktok: url.default(""),
     facebook: url.default(""),
+    threads: url.default(""),
     podcast: url.default(""),
     other: url.default(""),
+  }),
+  /** Studio → Website → Social media & influence. Profile links stay in `social`. */
+  influence: z.object({
+    showCombined: z.boolean().default(true),
+    platforms: z.array(z.object({
+      platform: z.enum(PLATFORMS),
+      handle: z.string().trim().max(80).default(""),
+      hidden: z.boolean().default(false),
+      note: z.string().trim().max(200).default(""),
+      followers: metric.optional(), likes: metric.optional(), pageLikes: metric.optional(),
+      subscribers: metric.optional(), views: metric.optional(),
+    })).max(12).default([]),
+    sync: z.object({
+      lastRunAt: z.string().max(40).default(""),
+      lastResult: z.string().max(300).default(""),
+    }).default({ lastRunAt: "", lastResult: "" }),
   }),
   business: z.object({
     timezone: z.string().default("Africa/Accra"),

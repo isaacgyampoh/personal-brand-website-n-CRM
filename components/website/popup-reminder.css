@@ -5,7 +5,7 @@
 .pp-reminder {
   position: fixed; left: 1rem; bottom: 1rem; z-index: 38; /* above the page and booking button, below the header (40) and menu (45) */ max-width: min(17rem, calc(100vw - 2rem));
   display: grid; gap: 0.2rem; text-align: left; cursor: pointer;
-  padding: .85rem 1.1rem .9rem; border: 0; border-top: 2px solid var(--highlight, #f3aa14); border-radius: 0;
+  padding: .85rem 1.1rem .9rem; border: 1px solid color-mix(in oklab, var(--highlight, #f3aa14) 55%, transparent); border-top: 2px solid var(--highlight, #f3aa14); border-radius: 0;
   background: var(--deep, #522607); color: #fff;
   font-family: var(--font-body, Verdana), sans-serif;
   animation: pp-reminder-in 300ms ease-out backwards;

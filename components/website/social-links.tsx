@@ -1,17 +1,24 @@
 import type { Settings } from "@/features/settings/domain/schemas";
 import { BRAND_PATHS } from "./brand-icons";
+import type { PlatformEntry } from "@/features/influence/domain/influence";
 
 type Key = keyof Settings["social"];
 
 const LABELS: Record<Key, string> = {
-  linkedin: "LinkedIn", instagram: "Instagram", x: "X", youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook", podcast: "Podcast", other: "Website",
+  linkedin: "LinkedIn", instagram: "Instagram", x: "X", youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook", threads: "Threads", podcast: "Podcast", other: "Website",
 };
 
 export type SocialItem = { key: Key; label: string; href: string };
 
-/** The visitor-facing social profiles, in display order (only those filled in, in Studio). */
-export function socialList(social: Settings["social"]): SocialItem[] {
-  return (Object.keys(LABELS) as Key[]).filter((k) => social[k]).map((k) => ({ key: k, label: LABELS[k], href: social[k] }));
+/**
+ * The visitor-facing social profiles (only those with a link). Order and visibility come from
+ * Studio → Website → Social media & influence when it lists the platform; others follow.
+ */
+export function socialList(social: Settings["social"], influence?: PlatformEntry[]): SocialItem[] {
+  const listed = (influence ?? []).map((e) => e.platform as Key);
+  const hidden = new Set((influence ?? []).filter((e) => e.hidden).map((e) => e.platform));
+  const order = [...listed, ...(Object.keys(LABELS) as Key[]).filter((k) => !listed.includes(k))];
+  return order.filter((k) => social[k] && !hidden.has(k)).map((k) => ({ key: k, label: LABELS[k], href: social[k] }));
 }
 
 /** The platform's own mark (single colour, follows the text colour). "Website" uses a plain globe. */
@@ -27,8 +34,8 @@ export function BrandIcon({ name, className = "size-[1.1rem]" }: { name: Key; cl
 }
 
 /** Logo + name for each profile (contact page, link-in-bio, footer). */
-export function SocialLinks({ social, className = "", stacked = false }: { social: Settings["social"]; className?: string; stacked?: boolean }) {
-  const items = socialList(social);
+export function SocialLinks({ social, influence, className = "", stacked = false }: { social: Settings["social"]; influence?: PlatformEntry[]; className?: string; stacked?: boolean }) {
+  const items = socialList(social, influence);
   if (!items.length) return null;
   return (
     <ul className={`${stacked ? "space-y-2" : "flex flex-wrap gap-x-6 gap-y-3"} ${className}`}>

@@ -24,7 +24,7 @@ type Block = { type: string; props: Record<string, unknown> };
 type Doc = { root: unknown; content: Block[] };
 type PageRow = { id: string; seo: unknown; published_content: Doc | null; draft_content: Doc | null };
 
-const HOME_ORDER = ["Hero", "Stats", "ImageText", "Statement", "Services", "Events", "Speaking", "Gallery", "Logos", "Testimonials", "CallToAction"];
+const HOME_ORDER = ["Hero", "Stats", "Influence", "ImageText", "Statement", "Services", "Events", "Speaking", "Gallery", "Logos", "Testimonials", "CallToAction"];
 
 type Media = { url: string; alt: string; category: string; width: number | null; height: number | null };
 
@@ -61,6 +61,25 @@ async function main() {
   }, actor);
   console.log("settings: square corners; navigation reordered; header button → /contact");
 
+  // Social media & influence: seeded ONCE from Esther's own "Social Media Presence" note (client
+  // materials, copied 27 Nov 2026), and only while Studio has none — later edits are never overwritten.
+  // Facebook's figure reads "2.,5k" in that note, so it is stored but hidden until she confirms it.
+  if (!s.influence.platforms.length) {
+    const asOf = "2026-11-27";
+    const f = (value: number, plus: boolean, show = true) => ({ value, plus, show, updatedAt: asOf, source: "client" as const });
+    const handle = (u: string, re: RegExp) => (u.match(re)?.[1] ?? "");
+    await saveSetting("influence", {
+      showCombined: true,
+      platforms: [
+        { platform: "linkedin", handle: s.profile.fullName || s.brand.name, hidden: false, followers: f(27200, true) },
+        { platform: "instagram", handle: `@${handle(s.social.instagram, /instagram\.com\/([^/?#]+)/)}`.replace(/^@$/, ""), hidden: false, followers: f(1400, true) },
+        { platform: "tiktok", handle: handle(s.social.tiktok, /tiktok\.com\/(@[^/?#]+)/), hidden: false, followers: f(149, false) },
+        { platform: "facebook", handle: handle(s.social.facebook, /facebook\.com\/([^/?#]+)/), hidden: false, followers: f(2500, false, false), note: "Client note reads “2.,5k” — confirm before showing." },
+      ].filter((p) => (s.social as Record<string, string>)[p.platform]),
+    }, actor);
+    console.log("influence: seeded from the client's Social Media Presence note (Facebook figure hidden until confirmed)");
+  }
+
   // Photographs from the media library (never the hero portrait twice on one page).
   const media = await db.query<Media>(
     `select '/media/' || storage_key as url, alt_text as alt, category, width, height from media_assets
@@ -88,7 +107,6 @@ async function main() {
       items: [
         { value: "No. 1", label: "Personal Branding & Thought Leadership, Ghana", note: "Favikon, 2026" },
         { value: "No. 23", label: "LinkedIn, Ghana", note: "Favikon, 2026" },
-        { value: "27.2k+", label: "LinkedIn followers", note: "" },
         { value: "2,000+", label: "Professionals trained", note: "" },
       ],
     },
@@ -119,6 +137,12 @@ async function main() {
     body: "Book one-to-one coaching, bring Esther in to train your team, or invite her to speak at your event.",
   };
 
+  // Social media & influence: live figures from Studio → Website → Social media & influence.
+  const influenceBlock = (existing: Block | undefined, tone: string): Block => ({
+    type: "Influence",
+    props: { ...(existing?.props ?? { id: `Influence-${randomUUID()}` }), eyebrow: "Social media", heading: "Esther on *social media*", intro: "", tone, hidden: false },
+  });
+
   const set: Record<string, (p: Record<string, unknown>) => Record<string, unknown>> = {
     Hero: (p) => ({
       ...p, variant: "editorial", tone: "ink",
@@ -143,7 +167,7 @@ async function main() {
 
   const visible: Block[] = [];
   for (const t of HOME_ORDER) {
-    const b = t === "Stats" ? stats : t === "Statement" ? statement : byType(t);
+    const b = t === "Stats" ? stats : t === "Statement" ? statement : t === "Influence" ? influenceBlock(byType("Influence"), "ink") : byType(t);
     if (!b) continue;
     visible.push({ ...b, props: { ...(set[t]?.(b.props) ?? b.props), hidden: false } });
   }
@@ -164,6 +188,10 @@ async function main() {
       if (b.type === "CallToAction") return { ...b, props: { ...b.props, ...closing, tone: "ink" } };
       return b;
     });
+    if (!content.some((b) => b.type === "Influence")) {
+      const at = content.findIndex((b) => b.type === "Profile");
+      content.splice(at >= 0 ? at + 1 : content.length, 0, influenceBlock(undefined, "ink"));
+    }
     await saveDraft(about.id, { root: aboutDoc.root ?? { props: {} }, content }, about.seo ?? {}, actor);
     await publishPage(about.id, actor, "Editorial layout");
     console.log("about: speaking-photo opener, event photographs");
@@ -182,6 +210,10 @@ async function main() {
       if (b.type === "CallToAction") return { ...b, props: { ...b.props, ...closing, tone: "ink" } };
       return b;
     });
+    if (!content.some((b) => b.type === "Influence")) {
+      const at = content.findIndex((b) => b.type === "Stats");
+      content.splice(at >= 0 ? at + 1 : 1, 0, influenceBlock(undefined, "ink"));
+    }
     await saveDraft(portfolio.id, { root: pDoc.root ?? { props: {} }, content }, portfolio.seo ?? {}, actor);
     await publishPage(portfolio.id, actor, "Editorial layout");
     console.log("portfolio: recognition feature, citation-photo opener");

@@ -1,6 +1,7 @@
 "use client";
 
 import { SocialIcons, type SocialItem } from "./social-links";
+import { useBackToClose } from "./use-back-close";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -32,6 +33,8 @@ export function SiteHeader(props: Props) {
   const [solid, setSolid] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  // Android Back closes the menu; links inside it replace the menu's history entry.
+  const go = useBackToClose(open, () => setOpen(false));
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -137,7 +140,7 @@ export function SiteHeader(props: Props) {
       <div id="site-menu" ref={panelRef} role="dialog" aria-modal="true" aria-label="Menu" hidden={!open} className="menu-panel">
         <div className="site-container flex min-h-full flex-col">
           <div className="flex h-[var(--header-h)] items-center justify-between">
-            <Link href="/" onClick={() => setOpen(false)} className="font-display text-[0.95rem] uppercase tracking-[0.14em] sm:text-[1.02rem]"><span className="sm:hidden">{short}</span><span className="hidden sm:inline">{mark}</span></Link>
+            <Link href="/" onClick={(e) => go(e, "/")} className="font-display text-[0.95rem] uppercase tracking-[0.14em] sm:text-[1.02rem]"><span className="sm:hidden">{short}</span><span className="hidden sm:inline">{mark}</span></Link>
             <button type="button" onClick={close} data-autofocus className="group inline-flex min-h-11 items-center gap-3 text-[0.86rem]">
               <span>Close</span>
               <span aria-hidden className="relative block size-5">
@@ -151,7 +154,7 @@ export function SiteHeader(props: Props) {
               <ol className="menu-stagger">
                 {props.links.map((l, i) => (
                   <li key={l.href} className="border-b border-[var(--line)]">
-                    <Link href={l.href} onClick={() => setOpen(false)} aria-current={isActive(l.href) ? "page" : undefined} className="menu-link py-3 md:py-4">
+                    <Link href={l.href} onClick={(e) => go(e, l.href)} aria-current={isActive(l.href) ? "page" : undefined} className="menu-link py-3 md:py-4">
                       <small aria-hidden>{String(i + 1).padStart(2, "0")}</small>{l.label}
                     </Link>
                   </li>
@@ -169,7 +172,7 @@ export function SiteHeader(props: Props) {
                   <SocialIcons items={props.social} className="-ml-3 mt-1" />
                 </div>
               )}
-              {props.cta.label && props.cta.href && <Link href={props.cta.href} onClick={() => setOpen(false)} className="btn btn-accent self-start">{props.cta.label}</Link>}
+              {props.cta.label && props.cta.href && <Link href={props.cta.href} onClick={(e) => go(e, props.cta.href)} className="btn btn-accent self-start">{props.cta.label}</Link>}
             </div>
           </div>
         </div>

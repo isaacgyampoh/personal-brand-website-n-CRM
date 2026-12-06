@@ -71,7 +71,7 @@ export function buildPuckConfig(rootClassName: string, themeCss: string): Config
       headers: { title: "Openers", components: ["Hero", "Pathways", "Statement"] },
       story: { title: "Story & text", components: ["Profile", "Introduction", "EditorialText", "ImageText", "Timeline"] },
       offers: { title: "Offers (live data)", components: ["Services", "Events", "Courses", "BookingCard", "Pricing"] },
-      proof: { title: "Proof", components: ["Testimonials", "Stats", "Logos", "Speaking"] },
+      proof: { title: "Proof", components: ["Testimonials", "Stats", "Influence", "Logos", "Speaking"] },
       media: { title: "Media", components: ["Gallery", "Video"] },
       convert: { title: "Conversion", components: ["CallToAction", "Newsletter", "Assessment", "Faq", "Articles"] },
       layout: { title: "Layout", components: ["Spacer"] },
@@ -157,6 +157,8 @@ export function buildPuckConfig(rootClassName: string, themeCss: string): Config
         showExpertise: toggle("Show areas of expertise"), showQualifications: toggle("Show qualifications"),
         showAchievements: toggle("Show recognition"), showMission: toggle("Show mission & vision"), tone,
       }, () => <LivePlaceholder title="Biography" note="Shows the biography, expertise, qualifications and recognition from Studio → Business profile." />),
+      Influence: C("Influence", "Social media & influence (live)", { eyebrow: text("Eyebrow"), heading: area("Heading"), intro: area("Introduction"), tone },
+        () => <LivePlaceholder title="Social media & influence" note="Shows the platforms, accounts and figures from Studio → Website → Social media & influence." />),
       Spacer: C("Spacer", "Spacer / divider", { size: select("Size", [["sm", "Small"], ["md", "Medium"], ["lg", "Large"]]), divider: toggle("Show line") }, (p) => <S.Spacer {...(p as object as Parameters<typeof S.Spacer>[0])} />),
     },
   } as unknown as Config;

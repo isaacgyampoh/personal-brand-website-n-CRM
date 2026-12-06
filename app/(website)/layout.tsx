@@ -44,7 +44,7 @@ export default async function WebsiteLayout({ children }: { children: React.Reac
         title={s.brand.professionalTitle}
         links={s.navigation.header}
         cta={s.navigation.cta}
-        social={socialList(s.social)}
+        social={socialList(s.social, s.influence.platforms)}
         email={s.contact.email}
       />
       {/* The header is fixed: pages start below it; dark openers slide underneath (-mt). */}

@@ -3,6 +3,7 @@ import type { Block, BlockProps } from "@/features/website-builder/domain/blocks
 import {
   getPublicArticles, getPublicCourses, getPublicEvents, getPublicServices, getPublicTestimonials, type PublicTestimonial,
 } from "@/features/website/application/public-queries";
+import { InfluenceSection } from "./influence";
 import { ArticleCard, CourseCard, EventRow, ServiceRow, priceLabel } from "./cards";
 import { Emphasis, Paragraphs } from "./emphasis";
 import { getPublicSettings } from "@/lib/cache";
@@ -146,6 +147,12 @@ async function BookingCard(p: BlockProps<"BookingCard"> & N) {
 const lines = (t: string) => t.split("\n").map((l) => l.replace(/^[-•*]\s*/, "").trim()).filter(Boolean);
 
 /** Biography rendered live from Studio → Business profile: portrait, story, then the record (recognition, expertise). */
+/** Where Esther publishes, with the verified figures kept in Studio. Hidden when no profile links exist. */
+async function Influence(p: BlockProps<"Influence"> & N) {
+  const s = await getPublicSettings();
+  return <InfluenceSection settings={s} n={p._n} eyebrow={p.eyebrow} heading={p.heading} intro={p.intro} tone={p.tone} />;
+}
+
 async function Profile(p: BlockProps<"Profile"> & N) {
   const s = await getPublicSettings();
   const bio = s.profile.longBio || s.brand.shortBio;
@@ -201,7 +208,7 @@ async function Profile(p: BlockProps<"Profile"> & N) {
 
 const RENDERERS: { [K in Block["type"]]: (p: BlockProps<K>) => React.ReactNode | Promise<React.ReactNode> } = {
   Hero, Pathways, Introduction, Statement, EditorialText, ImageText, Services, Events, Courses, Articles, Testimonials, Stats, Logos,
-  Timeline, Speaking, Gallery, Video, Faq, Pricing, Newsletter, CallToAction, BookingCard, Assessment, Spacer, Profile,
+  Timeline, Speaking, Gallery, Video, Faq, Pricing, Newsletter, CallToAction, BookingCard, Assessment, Spacer, Profile, Influence,
 };
 
 /** Live sections with nothing to show right now (so they are skipped, and numbering has no gaps). */

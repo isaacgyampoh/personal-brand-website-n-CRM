@@ -177,6 +177,161 @@ setting.
   - The full name was truncated on phones; it now reads "Esther Karikari".
   - The menu CTA was invisible on the dark panel.
 
+## Final polish: social media, real-device testing (December 2026)
+
+### Social media and influence
+
+- **Public section.**
+  - The section ("Esther on social media") is on Home, after the
+    recognition figures, and on About and Portfolio.
+  - Speaking has a one-line summary that links to it.
+  - `/links` has a single-column list.
+  - Each platform shows its official logo, account name, main figure and a
+    Follow link.
+  - "Figures as of" shows the date of the oldest figure.
+- **Honest figures** (`features/influence/domain/influence.ts`, unit-tested):
+  - Figures are rounded down, never up (27,249 → "27.2k").
+  - "+" appears when a figure is a lower bound or when rounding dropped
+    digits.
+  - "Combined followers" adds follower counts only, never likes, page likes,
+    subscribers or views.
+  - It needs at least two platforms, and it is labelled as counted on each
+    platform, not unique people.
+  - Hidden platforms, platforms without a link and figures switched off are
+    never shown.
+- **Studio → Website → Social media & influence**
+  (`/admin/website/social`).
+  - Per platform: add, remove, reorder or hide it; set the link and account
+    name.
+  - Per figure: the exact number, "at least", whether to show it publicly,
+    an "as of" date and a source note.
+  - A combined-followers switch shows a live preview of the result.
+  - The page also has a live preview of `/links`.
+  - It needs the `website:edit` permission.
+- **Automatic updates, free official APIs only.**
+  - YouTube Data API v3 (API key and channel ID).
+  - Meta Graph API: Instagram professional account `followers_count`, and
+    Facebook Page `followers_count` / `fan_count`.
+  - Credentials are entered in the Integration Centre, under the new
+    category "Social media". They are stored encrypted like the other
+    integrations and never sent to the browser.
+  - The daily worker job is `cron.social_metrics`. The Studio page also has
+    an "Update now" button, limited to one run every 10 minutes.
+  - A failed, missing or zero result never replaces a stored figure.
+  - LinkedIn, TikTok and X have no free official follower API for this kind
+    of account, so they stay manual. No scraping and no paid or third-party
+    services are used.
+  - Neither integration is configured. Nothing runs until Esther's own
+    credentials are added.
+- **Migration** `20261206000013_social_integrations.sql` allows the
+  `youtube` and `meta` providers. The worker applies it during deploy.
+- **Figures seeded** from the client file "Social Media Presence.txt",
+  copied on 27 Nov 2026 and dated as of that day:
+
+| Platform | Account | Figure shown | Source |
+| --- | --- | --- | --- |
+| LinkedIn | Esther Adwoa Gyanwah Karikari | 27.2k+ followers | Client file |
+| Instagram | @adwoa_gyanwah | 1.4k+ followers | Client file |
+| TikTok | @adwoagyanwah4 | 149 followers | Client file |
+| Facebook | adwoa.gyanwah.5 | Not shown | The client file reads "2.,5k". Hidden until Esther confirms it. |
+
+  - Combined followers: 28.7k+ across LinkedIn, Instagram and TikTok.
+  - The "27.2k+ LinkedIn followers" figure was removed from the stats strip,
+    because it now appears in the social section.
+- **Profile links**, checked in real Chrome on the phone (page title only):
+  - Facebook: "Adwoa Gyanwah (@adwoa.gyanwah.5)".
+  - TikTok: "Esther Adwoa Gyanwah Karikari (@adwoagyanwah4)".
+  - Instagram: the profile path opens.
+  - LinkedIn: shows a security check to automated visits, so it needs one
+    manual tap to confirm. The URL is from the client file.
+- **Logos:**
+  - Simple Icons paths (CC0): simple-icons 9.21.0 for LinkedIn, 16.40.0
+    for Threads.
+  - Each logo is shown unaltered in one colour, next to the platform's name,
+    and links to Esther's own profile. This is the use the platforms' brand
+    guidelines allow.
+
+### Real-device testing (Google Pixel 9 Pro XL, Android 17, Chrome 158)
+
+- **Method.**
+  - Real Chrome was driven over USB through its DevTools socket, in one test
+    tab only. The phone's other tabs were not touched.
+  - Taps were real touchscreen input (`adb shell input tap`).
+  - Screenshots were taken from the phone's screen (`adb exec-out
+    screencap`).
+- **Page audit, 15 pages.**
+  - No horizontal overflow, no broken images, CLS 0.
+  - No visible text clipped. The only items reported were screen-reader-only
+    labels.
+- **Defects found on the phone and fixed:**
+  - The masterclass reminder tab covered the hero buttons on first load. It
+    now steps aside while the opening section and the footer are on screen.
+    It also has a thin gold edge, so it doesn't blend into dark sections.
+  - Android Back with an overlay open used to leave the page. Now Back
+    closes the menu, or a pop-up opened by the visitor, and stays on the
+    page.
+    - A menu link followed by Back returns to the previous page, with no
+      dead step.
+    - A pop-up that opened on its own leaves Back alone, so Back goes to the
+      previous page as normal. Chrome skips history entries added before a
+      visitor has interacted with the page, so adding one would make Back
+      skip a page.
+- **Keyboard.** On the contact form, the keyboard opens, the focused message
+  field stays visible above it, typing works, and nothing floats over the
+  form.
+- **Larger text.**
+  - Chrome applies the system font size only after Chrome restarts. To
+    avoid disturbing the phone's open tabs, the same layout was checked by
+    applying Chrome's page zoom in the test tab.
+  - At 130%: no overflow and no clipping on 7 key pages.
+  - At 200% (224 CSS px, below the 320 px WCAG reflow width): small
+    overflows. At 320 px nothing overflows. The `/links` masterclass card
+    now stacks below 360 px.
+
+### Performance cause (Contact page variance)
+
+- Time to first byte is about 10 ms in fast and slow runs alike. The
+  variation was render delay, not the server.
+- Two unused web fonts (about 108 KB) were preloaded at high priority on
+  every page, including the live site. They are no longer preloaded
+  (`lib/fonts.ts`).
+- The HTML is sent uncompressed, because `Cache-Control: no-transform`
+  stops Cloudflare Email Obfuscation from rewriting email links, which
+  breaks hydration.
+  - Turning Email Obfuscation off in Cloudflare (free; Scrape Shield) would
+    allow removing `no-transform` and compressing the HTML.
+  - That is a dashboard setting for the owner to approve. It is not changed
+    here.
+
+### Final regression (6 Dec 2026, on the final build)
+
+| Check | Result |
+| --- | --- |
+| TypeScript | Pass |
+| ESLint | 0 errors (19 warnings, pre-existing) |
+| Unit and integration tests (vitest) | 154 / 154 passed, including 6 new tests for the social figures |
+| End-to-end (Playwright) | 48 / 48 passed |
+| Accessibility (axe, WCAG A + AA) | 0 violations on 20 public pages at each of 1440, 768 and 390 px |
+| Internal links | 29 pages crawled, 54 URLs checked, 0 broken |
+| Real phone (Pixel 9 Pro XL) | 15 pages: no overflow, no broken images, CLS 0. Back button, keyboard and 130% zoom checks pass. |
+
+Lighthouse 12, mobile with simulated throttling, median of 5 runs (local):
+
+| Page | Score | LCP | CLS |
+| --- | --- | --- | --- |
+| Contact | 97 (97 on all five runs; before: 87–94, alternating) | 2.49 s | 0 |
+| Home | 94 | 2.94 s | 0 |
+| Links | 97 | 2.65 s | 0 |
+
+- **Studio preview:** the public site sends `X-Frame-Options: DENY`, so
+  Studio cannot show it in a frame. The Social media page now renders its
+  preview inline instead, with the same component the link-in-bio page
+  uses. The security header is unchanged.
+- **Local preview owner:** the owner account in the local preview database
+  was enrolled in two-step sign-in through the normal flow. Its secret is
+  in the gitignored `.data/preview` folder. Production accounts are
+  untouched.
+
 ## Screenshots and comparisons
 
 These are stored outside the repository, in `.data/preview/screens/`

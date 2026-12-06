@@ -133,6 +133,8 @@ export const blockSchemas = {
     showExpertise: z.boolean().default(true), showQualifications: z.boolean().default(true),
     showAchievements: z.boolean().default(true), showMission: z.boolean().default(true), tone,
   }),
+  /** Live social media & influence from Studio → Website → Social media & influence. */
+  Influence: z.object({ id, eyebrow: text(80), heading: text(160), intro: text(400), tone }),
   Spacer: z.object({ id, size: z.enum(["sm", "md", "lg"]).default("md"), divider: z.boolean().default(false) }),
 } as const;
 

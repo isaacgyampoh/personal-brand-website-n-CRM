@@ -4,6 +4,7 @@ import { getPublicAppearances, getPublishedPage, getSpeakingTopics } from "@/fea
 import { RenderBlocks } from "@/components/website/blocks";
 import { PageHeader } from "@/components/website/page-header";
 import { EnquiryForm } from "@/components/website/enquiry-form";
+import { InfluenceLine } from "@/components/website/influence";
 import type { PageData } from "@/features/website-builder/domain/blocks";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -12,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function SpeakingPage() {
-  const [page, topics, appearances] = await Promise.all([getPublishedPage("speaking"), getSpeakingTopics(), getPublicAppearances()]);
+  const [page, topics, appearances, settings] = await Promise.all([getPublishedPage("speaking"), getSpeakingTopics(), getPublicAppearances(), getPublicSettings()]);
   const engagements = appearances.filter((a) => a.kind === "speaking_engagement");
   const today = new Date().toISOString().slice(0, 10);
   const day = (d: string) => new Date(d).toISOString().slice(0, 10);
@@ -24,6 +25,10 @@ export default async function SpeakingPage() {
     <>
       {/* The page always opens with a banner and its main heading, unless the Studio content starts with its own hero. */}
       {(content?.content[0] as { type?: string } | undefined)?.type !== "Hero" && <PageHeader eyebrow="Speaking" title="Speaking and *training*" intro="Keynotes, panels and workshops on LinkedIn visibility and personal branding for universities, schools, businesses and professional communities." />}
+      {/* Verified reach, for organisers weighing an invitation (Studio → Website → Social media & influence). */}
+      <div className="site-container ed-grid">
+        <InfluenceLine settings={settings} className="col-span-12 border-t border-[var(--line)] pt-5 text-[0.9rem] leading-relaxed text-[var(--muted-ink)] md:col-span-8 md:col-start-5 lg:col-span-6 lg:col-start-7" />
+      </div>
       {content?.content.length ? <RenderBlocks blocks={content.content} /> : null}
       {topics.length > 0 && (
         <section className="site-container section-y-sm" aria-labelledby="topics">

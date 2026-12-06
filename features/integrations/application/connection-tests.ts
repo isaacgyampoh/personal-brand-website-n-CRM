@@ -9,6 +9,7 @@ import { testAiConnection } from "@/features/ai/application/assistant";
 import { createR2Storage } from "@/lib/storage";
 import { testGoogle } from "./google";
 import { testZoom } from "./zoom";
+import { fetchMeta, fetchYouTube } from "@/features/influence/application/sync";
 
 /**
  * Runs a REAL connection test against the provider with the stored
@@ -73,6 +74,14 @@ async function run(provider: IntegrationProvider, v: Record<string, string>, mod
       return testAiConnection(v.apiKey, v.model || "claude-opus-5-5");
     case "zoom":
       return testZoom({ accountId: v.accountId, clientId: v.clientId, clientSecret: v.clientSecret, hostUser: v.hostUser || "me", waitingRoom: v.waitingRoom !== "false" });
+    case "youtube": {
+      const r = await fetchYouTube(v);
+      return `Channel found: ${r.youtube?.subscribers ?? "hidden"} subscribers, ${r.youtube?.views ?? 0} views`;
+    }
+    case "meta": {
+      const r = await fetchMeta(v);
+      return [r.instagram && `Instagram: ${r.instagram.followers ?? "?"} followers`, r.facebook && `Facebook Page: ${r.facebook.followers ?? "?"} followers`].filter(Boolean).join(" · ");
+    }
     default:
       throw new Error("Unknown integration");
   }

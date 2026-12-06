@@ -13,7 +13,7 @@ function shortName(name: string) {
 
 export function SiteFooter({ settings: s }: { settings: Settings }) {
   const year = new Date().getFullYear();
-  const social = socialList(s.social);
+  const social = socialList(s.social, s.influence.platforms);
   const cta = s.navigation.cta.label && s.navigation.cta.href ? s.navigation.cta : { label: "Contact", href: "/contact" };
   const place = [s.contact.city, s.contact.country].filter(Boolean).join(", ");
   return (
@@ -52,7 +52,7 @@ export function SiteFooter({ settings: s }: { settings: Settings }) {
             {social.length > 0 && (
               <div>
                 <p className="t-label">Follow</p>
-                <SocialLinks social={s.social} stacked className="mt-4" />
+                <SocialLinks social={s.social} influence={s.influence.platforms} stacked className="mt-4" />
               </div>
             )}
             <div>

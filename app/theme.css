@@ -262,6 +262,9 @@
   --line: color-mix(in oklab, #fff 18%, transparent);
 }
 .tone-ink .marker b, .on-dark .marker b { color: #fff; }
+/* Large figures (social influence): deep brown on light sections, gold on dark ones. */
+.site, .tone-paper, .tone-surface { --figure: var(--deep); }
+.tone-ink, .on-dark { --figure: var(--highlight); }
 .tone-ink :is(.display-xl, .display-lg, .display-md, .display-sm, .t-giant, .t-statement) em,
 .on-dark :is(.display-xl, .display-lg, .display-md, .display-sm, .t-giant, .t-statement) em { color: var(--highlight); }
 .tone-ink .lede, .on-dark .lede { color: color-mix(in oklab, #fff 86%, var(--deep)); }

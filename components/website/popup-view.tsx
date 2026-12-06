@@ -4,6 +4,7 @@ import "./popup.css";
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { subscribeAction } from "@/features/website/presentation/public-actions";
 import type { PublicPopup } from "@/features/popups/domain/popups";
+import { useBackToClose } from "./use-back-close";
 
 type Props = {
   popup: PublicPopup;
@@ -65,6 +66,8 @@ export function PopupView({ popup: p, onClose, onCta, mode = "live" }: Props) {
   const card = useRef<HTMLDivElement>(null);
   const uid = useId();
   const modal = p.layout !== "sheet";
+  // Android Back dismisses the pop-up (live modal layouts) instead of leaving the page.
+  const go = useBackToClose(mode === "live" && modal, () => onClose("dismiss"));
   const left = useCountdown(p.layout === "countdown" ? p.event?.countdownTo : undefined, () => mode === "live" && onClose("expired"));
 
   useEffect(() => {
@@ -125,7 +128,7 @@ export function PopupView({ popup: p, onClose, onCta, mode = "live" }: Props) {
             )}
             <div className="pp-foot">
               {p.kind === "newsletter" ? <Newsletter popupId={p.id} buttonText={p.buttonText} onSubmit={onCta} /> : (
-                <a className="pp-cta" href={p.href || "#"} onClick={(ev) => { if (mode !== "live") { ev.preventDefault(); return; } onCta(); }}
+                <a className="pp-cta" href={p.href || "#"} onClick={(ev) => { if (mode !== "live") { ev.preventDefault(); return; } onCta(); go(ev, p.href); }}
                   {...(external ? { target: "_blank", rel: "noopener" } : {})}>{p.buttonText || "Register now"}</a>
               )}
             </div>
@@ -154,7 +157,7 @@ export function PopupView({ popup: p, onClose, onCta, mode = "live" }: Props) {
             <Newsletter popupId={p.id} buttonText={p.buttonText} onSubmit={onCta} />
           ) : (
             <div className="pp-actions">
-              <a className="pp-cta" href={p.href || "#"} onClick={(ev) => { if (mode !== "live") { ev.preventDefault(); return; } onCta(); }}
+              <a className="pp-cta" href={p.href || "#"} onClick={(ev) => { if (mode !== "live") { ev.preventDefault(); return; } onCta(); go(ev, p.href); }}
                 {...(external ? { target: "_blank", rel: "noopener" } : {})}>
                 {p.buttonText || "Learn more"}
               </a>

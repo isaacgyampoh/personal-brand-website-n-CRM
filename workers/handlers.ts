@@ -10,6 +10,7 @@ import { syncAppointment, syncEventMeeting } from "@/features/integrations/appli
 import { syncGoogleBusy } from "@/features/integrations/application/google";
 import { sendCampaignBatch } from "@/features/marketing/application/campaigns";
 import * as scheduled from "@/features/automation/application/scheduled";
+import { syncSocialMetrics } from "@/features/influence/application/sync";
 
 type Handler = (payload: Record<string, unknown>) => Promise<unknown>;
 
@@ -24,6 +25,11 @@ export const handlers: Record<string, Handler> = {
   "campaign.send_batch": (p) => sendCampaignBatch(String(p.campaignId)),
 
   // Periodic tasks (enqueued by the scheduler in worker.ts)
+  "cron.social_metrics": async () => {
+    const result = await syncSocialMetrics(null, { skipIfNoSource: true });
+    if (result) await scheduled.requestRevalidation(["settings", "pages"]).catch(() => undefined);
+    return { result };
+  },
   "cron.reconcile_payments": () => scheduled.reconcilePendingPayments(),
   "cron.expire_holds": () => scheduled.expireHoldsAndOrders(),
   "cron.reminders": async () => ({ appts: await scheduled.sendAppointmentReminders(), events: await scheduled.sendEventReminders() }),
@@ -51,4 +57,5 @@ export const SCHEDULE: [string, number][] = [
   ["cron.calendar_reminders", 5],
   ["cron.google_busy", 10],
   ["cron.cleanup", 24 * 60],
+  ["cron.social_metrics", 24 * 60],
 ];

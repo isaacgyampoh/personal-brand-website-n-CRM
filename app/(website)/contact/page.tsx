@@ -48,7 +48,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               {(s.contact.address || s.contact.city) && <div><dt className="t-label">Based in</dt><dd className="mt-1.5">{[s.contact.address, s.contact.city, s.contact.country].filter(Boolean).join(", ")}</dd></div>}
             </dl>
           )}
-          <SocialLinks social={s.social} />
+          <SocialLinks social={s.social} influence={s.influence.platforms} />
         </aside>
         <div className="col-span-12 border-t-2 border-[var(--ink)] pt-8 md:col-span-7 md:col-start-6">
           <h2 className="display-sm mb-10">Send a message</h2>

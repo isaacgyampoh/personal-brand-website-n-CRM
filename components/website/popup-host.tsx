@@ -119,22 +119,28 @@ export function PopupHost() {
     track(reminder.id, "impression", path);
   }, [reminder, path]);
 
-  // The reminder steps aside while the footer is on screen (it would sit on the newsletter form and the closing wordmark).
-  const [atFooter, setAtFooter] = useState(false);
+  // The reminder steps aside while the opening section is on screen (it would sit on the hero's own
+  // buttons, which already lead to the masterclass) and while the footer is (newsletter form, wordmark).
+  const [stepAside, setStepAside] = useState(false);
   useEffect(() => {
-    const footer = reminder && !active ? document.querySelector("footer") : null;
-    if (!footer || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([e]) => setAtFooter(e.isIntersecting), { rootMargin: "0px 0px -12% 0px" });
-    io.observe(footer);
-    return () => { io.disconnect(); setAtFooter(false); };
-  }, [reminder, active]);
+    if (!reminder || active || typeof IntersectionObserver === "undefined") return;
+    const targets = [document.querySelector("main > :not(script, style, link, template, noscript)"), document.querySelector("footer")].filter((t): t is Element => t !== null);
+    if (!targets.length) return;
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) { if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target); }
+      setStepAside(visible.size > 0);
+    }, { rootMargin: "0px 0px -12% 0px" });
+    targets.forEach((t) => io.observe(t));
+    return () => { io.disconnect(); setStepAside(false); };
+  }, [reminder, active, path]);
 
   if (active) return <PopupView popup={active} onClose={close} onCta={cta} />;
   // Not on the masterclass pages themselves, where the same event is already on screen.
   if (reminder && !path.startsWith("/masterclasses")) {
     const e = reminder.event;
     return (
-      <button type="button" onClick={reopen} className="pp-reminder" data-hidden={atFooter || undefined} tabIndex={atFooter ? -1 : undefined} aria-hidden={atFooter || undefined} aria-label={`Registration open: ${reminder.heading}. Show details`}>
+      <button type="button" onClick={reopen} className="pp-reminder" data-hidden={stepAside || undefined} tabIndex={stepAside ? -1 : undefined} aria-hidden={stepAside || undefined} aria-label={`Registration open: ${reminder.heading}. Show details`}>
         <span className="pp-reminder-eyebrow">Registration open</span>
         <span className="pp-reminder-title">{reminder.heading}</span>
         {e && <span className="pp-reminder-meta">{[e.dateLabel.replace(/ at .*/, ""), e.priceLabel].join(" · ")}</span>}

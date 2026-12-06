@@ -1,10 +1,12 @@
 import { Cormorant_Garamond, Fraunces, Geist, Instrument_Serif, Inter, Manrope, Playfair_Display, Source_Sans_3 } from "next/font/google";
 
-// Signature (default): Fraunces (variable) + Manrope
-export const fraunces = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-fraunces", display: "swap" });
+// Optional pairs (Studio → Theme → Typography). None is preloaded: the site default is the
+// "system" pair (Times New Roman + Verdana), and preloading unused fonts cost ~108 KB per page view.
+// Signature: Fraunces (variable) + Manrope
+export const fraunces = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-fraunces", display: "swap", preload: false });
 // Editorial: Cormorant Garamond + Manrope
 export const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-cormorant", display: "swap", preload: false });
-export const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+export const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap", preload: false });
 // Classic: Playfair Display + Source Sans 3 (not preloaded unless selected)
 export const playfair = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-playfair", display: "swap", preload: false });
 export const sourceSans = Source_Sans_3({ subsets: ["latin"], variable: "--font-source-sans", display: "swap", preload: false });
