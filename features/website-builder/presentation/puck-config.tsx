@@ -78,11 +78,12 @@ export function buildPuckConfig(rootClassName: string, themeCss: string): Config
     },
     components: {
       Hero: C("Hero", "Hero", {
-        variant: select("Layout", [["photo-card", "Photo card (rounded, text over photo)"], ["banner", "Photo banner (centred title)"], ["editorial", "Editorial split (portrait)"], ["statement", "Typographic statement"], ["portrait-full", "Full-bleed portrait"]]),
-        eyebrow: text("Eyebrow"), headline: area("Headline (wrap words in *asterisks* for italics)"), emphasis: text("Highlighted ending (italic)"),
+        variant: select("Layout", [["editorial", "Portrait with statement (homepage)"], ["banner", "Page opener: title + photo"], ["statement", "Typographic statement (no photo)"]]),
+        eyebrow: text("Small line (e.g. professional title)"), headline: area("Headline / name (wrap words in *asterisks* for italics)"),
+        statement: text("Large statement across the portrait (homepage, short)"), emphasis: text("Highlighted ending (italic)"),
         body: area("Introduction"), primaryCta: cta("Primary button"), secondaryCta: cta("Secondary link"),
         imageUrl: image("Portrait / image"), imageAlt: text("Image description (alt text)"), videoUrl: text("Or video URL (YouTube/Vimeo)"),
-        badgeTitle: text("Credential on the photo (only verified facts)"), badgeText: text("Credential source / year"), tone,
+        badgeTitle: text("Credential line (only verified facts)"), badgeText: text("Credential source / year"), tone,
       }, (p) => <S.Hero {...(p as object as Parameters<typeof S.Hero>[0])} />),
       Introduction: C("Introduction", "Personal introduction", {
         eyebrow: text("Eyebrow"), heading: area("Heading"), body: area("Story (blank line = new paragraph)"), signature: text("Signature"),
@@ -109,6 +110,7 @@ export function buildPuckConfig(rootClassName: string, themeCss: string): Config
         () => <LivePlaceholder title="Client testimonials" note="Only approved testimonials with recorded consent are shown. Hidden if there are none." />),
       Stats: C("Stats", "Achievements / numbers", {
         eyebrow: text("Eyebrow"), heading: area("Heading"),
+        layout: select("Layout", [["feature", "First figure very large, others listed"], ["row", "Figures in a row"]]),
         items: { type: "array", label: "Figures (only real, verifiable numbers)", arrayFields: { value: text("Figure"), label: text("Label"), note: text("Note") }, getItemSummary: (i: { value?: string; label?: string }) => `${i.value ?? ""} ${i.label ?? ""}`, max: 6 }, tone,
       }, (p) => <S.Stats {...(p as object as Parameters<typeof S.Stats>[0])} />),
       Logos: C("Logos", "Trusted by (logos)", {
@@ -125,7 +127,7 @@ export function buildPuckConfig(rootClassName: string, themeCss: string): Config
       }, (p) => <S.Speaking {...(p as object as Parameters<typeof S.Speaking>[0])} />),
       Gallery: C("Gallery", "Photo gallery", {
         eyebrow: text("Small label"), heading: text("Heading"), caption: text("Caption (right of the heading)"),
-        layout: select("Layout", [["feature", "One large photo + grid"], ["mosaic", "Mosaic"], ["row", "Even grid"]]),
+        layout: select("Layout", [["feature", "Editorial (large photo, staggered)"], ["mosaic", "Editorial mosaic"], ["row", "Even row"]]),
         images: { type: "array", label: "Images", arrayFields: { url: image("Image"), alt: text("Description"), caption: text("Caption") }, getItemSummary: (i: { caption?: string; alt?: string }) => i.caption || i.alt || "Image" }, tone,
       }, (p) => <S.Gallery {...(p as object as Parameters<typeof S.Gallery>[0])} />),
       Pathways: C("Pathways", "What are you looking for? (choices)", {

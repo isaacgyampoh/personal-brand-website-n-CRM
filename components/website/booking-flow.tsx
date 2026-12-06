@@ -155,12 +155,12 @@ export function BookingFlow(props: { serviceSlug: string; serviceName: string; p
             </div>
           ))}
           <div>
-            <label htmlFor="bk-notes" className="field-label">What would you like to focus on? <span className="font-normal opacity-60">(optional)</span></label>
+            <label htmlFor="bk-notes" className="field-label">What would you like to focus on? <span className="font-normal">(optional)</span></label>
             <textarea id="bk-notes" rows={4} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="field" />
           </div>
           {props.paid && (
             <div>
-              <label htmlFor="bk-code" className="field-label">Discount code <span className="font-normal opacity-60">(optional)</span></label>
+              <label htmlFor="bk-code" className="field-label">Discount code <span className="font-normal">(optional)</span></label>
               <input id="bk-code" value={form.discountCode} onChange={(e) => setForm({ ...form, discountCode: e.target.value.toUpperCase() })} className="field max-w-xs uppercase" />
             </div>
           )}

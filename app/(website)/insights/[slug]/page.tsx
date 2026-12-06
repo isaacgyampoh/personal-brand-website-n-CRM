@@ -43,13 +43,13 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <header className="site-container max-w-4xl pb-12 pt-10 text-center md:pt-16">
-        <p className="eyebrow">
-          {a.categorySlug ? <Link href={`/insights?category=${a.categorySlug}`} className="hover:text-[var(--brand-accent)]">{a.categoryName}</Link> : "Insight"} · {a.readingMinutes} min read
+      <header className="site-container ed-grid gap-y-8 pb-12 pt-[clamp(2.5rem,6vw,6rem)]">
+        <p className="marker col-span-12">
+          <span>{a.categorySlug ? <Link href={`/insights?category=${a.categorySlug}`} className="link-u">{a.categoryName}</Link> : "Insight"} · {a.readingMinutes} min read</span>
         </p>
-        <h1 className="display-xl mt-6">{a.title}</h1>
-        {a.excerpt && <p className="lede mx-auto mt-8 max-w-2xl">{a.excerpt}</p>}
-        <p className="mt-8 text-sm text-[var(--muted-ink)]">{a.authorName || s.brand.name} · <time dateTime={a.publishedAt}>{date}</time></p>
+        <h1 className="display-xl hero-in col-span-12 lg:col-span-10">{a.title}</h1>
+        <p className="t-label col-span-12 md:col-span-3 md:pt-2">{a.authorName || s.brand.name}<br /><time dateTime={a.publishedAt}>{date}</time></p>
+        {a.excerpt && <p className="lede col-span-12 md:col-span-7 md:col-start-5">{a.excerpt}</p>}
       </header>
       {a.coverUrl && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -59,7 +59,7 @@ export default async function ArticlePage({ params }: Props) {
         {video && <div className="img-frame mb-12 aspect-video"><iframe src={video} title={a.title} className="absolute inset-0 size-full" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" /></div>}
         <RichText doc={a.body} className="prose-site [&>p:first-child]:first-letter:float-left [&>p:first-child]:first-letter:mr-3 [&>p:first-child]:first-letter:font-display [&>p:first-child]:first-letter:text-[4.4rem] [&>p:first-child]:first-letter:leading-[0.8]" />
         {a.tags.length > 0 && (
-          <ul className="mt-14 flex flex-wrap gap-2" aria-label="Tags">{a.tags.map((t) => <li key={t} className="border border-[var(--line)] px-3 py-1 text-xs">{t}</li>)}</ul>
+          <ul className="mt-14 flex flex-wrap gap-x-5 gap-y-2" aria-label="Tags">{a.tags.map((t) => <li key={t} className="t-label border-b border-[var(--line)] pb-1">{t}</li>)}</ul>
         )}
       </div>
       <section className="tone-surface section-y-sm">
@@ -70,7 +70,7 @@ export default async function ArticlePage({ params }: Props) {
       </section>
       {related.length > 0 && (
         <section className="site-container section-y" aria-labelledby="related">
-          <h2 id="related" className="eyebrow mb-12">Keep reading</h2>
+          <h2 id="related" className="marker mb-12"><span>Keep reading</span></h2>
           <div className="grid gap-12 md:grid-cols-3">{related.map((x) => <ArticleCard key={x.id} a={x} />)}</div>
         </section>
       )}

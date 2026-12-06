@@ -19,7 +19,7 @@ export function NewsletterForm({ source, compact = false, buttonLabel = "Subscri
       <div aria-hidden className="hidden"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       {!compact && (
         <div>
-          <label htmlFor={`${id}-name`} className="field-label">First name <span className="font-normal opacity-60">(optional)</span></label>
+          <label htmlFor={`${id}-name`} className="field-label">First name <span className="font-normal">(optional)</span></label>
           <input id={`${id}-name`} name="fullName" autoComplete="given-name" className="field" />
         </div>
       )}

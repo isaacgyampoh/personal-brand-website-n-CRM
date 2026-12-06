@@ -37,6 +37,8 @@ export const blockSchemas = {
     variant: z.enum(["editorial", "statement", "portrait-full", "photo-card", "banner"]).default("editorial"),
     eyebrow: text(80),
     headline: text(160),
+    /** Large statement set across the portrait (homepage hero). Optional; the headline is used when empty. */
+    statement: text(80),
     emphasis: text(60),
     body: text(500),
     primaryCta: cta,
@@ -82,6 +84,8 @@ export const blockSchemas = {
   }),
   Stats: z.object({
     id, eyebrow: text(80), heading: text(160),
+    /** "feature": the first figure is set very large, the rest as a ruled list. */
+    layout: z.enum(["row", "feature"]).default("row"),
     items: z.array(z.object({ value: text(20), label: text(80), note: text(160) })).max(6).default([]), tone,
   }),
   Logos: z.object({

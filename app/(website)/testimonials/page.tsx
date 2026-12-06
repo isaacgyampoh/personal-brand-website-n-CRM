@@ -16,12 +16,14 @@ export default async function TestimonialsPage() {
           {items.map((t) => <ReviewCard key={t.id} t={t} />)}
         </div>
       )}
-      <section className="tone-surface section-y-sm text-center">
-        <div className="site-container">
-          <p className="eyebrow">Your experience</p>
-          <h2 className="display-md mt-3">Worked with me?</h2>
-          <p className="mx-auto mt-4 max-w-xl text-[var(--muted-ink)]">Share a review. It appears here after approval, and is marked as a verified purchase only when it matches a booking, registration or order.</p>
-          <Link href="/testimonials/share" className="btn btn-primary mt-8">Write a review</Link>
+      <section className="tone-surface section-y-sm">
+        <div className="site-container ed-grid gap-y-8">
+          <p className="marker col-span-12 md:col-span-3"><span>Your experience</span></p>
+          <div className="col-span-12 md:col-span-6">
+            <h2 className="display-md">Worked with Esther?</h2>
+            <p className="mt-4 max-w-xl text-[var(--muted-ink)]">Share a review. It appears here after approval, and is marked as a verified purchase only when it matches a booking, registration or order.</p>
+          </div>
+          <div className="col-span-12 md:col-span-3 md:self-end md:text-right"><Link href="/testimonials/share" className="btn btn-primary">Write a review</Link></div>
         </div>
       </section>
     </>

@@ -90,7 +90,8 @@ export function seatsLabel(seatsLeft: number | null): string | null {
 export type PublicPopup = {
   id: string; kind: PopupKind; layout: PopupLayout;
   eyebrow: string; heading: string; body: string; buttonText: string; href: string;
-  image: { src: string; srcSet?: string; alt: string } | null;
+  /** width/height (when known) let the browser reserve the image's space, so the card never resizes as it loads. */
+  image: { src: string; srcSet?: string; alt: string; width?: number; height?: number } | null;
   colors: { accent?: string; background?: string; text?: string };
   devices: "all" | "mobile" | "desktop"; delaySeconds: number; frequency: "session" | "dismiss_period" | "every_page"; dismissDays: number;
   /** Event details (event pop-ups only). */

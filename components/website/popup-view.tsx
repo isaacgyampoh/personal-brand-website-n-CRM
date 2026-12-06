@@ -107,13 +107,20 @@ export function PopupView({ popup: p, onClose, onCta, mode = "live" }: Props) {
             <div className="pp-head">
               <p className="pp-eyebrow">{e ? "Registration open" : p.eyebrow}</p>
               <h2 id={`${uid}-h`} className="pp-heading">{p.heading}</h2>
-              {e ? <p className="pp-meta-line">{[e.dateLabel, e.priceLabel, e.seatsLabel].filter(Boolean).join(" · ")}{e.deadlineLabel ? <><br />{e.deadlineLabel}</> : null}</p>
-                : p.body && <p id={`${uid}-d`} className="pp-meta-line">{p.body}</p>}
+              {p.body && <p id={`${uid}-d`} className="pp-meta-line">{p.body}</p>}
+              {e && (
+                <dl className="pp-facts">
+                  <div><dt>When</dt><dd>{e.dateLabel}</dd></div>
+                  <div><dt>Fee</dt><dd>{e.priceLabel}</dd></div>
+                  {e.seatsLabel && <div><dt>Seats</dt><dd className="pp-seats">{e.seatsLabel}</dd></div>}
+                  {e.deadlineLabel && <div><dt>Closes</dt><dd>{e.deadlineLabel.replace(/^Registration closes\s*/i, "")}</dd></div>}
+                </dl>
+              )}
             </div>
             {p.image && (
               <figure className="pp-poster">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.image.src} srcSet={p.image.srcSet} sizes="(max-width: 640px) 100vw, 480px" alt={p.image.alt} decoding="async" />
+                <img src={p.image.src} srcSet={p.image.srcSet} sizes="(max-width: 640px) 100vw, 480px" alt={p.image.alt} width={p.image.width} height={p.image.height} fetchPriority="high" decoding="async" />
               </figure>
             )}
             <div className="pp-foot">
@@ -127,7 +134,7 @@ export function PopupView({ popup: p, onClose, onCta, mode = "live" }: Props) {
         {showImage && (
           <figure className="pp-media">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.image!.src} srcSet={p.image!.srcSet} sizes="(max-width: 640px) 100vw, 420px" alt={p.image!.alt} decoding="async" />
+            <img src={p.image!.src} srcSet={p.image!.srcSet} sizes="(max-width: 640px) 100vw, 420px" alt={p.image!.alt} width={p.image!.width} height={p.image!.height} decoding="async" />
           </figure>
         )}
         <div className="pp-body">

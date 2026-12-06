@@ -30,9 +30,9 @@ test.describe("public website", () => {
   test("mobile navigation opens, traps focus, closes on Escape @mobile", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
-    const toggle = page.getByRole("button", { name: "Open menu" });
+    const toggle = page.getByRole("button", { name: "Menu", exact: true });
     await toggle.click();
-    const menu = page.locator("#mobile-menu");
+    const menu = page.locator("#site-menu");
     await expect(menu).toBeVisible();
     await expect(menu.getByRole("link", { name: "Masterclasses" })).toBeVisible();
     await page.keyboard.press("Escape");

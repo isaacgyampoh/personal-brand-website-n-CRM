@@ -28,12 +28,12 @@ export default async function ServicePage({ params }: Props) {
     offers: s.priceMinor > 0 ? { "@type": "Offer", price: (s.priceMinor / 100).toFixed(2), priceCurrency: s.currency } : undefined,
   };
   return (
-    <article className="site-container pb-28 pt-10 md:pt-16">
+    <article className="site-container pb-28 pt-[clamp(2rem,5vw,5rem)]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <nav aria-label="Breadcrumb" className="eyebrow mb-10"><Link href="/services" className="hover:text-[var(--brand-accent)]">Services</Link> <span aria-hidden>/</span> <span aria-current="page">{s.name}</span></nav>
+      <nav aria-label="Breadcrumb" className="marker mb-10"><Link href="/services" className="link-u">Services</Link> <span aria-hidden>/</span> <span aria-current="page">{s.name}</span></nav>
       <div className="grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <h1 className="display-xl">{s.name}</h1>
+          <h1 className="display-xl hero-in">{s.name}</h1>
           {s.summary && <p className="lede mt-8 max-w-2xl">{s.summary}</p>}
           {s.imageUrl && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -42,12 +42,12 @@ export default async function ServicePage({ params }: Props) {
           <div className="mt-12"><RichText doc={s.description} /></div>
         </div>
         <aside className="lg:col-span-4 lg:col-start-9">
-          <div className="card-frame sticky top-28 p-8">
+          <div className="sticky top-[calc(var(--header-h)+1.5rem)] border-t-2 border-[var(--highlight)] bg-[var(--surface)] p-7 md:p-8">
             <dl className="space-y-5 text-sm">
-              <div className="flex justify-between gap-4 border-b border-[var(--line)] pb-4"><dt className="text-[var(--muted-ink)]">Investment</dt><dd className="font-semibold">{priceLabel(s.priceMinor, s.currency, s.priceDisplay)}</dd></div>
-              <div className="flex justify-between gap-4 border-b border-[var(--line)] pb-4"><dt className="text-[var(--muted-ink)]">Duration</dt><dd className="font-semibold">{s.durationMinutes} minutes</dd></div>
-              <div className="flex justify-between gap-4 border-b border-[var(--line)] pb-4"><dt className="text-[var(--muted-ink)]">Format</dt><dd className="font-semibold capitalize">{s.locationType.replace("_", " ")}</dd></div>
-              {s.capacity > 1 && <div className="flex justify-between gap-4 border-b border-[var(--line)] pb-4"><dt className="text-[var(--muted-ink)]">Group size</dt><dd className="font-semibold">Up to {s.capacity}</dd></div>}
+              <div className="flex justify-between gap-4 border-b border-[var(--line)] pb-4"><dt className="t-label pt-0.5">Investment</dt><dd>{priceLabel(s.priceMinor, s.currency, s.priceDisplay)}</dd></div>
+              <div className="flex justify-between gap-4 border-b border-[var(--line)] pb-4"><dt className="t-label pt-0.5">Duration</dt><dd>{s.durationMinutes} minutes</dd></div>
+              <div className="flex justify-between gap-4 border-b border-[var(--line)] pb-4"><dt className="t-label pt-0.5">Format</dt><dd className="capitalize">{s.locationType.replace("_", " ")}</dd></div>
+              {s.capacity > 1 && <div className="flex justify-between gap-4 border-b border-[var(--line)] pb-4"><dt className="t-label pt-0.5">Group size</dt><dd>Up to {s.capacity}</dd></div>}
             </dl>
             {action && <div className="mt-8">{action}</div>}
             {s.cancellationPolicy && <p className="mt-6 text-xs leading-relaxed text-[var(--muted-ink)]">{s.cancellationPolicy}</p>}

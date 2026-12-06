@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getEventPreview, getPublicEvent } from "@/features/website/application/public-queries";
+import { srcSetsFor } from "@/features/media/application/srcset";
 import { getCurrentUser } from "@/lib/auth/session";
 import { eventRepo } from "@/features/events/infrastructure/repository";
 import { publicTickets } from "@/features/events/application/registration";
@@ -71,38 +72,46 @@ export default async function EventPage({ params, searchParams }: Props) {
     offers: tickets.map((t) => ({ "@type": "Offer", name: t.name, price: (t.price_minor / 100).toFixed(2), priceCurrency: t.currency, availability: t.remaining === 0 ? "https://schema.org/SoldOut" : "https://schema.org/InStock", url: `${process.env.APP_URL}/masterclasses/${e.slug}` })),
   };
 
+  const flyer = (e.flyerUrl || e.coverUrl) ?? null;
+  const flyerSet = flyer ? (await srcSetsFor([flyer]).catch(() => ({} as Record<string, string>)))[flyer] : undefined;
+
   return (
     <article>
-      {isPreview && <div role="note" className="bg-amber-100 px-4 py-2 text-center text-sm text-amber-900">Preview — this masterclass is not published yet. Only staff can see this page.</div>}
+      {isPreview && <div role="note" className="border-b-2 border-[var(--highlight)] bg-[var(--surface)] px-4 py-2 text-center text-sm text-[var(--ink)]">Preview — this masterclass is not published yet. Only staff can see this page.</div>}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <header className="site-container pb-16 pt-8 md:pt-14">
-        <nav aria-label="Breadcrumb" className="eyebrow mb-10"><Link href="/masterclasses" className="hover:text-[var(--brand-accent)]">Masterclasses</Link> <span aria-hidden>/</span> <span className="capitalize">{e.kind.replace("_", " ")}</span></nav>
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            {e.status === "cancelled" && <p className="mb-6 inline-block bg-red-700 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-white">Cancelled</p>}
-            <h1 className="display-xl">{e.title}</h1>
-            {e.subtitle && <p className="lede mt-6 max-w-2xl">{e.subtitle}</p>}
-          </div>
-          <dl className="grid grid-cols-2 gap-6 border-t border-[var(--line)] pt-6 text-sm lg:col-span-4 lg:col-start-9">
-            <div><dt className="eyebrow">Date</dt><dd className="mt-2 font-semibold">{date}</dd></div>
-            <div><dt className="eyebrow">Time</dt><dd className="mt-2 font-semibold">{time}</dd></div>
-            <div><dt className="eyebrow">Format</dt><dd className="mt-2 font-semibold capitalize">{e.format.replace("_", " ")}</dd></div>
-            <div><dt className="eyebrow">Where</dt><dd className="mt-2 font-semibold">{e.format === "online" ? "Live online" : e.venueName || "To be confirmed"}</dd></div>
+      <header className="site-container ed-grid gap-y-10 pb-16 pt-[clamp(2rem,5vw,5rem)] md:pb-24">
+        <nav aria-label="Breadcrumb" className="marker col-span-12"><Link href="/masterclasses" className="link-u">Masterclasses</Link> <span aria-hidden>/</span> <span className="capitalize">{e.kind.replace("_", " ")}</span></nav>
+        <div className={`col-span-12 ${e.flyerUrl || e.coverUrl ? "md:col-span-6 md:order-2 md:col-start-7" : "md:col-span-9"} flex flex-col`}>
+          {e.status === "cancelled" && <p className="t-label mb-6 self-start bg-red-800 px-3 py-1 text-white">Cancelled</p>}
+          <h1 className="display-xl hero-in">{e.title}</h1>
+          {e.subtitle && <p className="mt-6 font-display text-[clamp(1.25rem,1.9vw,1.8rem)] italic leading-snug">{e.subtitle}</p>}
+          <dl className="mt-10 border-t border-[var(--line)] text-[0.92rem]">
+            {[["Date", date], ["Time", time], ["Format", e.format.replace("_", " ")], ["Where", e.format === "online" ? "Live online" : e.venueName || "To be confirmed"]].map(([k, v]) => (
+              <div key={k} className="grid grid-cols-[8rem_1fr] gap-4 border-b border-[var(--line)] py-3.5"><dt className="t-label pt-0.5">{k}</dt><dd className="capitalize">{v}</dd></div>
+            ))}
           </dl>
+          {e.status === "published" && Date.parse(e.endsAt) > Date.now() && <div className="mt-10"><a href="#register" className="btn btn-primary">Register</a></div>}
         </div>
-        {e.coverUrl && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <div className="img-frame mt-14 aspect-[4/3] sm:aspect-[21/9]"><img src={e.coverUrl} alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover object-top" /></div>
+        {(e.flyerUrl || e.coverUrl) && (
+          <div className="col-span-12 md:col-span-5 md:order-1">
+            {/* The flyer is shown whole: its dates, prices and links are never cropped. */}
+            <div className="bg-[var(--surface)] p-[5%]">
+              <div className="relative mx-auto aspect-[4/5] max-h-[80svh]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={(e.flyerUrl || e.coverUrl)!} {...(flyerSet ? { srcSet: flyerSet, sizes: "(min-width: 768px) 38vw, 90vw" } : {})} alt={e.flyerUrl ? `${e.title} — event flyer` : ""} fetchPriority="high" className="absolute inset-0 size-full object-contain" />
+              </div>
+            </div>
+          </div>
         )}
       </header>
 
-      <div className="site-container grid gap-16 pb-28 lg:grid-cols-12">
+      <div id="details" className="site-container grid scroll-mt-24 gap-16 border-t border-[var(--line)] pb-28 pt-16 lg:grid-cols-12">
         <div className="lg:col-span-7">
           {e.summary && <p className="display-sm mb-10">{e.summary}</p>}
           <RichText doc={e.description} />
           {e.sessions.length > 1 && (
             <section className="mt-16" aria-labelledby="sessions">
-              <h2 id="sessions" className="eyebrow mb-6">Sessions</h2>
+              <h2 id="sessions" className="t-label mb-6">Sessions</h2>
               <ol className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
                 {e.sessions.map((s, i) => (
                   <li key={i} className="flex justify-between gap-6 py-4"><span className="font-semibold">{s.title}</span><span className="text-right text-sm text-[var(--muted-ink)]">{formatInZone(new Date(s.startsAt), e.timezone, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span></li>
@@ -112,15 +121,15 @@ export default async function EventPage({ params, searchParams }: Props) {
           )}
           {e.agenda.length > 0 && (
             <section className="mt-16" aria-labelledby="agenda">
-              <h2 id="agenda" className="eyebrow mb-6">Agenda</h2>
+              <h2 id="agenda" className="t-label mb-6">Agenda</h2>
               <ol>{e.agenda.map((a, i) => (
-                <li key={i} className="grid grid-cols-[5rem_1fr] gap-6 border-t border-[var(--line)] py-5"><span className="font-display text-xl text-[var(--brand-accent)]">{a.time}</span><div><p className="font-semibold">{a.title}</p>{a.description && <p className="mt-1 text-[var(--muted-ink)]">{a.description}</p>}</div></li>
+                <li key={i} className="grid grid-cols-[5rem_1fr] gap-6 border-t border-[var(--line)] py-5"><span className="font-display text-xl">{a.time}</span><div><p className="font-semibold">{a.title}</p>{a.description && <p className="mt-1 text-[var(--muted-ink)]">{a.description}</p>}</div></li>
               ))}</ol>
             </section>
           )}
           {e.speakers.length > 0 && (
             <section className="mt-16" aria-labelledby="speakers">
-              <h2 id="speakers" className="eyebrow mb-6">{e.speakers.length > 1 ? "Speakers" : "Your host"}</h2>
+              <h2 id="speakers" className="t-label mb-6">{e.speakers.length > 1 ? "Speakers" : "Your host"}</h2>
               <div className="grid gap-10 sm:grid-cols-2">
                 {e.speakers.map((s, i) => (
                   <div key={i} className="flex gap-5">
@@ -136,7 +145,7 @@ export default async function EventPage({ params, searchParams }: Props) {
           )}
           {e.faqs.length > 0 && (
             <section className="mt-16" aria-labelledby="faqs">
-              <h2 id="faqs" className="eyebrow mb-6">Questions</h2>
+              <h2 id="faqs" className="t-label mb-6">Questions</h2>
               <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
                 {e.faqs.map((f, i) => (
                   <details key={i} className="group"><summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium">{f.q}<span aria-hidden className="text-xl group-open:rotate-45">+</span></summary><p className="pb-5 text-[var(--muted-ink)]">{f.a}</p></details>
@@ -146,9 +155,9 @@ export default async function EventPage({ params, searchParams }: Props) {
           )}
         </div>
 
-        <aside className="lg:col-span-4 lg:col-start-9" aria-labelledby="register">
-          <div className="card-frame sticky top-28 p-7 md:p-8">
-            <h2 id="register" className="display-sm">Reserve your place</h2>
+        <aside className="lg:col-span-4 lg:col-start-9" aria-labelledby="register-h">
+          <div id="register" className="sticky top-[calc(var(--header-h)+1.5rem)] scroll-mt-28 border-t-2 border-[var(--highlight)] bg-[var(--surface)] p-7 md:p-8">
+            <h2 id="register-h" className="display-sm">Reserve your place</h2>
             {e.status === "cancelled" ? (
               <p className="mt-4 text-[var(--muted-ink)]">This event has been cancelled.{e.cancellationReason ? ` ${e.cancellationReason}` : ""}</p>
             ) : state === "ended" ? (

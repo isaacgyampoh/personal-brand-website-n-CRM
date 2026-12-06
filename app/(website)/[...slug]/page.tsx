@@ -60,7 +60,7 @@ export default async function CmsPage({ params }: Props) {
       {!startsWithHero && <PageHeader eyebrow={page.kind === "legal" ? "Legal" : undefined} title={page.title} />}
       {page.kind === "legal" && page.requires_legal_review && (
         <div className="site-container">
-          <p className="mb-8 max-w-3xl border-l-2 border-amber-600 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <p className="mb-8 max-w-3xl border-l-2 border-[var(--highlight)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--ink)]">
             This policy has not yet been confirmed by a legal professional.
           </p>
         </div>

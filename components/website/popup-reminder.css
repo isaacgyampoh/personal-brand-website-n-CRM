@@ -1,0 +1,18 @@
+/* Corner reminder shown after a pop-up is closed: a square deep-brown tab with a
+   gold rule that reopens it. Loaded with the pop-up host (small), because the
+   reminder can appear on pages where the pop-up itself — and popup.css — never loads. */
+@keyframes pp-reminder-in { from { opacity: 0; transform: translateY(8px); } }
+.pp-reminder {
+  position: fixed; left: 1rem; bottom: 1rem; z-index: 38; /* above the page and booking button, below the header (40) and menu (45) */ max-width: min(17rem, calc(100vw - 2rem));
+  display: grid; gap: 0.2rem; text-align: left; cursor: pointer;
+  padding: .85rem 1.1rem .9rem; border: 0; border-top: 2px solid var(--highlight, #f3aa14); border-radius: 0;
+  background: var(--deep, #522607); color: #fff;
+  font-family: var(--font-body, Verdana), sans-serif;
+  animation: pp-reminder-in 300ms ease-out both;
+}
+.pp-reminder:hover { background: var(--ink, #432102); }
+.pp-reminder:focus-visible { outline: 2px solid var(--highlight, #f3aa14); outline-offset: 3px; }
+.pp-reminder-eyebrow { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--highlight, #f3aa14); }
+.pp-reminder-title { font-family: var(--font-display, "Times New Roman"), serif; font-size: 1.1rem; line-height: 1.2; }
+.pp-reminder-meta { font-size: 0.72rem; color: rgb(255 255 255 / 0.78); }
+@media (prefers-reduced-motion: reduce) { .pp-reminder { animation: none; } }

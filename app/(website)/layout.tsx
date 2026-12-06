@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/website/site-footer";
 import { AnnouncementBar } from "@/components/website/announcement-bar";
 import { SiteEffects } from "@/components/website/site-effects";
 import { PopupHost } from "@/components/website/popup-host";
+import { socialList } from "@/components/website/social-links";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getPublicSettings();
@@ -40,10 +41,14 @@ export default async function WebsiteLayout({ children }: { children: React.Reac
         brandName={s.brand.name}
         logoUrl={s.brand.logoUrl}
         logoText={s.brand.logoText}
+        title={s.brand.professionalTitle}
         links={s.navigation.header}
         cta={s.navigation.cta}
+        social={socialList(s.social)}
+        email={s.contact.email}
       />
-      <main id="main" className="flex-1">{children}</main>
+      {/* The header is fixed: pages start below it; dark openers slide underneath (-mt). */}
+      <main id="main" className="flex-1 pt-[var(--header-h)]">{children}</main>
       <SiteFooter settings={s} />
       <SiteEffects />
       <PopupHost />

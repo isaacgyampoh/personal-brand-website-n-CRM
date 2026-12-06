@@ -34,7 +34,7 @@ export function PurchasePanel(props: { type: "course" | "product"; slug: string;
       ))}
       {!props.free && (
         <div>
-          <label htmlFor="pp-code" className="field-label">Discount code <span className="font-normal opacity-60">(optional)</span></label>
+          <label htmlFor="pp-code" className="field-label">Discount code <span className="font-normal">(optional)</span></label>
           <input id="pp-code" className="field uppercase" value={form.discountCode} onChange={(e) => setForm({ ...form, discountCode: e.target.value.toUpperCase() })} />
         </div>
       )}

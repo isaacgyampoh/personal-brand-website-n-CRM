@@ -1,5 +1,6 @@
 "use client";
 
+import "./popup-reminder.css";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -74,6 +75,9 @@ export function PopupHost() {
         const ev = popups.find((p) => p.kind === "event" && p !== pick && (p.devices === "all" || (p.devices === "mobile") === isMobile));
         if (!cancelled && ev && (!pick || pick.id !== ev.id)) setReminder(ev);
         if (!pick || cancelled) return;
+        // Use the delay to fetch the pop-up's code and image, so it opens complete (no late image, no resize).
+        void import("./popup-view");
+        if (pick.image) { const im = new Image(); im.decoding = "async"; if (pick.image.srcSet) { im.sizes = "(max-width: 640px) 100vw, 480px"; im.srcset = pick.image.srcSet; } im.src = pick.image.src; }
         const wait = Math.max(0, pick.delaySeconds * 1000 - (Date.now() - started));
         timer = setTimeout(() => {
           // Never stack on another open dialog (e.g. the mobile menu). Hidden dialogs in the DOM don't count.

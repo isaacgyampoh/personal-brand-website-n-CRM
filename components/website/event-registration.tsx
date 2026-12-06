@@ -91,7 +91,7 @@ export function EventRegistration({ eventSlug, tickets, paymentsReady, timezone 
 
       {paid && (
         <div>
-          <label htmlFor="ev-code" className="field-label">Promo code <span className="font-normal opacity-60">(optional)</span></label>
+          <label htmlFor="ev-code" className="field-label">Promo code <span className="font-normal">(optional)</span></label>
           <input id="ev-code" className="field uppercase" value={form.discountCode} onChange={(e) => setForm({ ...form, discountCode: e.target.value.toUpperCase() })} />
         </div>
       )}

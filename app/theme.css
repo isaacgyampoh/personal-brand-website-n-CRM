@@ -137,9 +137,13 @@
   }
 }
 /* ==========================================================================
-   Public website design system ("site"). Every colour and the typography come
+   Public website design system — "Editorial" (2026-12).
+   A magazine-style system: Times display set large and tight, Verdana text,
+   a 12-column asymmetric grid with a quiet marker column, square geometry,
+   thin rules and photography given room. Every colour and the typography come
    from Studio (Business profile → Brand identity / Website → Design) and are
    injected as CSS variables (lib/theme.ts). Nothing here hard-codes a brand.
+   See docs/design-system.md.
    ========================================================================== */
 :root {
   --ink: #432102;
@@ -150,172 +154,259 @@
   --muted-ink: #6e5440;
   --deep: #522607;
   --highlight: #f3aa14;
-  --line: color-mix(in oklab, var(--ink) 12%, transparent);
-  --site-radius: 6px;
+  --line: color-mix(in oklab, var(--ink) 14%, transparent);
+  --site-radius: 0px;
   --display-scale: 1;
   --display-weight: 400;
-  --image-radius: calc(var(--site-radius) * 2.5);
+  --image-radius: 0px;
+  /* Layout */
+  --gutter: clamp(1.25rem, 3.2vw, 3rem);
+  --header-h: 76px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
-/* Design-system classes live in the components layer so Tailwind utilities (hidden, sm:…, spacing)
-   can override them, as intended. */
 @layer components {
 .site {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
+  font-size: 0.97rem;
+  line-height: 1.7;
   font-feature-settings: "kern";
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
-.site ::selection { background: color-mix(in oklab, var(--brand-accent) 25%, transparent); }
+@media (min-width: 1600px) { .site { font-size: 1.02rem; } }
+.site ::selection { background: color-mix(in oklab, var(--highlight) 45%, transparent); color: var(--ink); }
 .site :focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+.site .tone-ink :focus-visible, .site .tone-accent :focus-visible, .site .on-dark :focus-visible { outline-color: var(--highlight); }
 
-.font-display { font-family: var(--font-display); font-optical-sizing: auto; }
+.font-display { font-family: var(--font-display); }
 
-.display-xl, .display-lg, .display-md, .display-sm {
+/* ---- Type scale ---------------------------------------------------------- */
+/* Display sizes follow the viewport, so a heading keeps its proportion to the page at every width. */
+.display-xl, .display-lg, .display-md, .display-sm, .t-giant, .t-statement {
   font-family: var(--font-display);
   font-weight: var(--display-weight);
-  font-optical-sizing: auto;
   text-wrap: balance;
 }
-.display-xl { font-size: calc(clamp(2.8rem, 6.6vw, 6.2rem) * var(--display-scale)); line-height: 1; letter-spacing: -0.03em; }
-.display-lg { font-size: calc(clamp(2.2rem, 4.6vw, 4.1rem) * var(--display-scale)); line-height: 1.04; letter-spacing: -0.025em; }
-.display-md { font-size: calc(clamp(1.75rem, 3.1vw, 2.75rem) * var(--display-scale)); line-height: 1.1; letter-spacing: -0.02em; }
-.display-sm { font-size: calc(clamp(1.3rem, 1.9vw, 1.6rem) * var(--display-scale)); line-height: 1.2; letter-spacing: -0.01em; }
-.display-xl em, .display-lg em, .display-md em, .display-sm em { font-style: italic; color: var(--brand-accent); }
+.t-giant    { font-size: calc(clamp(3.1rem, 10.2vw, 12.5rem) * var(--display-scale)); line-height: .86; letter-spacing: -0.04em; text-transform: uppercase; }
+.display-xl { font-size: calc(clamp(2.7rem, 7.2vw, 8rem) * var(--display-scale)); line-height: .92; letter-spacing: -0.035em; }
+.display-lg { font-size: calc(clamp(2.2rem, 4.9vw, 5.2rem) * var(--display-scale)); line-height: .98; letter-spacing: -0.03em; }
+.display-md { font-size: calc(clamp(1.7rem, 3vw, 3.1rem) * var(--display-scale)); line-height: 1.06; letter-spacing: -0.02em; }
+.display-sm { font-size: calc(clamp(1.3rem, 1.75vw, 1.75rem) * var(--display-scale)); line-height: 1.18; letter-spacing: -0.01em; }
+.t-statement { font-size: calc(clamp(1.55rem, 3.15vw, 3.35rem) * var(--display-scale)); line-height: 1.1; letter-spacing: -0.02em; text-wrap: pretty; }
+.caps { text-transform: uppercase; }
+.display-xl em, .display-lg em, .display-md em, .display-sm em, .t-giant em, .t-statement em { font-style: italic; color: var(--brand-accent); }
 
-/* Section labels: small tracked capitals in the brand colour (no decorative rules). */
-.eyebrow {
+/* Small labels: Verdana capitals, tracked. Used sparingly — not above every heading. */
+.eyebrow, .t-label {
   font-family: var(--font-body);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
   text-transform: uppercase;
-  color: var(--brand-accent);
+  color: var(--muted-ink);
 }
 .eyebrow-rule { display: inline-block; }
+/* Section marker: "(03)  Ways to work together" — lives in the left column of the grid. */
+.marker { display: flex; align-items: baseline; gap: .9rem; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted-ink); }
+.marker b { font-weight: 400; letter-spacing: .04em; font-variant-numeric: tabular-nums; color: var(--ink); }
 
-.lede { font-size: clamp(1.06rem, 1.3vw, 1.2rem); line-height: 1.7; color: color-mix(in oklab, var(--ink) 78%, var(--paper)); }
-.prose-site { font-size: 1.07rem; line-height: 1.8; }
-.prose-site p + p { margin-top: 1.15em; }
+.lede { font-size: clamp(1rem, 1.15vw, 1.13rem); line-height: 1.72; color: color-mix(in oklab, var(--ink) 82%, var(--paper)); }
+.prose-site { font-size: 1rem; line-height: 1.8; max-width: 62ch; }
+.prose-site p + p { margin-top: 1.1em; }
+.measure { max-width: 34rem; }
 
 .rule { height: 1px; background: var(--line); border: 0; }
 
-/* Buttons: solid brand colour, confident, sentence case. */
+/* ---- Grid ---------------------------------------------------------------- */
+.site-container { width: 100%; max-width: 1560px; margin-inline: auto; padding-inline: var(--gutter); }
+.ed-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(.75rem, 1.6vw, 1.5rem); }
+.section-y { padding-block: clamp(4.5rem, 8.5vw, 8.5rem); }
+/* Two sections of the same tone in a row share one gap rather than two. */
+.tone-paper.section-y + .tone-paper.section-y, .tone-surface.section-y + .tone-surface.section-y { padding-top: clamp(1.5rem, 3vw, 3rem); }
+.section-y-sm { padding-block: clamp(3.5rem, 7vw, 6rem); }
+
+/* ---- Buttons: square, quiet, confident ----------------------------------- */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
-  min-height: 3.1rem; padding: 0.85rem 1.75rem;
-  font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.01em;
-  border-radius: var(--site-radius); border: 1.5px solid transparent;
-  transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  min-height: 3.25rem; padding: .8rem 1.7rem;
+  font-family: var(--font-body); font-size: .86rem; font-weight: 400; letter-spacing: .02em;
+  border-radius: 0; border: 1px solid transparent;
+  transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
   cursor: pointer; text-decoration: none; white-space: nowrap;
 }
 .btn:disabled { opacity: .55; cursor: not-allowed; }
-.btn-primary, .btn-accent { background: var(--brand-accent); color: var(--brand-accent-ink); }
-.btn-primary:hover, .btn-accent:hover { background: color-mix(in oklab, var(--brand-accent) 82%, black); transform: translateY(-1px); box-shadow: 0 10px 24px -12px color-mix(in oklab, var(--brand-accent) 70%, transparent); }
+.btn-primary { background: var(--deep); color: #fff; }
+.btn-primary:hover { background: var(--ink); }
+.btn-accent { background: var(--highlight); color: var(--deep); }
+.btn-accent:hover { background: color-mix(in oklab, var(--highlight) 85%, #fff); }
 .btn-outline { border-color: currentColor; color: inherit; background: transparent; }
 .btn-outline:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.btn-link {
-  min-height: auto; padding: 0.3rem 0; font-weight: 700; color: var(--brand-accent);
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+.btn-link, .link-u {
+  min-height: auto; padding: .2rem 0; color: inherit; border: 0;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size .45s var(--ease);
 }
-.btn-link:hover { background-size: 0% 1.5px; background-position: 100% 100%; transition: background-size .35s ease; }
-/* Decorative arrows are not used anywhere on the site. */
+.btn-link:hover, .link-u:hover { background-size: 0% 1px; background-position: 100% 100%; }
 .site .arrow { display: none; }
 
-/* Section tones: white (paper), soft tint (surface), deep feature (ink → deep), brand (accent). */
+/* ---- Section tones ------------------------------------------------------- */
 .tone-paper { background: var(--paper); }
 .tone-surface { background: var(--surface); }
-.tone-ink {
+.tone-ink, .on-dark {
   background: var(--deep); color: #fff;
-  --ink-on: #fff;
-  --muted-ink: color-mix(in oklab, #fff 72%, var(--deep));
-  --line: color-mix(in oklab, #fff 16%, transparent);
+  --muted-ink: color-mix(in oklab, #fff 74%, var(--deep));
+  --line: color-mix(in oklab, #fff 18%, transparent);
 }
-.tone-ink .eyebrow { color: var(--highlight); }
-.tone-ink .display-xl em, .tone-ink .display-lg em, .tone-ink .display-md em, .tone-ink .display-sm em { color: var(--highlight); }
-.tone-ink .lede { color: color-mix(in oklab, #fff 84%, var(--deep)); }
-.tone-ink .btn-primary { background: var(--highlight); color: var(--deep); }
-.tone-ink .btn-primary:hover { background: color-mix(in oklab, var(--highlight) 82%, #fff); color: var(--deep); box-shadow: none; }
-.tone-ink .btn-accent { background: var(--highlight); color: var(--deep); }
-.tone-ink .btn-accent:hover { background: color-mix(in oklab, var(--highlight) 82%, #fff); color: var(--deep); }
-.tone-ink .btn-link { color: #fff; }
-.tone-ink .btn-outline:hover { background: #fff; color: var(--deep); border-color: #fff; }
+.tone-ink .marker b, .on-dark .marker b { color: #fff; }
+.tone-ink :is(.display-xl, .display-lg, .display-md, .display-sm, .t-giant, .t-statement) em,
+.on-dark :is(.display-xl, .display-lg, .display-md, .display-sm, .t-giant, .t-statement) em { color: var(--highlight); }
+.tone-ink .lede, .on-dark .lede { color: color-mix(in oklab, #fff 86%, var(--deep)); }
+.tone-ink .btn-primary, .on-dark .btn-primary { background: var(--highlight); color: var(--deep); }
+.tone-ink .btn-primary:hover, .on-dark .btn-primary:hover { background: #fff; color: var(--deep); }
+.tone-ink .btn-outline:hover, .on-dark .btn-outline:hover { background: #fff; color: var(--deep); border-color: #fff; }
 .tone-ink .card-frame { background: color-mix(in oklab, #fff 6%, var(--deep)); border-color: var(--line); }
-.tone-accent { background: var(--brand-accent); color: var(--brand-accent-ink); --muted-ink: color-mix(in oklab, var(--brand-accent-ink) 78%, var(--brand-accent)); --line: color-mix(in oklab, var(--brand-accent-ink) 25%, transparent); }
-.tone-accent .eyebrow { color: color-mix(in oklab, var(--highlight) 55%, #fff); } /* small text on the mid brown needs >= 4.5:1 */
-.tone-accent .display-xl em, .tone-accent .display-lg em { color: var(--highlight); }
-.tone-accent .display-xl em, .tone-accent .display-lg em, .tone-accent .display-md em { color: inherit; }
+.tone-accent { background: var(--brand-accent); color: var(--brand-accent-ink); --muted-ink: color-mix(in oklab, var(--brand-accent-ink) 80%, var(--brand-accent)); --line: color-mix(in oklab, var(--brand-accent-ink) 25%, transparent); }
+.tone-accent :is(.display-xl, .display-lg, .display-md, .t-giant) em { color: var(--highlight); }
 .tone-accent .btn-primary, .tone-accent .btn-accent { background: var(--highlight); color: var(--deep); }
-.tone-accent .btn-primary:hover, .tone-accent .btn-accent:hover { background: color-mix(in oklab, var(--highlight) 82%, #fff); color: var(--deep); box-shadow: none; }
-.tone-accent .btn-link { color: inherit; }
-.tone-accent .lede { color: inherit; opacity: .92; }
+.tone-accent .btn-primary:hover, .tone-accent .btn-accent:hover { background: #fff; color: var(--deep); }
+.tone-accent .lede { color: inherit; opacity: .94; }
 
+/* ---- Forms --------------------------------------------------------------- */
 .field {
-  width: 100%; min-height: 3.1rem; padding: 0.8rem 0.95rem;
+  width: 100%; min-height: 3.25rem; padding: .85rem 1rem;
   background: #fff; color: var(--ink);
-  border: 1px solid color-mix(in oklab, var(--ink) 20%, transparent); border-radius: var(--site-radius);
+  border: 1px solid color-mix(in oklab, var(--ink) 24%, transparent); border-radius: 0;
   font: inherit; font-size: 1rem;
+  transition: border-color .2s ease;
 }
+.field:hover { border-color: color-mix(in oklab, var(--ink) 45%, transparent); }
 .field:focus { outline: 2px solid var(--brand-accent); outline-offset: 0; border-color: transparent; }
-.field-label { display: block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 0.45rem; }
+.field-label { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .5rem; color: var(--muted-ink); }
 
-.card-frame { background: var(--paper); border: 1px solid var(--line); border-radius: calc(var(--site-radius) * 2); }
-.tone-paper .card-frame { background: color-mix(in oklab, var(--surface) 55%, var(--paper)); }
+.card-frame { background: var(--paper); border: 1px solid var(--line); border-radius: 0; }
+.tone-paper .card-frame { background: var(--paper); }
 
-.img-frame { position: relative; overflow: hidden; background: color-mix(in oklab, var(--ink) 6%, var(--paper)); border-radius: var(--image-radius); }
-.img-frame img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
-.group:hover .img-frame img { transform: scale(1.03); }
+/* ---- Images -------------------------------------------------------------- */
+.img-frame { position: relative; overflow: hidden; background: color-mix(in oklab, var(--ink) 7%, var(--surface)); border-radius: 0; }
+.img-frame img { transition: transform 1.4s var(--ease); }
+.group:hover .img-frame img, .img-zoom:hover img { transform: scale(1.035); }
+/* Flyers and posters are shown whole: never cropped. */
+.img-contain { object-fit: contain !important; }
 
-.monogram {
-  font-family: var(--font-display); font-style: italic; line-height: 1; letter-spacing: -0.04em;
-  color: color-mix(in oklab, var(--brand-accent) 70%, var(--ink));
+.monogram { font-family: var(--font-display); font-style: italic; line-height: 1; letter-spacing: -0.04em; color: var(--highlight); }
+
+/* Typographic cover used when no photograph has been uploaded yet (flat, no gradient). */
+.cover-type { color: #fff; background: var(--deep); overflow: hidden; }
+
+/* ---- Numbered index rows (services, engagements, pathways) --------------- */
+.index-row { position: relative; border-top: 1px solid var(--line); transition: background-color .35s var(--ease); }
+.index-row:last-child { border-bottom: 1px solid var(--line); }
+.index-num {
+  font-family: var(--font-display); line-height: .78; letter-spacing: -0.05em; font-variant-numeric: tabular-nums;
+  font-size: clamp(3.6rem, 8vw, 8.5rem); color: color-mix(in oklab, var(--ink) 58%, var(--paper)); /* ≥3:1 (large text), also on the hover tint */
+  transition: color .45s var(--ease);
+}
+.tone-ink .index-num { color: color-mix(in oklab, #fff 62%, var(--deep)); }
+a.index-row:hover, .index-row:has(a:hover) { background: color-mix(in oklab, var(--surface) 70%, transparent); }
+a.index-row:hover .index-num, .index-row:has(a:hover) .index-num { color: var(--brand-accent); }
+.tone-ink a.index-row:hover .index-num, .tone-ink .index-row:has(a:hover) .index-num { color: var(--highlight); }
+.tone-ink a.index-row:hover, .tone-ink .index-row:has(a:hover) { background: color-mix(in oklab, #fff 5%, transparent); }
+
+/* ---- Hero: portrait with the statement crossing it ---------------------- */
+/* Portrait (--pw) and statement (--hs) scale with the viewport's width and height, so both fit the first screen. */
+.hero-ed { --overlap: 0.1; --pw: min(clamp(15rem, 27vw, 30rem), calc((75svh - 9rem) / 1.3)); --ph: calc(var(--pw) * 1.3); --hs: calc(min(clamp(3rem, 9.6vw, 11.6rem), 13svh) * var(--display-scale)); position: relative; }
+.hero-ed__stage { position: relative; padding-top: calc(var(--header-h) + clamp(1.5rem, 4vw, 3.5rem)); }
+.hero-ed__photo { position: relative; width: var(--pw); height: var(--ph); margin-inline: auto; overflow: hidden; background: color-mix(in oklab, #fff 8%, var(--deep)); }
+.hero-ed__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.hero-ed__title { position: relative; margin-top: calc(var(--hs) * var(--overlap)); font-size: var(--hs); line-height: .86; letter-spacing: -0.04em; text-transform: uppercase; text-align: center; font-family: var(--font-display); font-weight: var(--display-weight); text-wrap: balance; }
+/* The statement sits just below the portrait (--overlap: 0.1). A negative --overlap sets it across the photograph,
+   where it turns deep brown; kept off by default because the portrait's lower half is too busy for legible type. */
+.hero-ed__ink { position: absolute; inset: 0; pointer-events: none; color: var(--deep);
+  clip-path: inset(var(--clip-top, 0) calc(50% - var(--pw) / 2) var(--clip-bottom, 0) calc(50% - var(--pw) / 2)); }
+.hero-ed__ink .hero-ed__title { color: var(--deep); margin-top: 0; }
+@media (max-width: 767px) {
+  .hero-ed { --pw: min(66vw, 18rem); --hs: clamp(2.5rem, 12.6vw, 4.2rem); }
 }
 
-/* Hero credential badge (verified achievement shown over the portrait). */
-.hero-badge {
-  position: absolute; left: 0.75rem; bottom: 0.75rem;
-  max-width: calc(100% - 1.5rem); padding: 0.7rem 0.9rem;
-  background: #fff; color: var(--ink); border-radius: calc(var(--site-radius) * 2);
-  box-shadow: 0 24px 50px -20px rgb(0 0 0 / .45);
-  --muted-ink: color-mix(in oklab, var(--ink) 60%, #fff);
-}
-.hero-badge strong { display: block; font-family: var(--font-display); font-weight: var(--display-weight); font-size: 0.98rem; line-height: 1.25; }
-.hero-badge span { display: block; margin-top: .3rem; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-accent); }
-@media (min-width: 1024px) {
-  .hero-badge { left: -1.75rem; bottom: 2.5rem; max-width: 21rem; padding: 1.1rem 1.3rem; }
-  .hero-badge strong { font-size: 1.15rem; }
-}
+/* ---- Footer wordmark ----------------------------------------------------- */
+.wordmark { font-family: var(--font-display); font-weight: var(--display-weight); line-height: .8; letter-spacing: -0.045em; white-space: nowrap; font-size: clamp(3rem, 14.6vw, 17rem); }
 
-/* Scroll reveal (progressive enhancement): short and subtle; content is visible without JS. */
-.reveal-init .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
-.reveal-init .reveal.is-visible { opacity: 1; transform: none; }
+/* ---- Fixed booking button (Studio → Website → Navigation → Header button) */
+.book-fab { position: fixed; right: clamp(.75rem, 1.6vw, 1.5rem); bottom: clamp(.75rem, 1.6vw, 1.5rem); z-index: 35;
+  display: inline-flex; align-items: center; min-height: 3.25rem; padding: .8rem 1.5rem;
+  background: var(--deep); color: #fff; font-size: .86rem; letter-spacing: .02em;
+  border: 1px solid color-mix(in oklab, #fff 22%, transparent);
+  transition: background-color .3s var(--ease), color .3s var(--ease), transform .5s var(--ease), opacity .5s var(--ease); }
+.book-fab:hover { background: var(--highlight); color: var(--deep); }
+.book-fab[data-hidden="true"] { transform: translateY(140%); opacity: 0; pointer-events: none; }
+
+/* ---- Motion (CSS only; content is never hidden) --------------------------
+   Sections rise gently as they enter. Without support for scroll-driven
+   animations, or with reduced motion, everything is simply shown. */
+@keyframes ed-rise { from { transform: translateY(28px); } to { transform: none; } }
+@keyframes ed-word { from { color: var(--word-from); } to { color: var(--word-to); } }
+@keyframes ed-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes ed-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+/* Openers move in without fading from invisible, so the first paint (and LCP) is never held back. */
+@keyframes ed-in-move { from { transform: translateY(18px); } to { transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise, .reveal { animation: ed-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    .zoom-in img { animation: ed-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+    /* Statement words darken as they pass through the viewport. The starting tone already meets 4.5:1 on paper and
+       cream, so the text is readable at every point of the animation and at every size. */
+    .words { --word-from: color-mix(in oklab, var(--ink) 72%, var(--paper)); --word-to: var(--ink); }
+    .words > span { animation: ed-word linear both; animation-timeline: view(); animation-range: cover 12% cover 38%; }
+    .on-dark .words, .tone-ink .words { --word-from: color-mix(in oklab, #fff 74%, var(--deep)); --word-to: #fff; }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in > * { animation: ed-in-move 1s var(--ease) both; }
+  .hero-in > *:nth-child(2) { animation-delay: .12s; }
+  .hero-in > *:nth-child(3) { animation-delay: .24s; }
+  .hero-in > *:nth-child(4) { animation-delay: .36s; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .reveal-init .reveal { opacity: 1; transform: none; transition: none; }
-  .site *, .site *::before, .site *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .site *, .site *::before, .site *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---- Full-screen menu ---------------------------------------------------- */
+.menu-panel { position: fixed; inset: 0; z-index: 45; overflow-y: auto; background: var(--deep); color: #fff;
+  --line: color-mix(in oklab, #fff 16%, transparent); --muted-ink: color-mix(in oklab, #fff 72%, var(--deep)); }
+.menu-panel[hidden] { display: none; }
+.menu-link { display: flex; align-items: baseline; gap: 1.1rem; padding-block: .35rem; font-family: var(--font-display); font-size: clamp(2.1rem, 5.4vw, 4.6rem); line-height: 1; letter-spacing: -0.03em; color: #fff; transition: color .3s var(--ease), transform .45s var(--ease); }
+.menu-link small { font-family: var(--font-body); font-size: .68rem; letter-spacing: .08em; color: var(--muted-ink); transform: translateY(-.9em); }
+.menu-link:hover, .menu-link[aria-current="page"] { color: var(--highlight); transform: translateX(.35rem); }
+@media (prefers-reduced-motion: no-preference) {
+  .menu-panel:not([hidden]) .menu-stagger > * { animation: ed-in .7s var(--ease) both; }
+  .menu-panel:not([hidden]) .menu-stagger > *:nth-child(2) { animation-delay: .04s; }
+  .menu-panel:not([hidden]) .menu-stagger > *:nth-child(3) { animation-delay: .08s; }
+  .menu-panel:not([hidden]) .menu-stagger > *:nth-child(4) { animation-delay: .12s; }
+  .menu-panel:not([hidden]) .menu-stagger > *:nth-child(5) { animation-delay: .16s; }
+  .menu-panel:not([hidden]) .menu-stagger > *:nth-child(6) { animation-delay: .2s; }
+  .menu-panel:not([hidden]) .menu-stagger > *:nth-child(7) { animation-delay: .24s; }
+  .menu-panel:not([hidden]) .menu-stagger > *:nth-child(8) { animation-delay: .28s; }
 }
 
 .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--ink); color: var(--paper); padding: .75rem 1rem; }
 .skip-link:focus { top: 1rem; }
 
-.site-container { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
-.section-y { padding-block: clamp(4rem, 9vw, 8rem); }
-.section-y-sm { padding-block: clamp(3rem, 6vw, 5rem); }
-
 .demo-flag {
-  position: fixed; bottom: 12px; right: 12px; z-index: 60; font: 600 11px/1 system-ui, sans-serif; letter-spacing: .08em;
+  position: fixed; bottom: 12px; left: 12px; z-index: 60; font: 600 11px/1 system-ui, sans-serif; letter-spacing: .08em;
   background: #b45309; color: #fff; padding: 8px 10px; text-transform: uppercase;
 }
 
-/* Typographic cover used when no photograph has been uploaded yet. */
-.cover-type {
-  color: #fff;
-  background: radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--brand-accent) 55%, var(--deep)), var(--deep));
-  overflow: hidden;
+/* Rich text from Studio (articles, legal pages, event descriptions). */
+.prose-ed { font-size: 1rem; line-height: 1.85; max-width: 68ch; }
+.prose-ed > * + * { margin-top: 1.15em; }
+.prose-ed h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 2.4vw, 2.3rem); line-height: 1.1; letter-spacing: -0.02em; margin-top: 2em; }
+.prose-ed h3 { font-family: var(--font-display); font-size: clamp(1.25rem, 1.7vw, 1.6rem); line-height: 1.2; margin-top: 1.8em; }
+.prose-ed a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prose-ed ul { list-style: disc; padding-left: 1.2em; }
+.prose-ed ol { list-style: decimal; padding-left: 1.2em; }
+.prose-ed blockquote { font-family: var(--font-display); font-size: 1.45em; line-height: 1.3; font-style: italic; border-left: 1px solid var(--highlight); padding-left: 1.2em; }
 }
-.cover-type .monogram { color: var(--highlight); }
-}
-
-/* Text over a darkened photo (page banners, photo-card hero): emphasis in gold, never the brown accent. */
-.photo-banner .display-xl em, .photo-banner .display-lg em, .photo-banner .display-md em { color: var(--highlight); }

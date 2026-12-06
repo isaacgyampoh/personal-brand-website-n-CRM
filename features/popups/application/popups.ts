@@ -88,7 +88,8 @@ export async function buildPopup(p: PopupRow, opts: { preview?: boolean; now?: D
     await primeMedia();
     const src = publicMediaUrl(imageKey);
     const sets = await srcSetsFor([src]);
-    base.image = { src, srcSet: sets[src], alt: imageAlt };
+    const dims = await db.one<{ width: number | null; height: number | null }>("select width, height from media_assets where storage_key = $1 and deleted_at is null limit 1", [imageKey]);
+    base.image = { src, srcSet: sets[src], alt: imageAlt, ...(dims?.width && dims.height ? { width: dims.width, height: dims.height } : {}) };
   }
   if (!base.heading) return null;
   return base;

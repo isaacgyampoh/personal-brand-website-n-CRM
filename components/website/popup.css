@@ -154,19 +154,46 @@
   .pp-poster img { max-height: 52dvh; }
 }
 
-/* Corner reminder after the pop-up is closed: "Registration open" card that reopens it. */
-.pp-reminder {
-  position: fixed; left: 1rem; bottom: 1rem; z-index: 70; max-width: min(17rem, calc(100vw - 2rem));
-  display: grid; gap: 0.2rem; text-align: left; cursor: pointer;
-  padding: 0.8rem 1rem 0.85rem; border-radius: 14px;
-  background: var(--deep, #522607); color: #fff; border: 1px solid rgb(255 255 255 / 0.22);
-  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.55);
-  font-family: var(--site-body, Verdana), sans-serif;
-  animation: pp-fade 300ms ease-out both;
+/* Corner reminder styles: popup-reminder.css (loaded with the host, since the reminder can show without this file). */
+
+/* ==========================================================================
+   Editorial campaign styling (2026-12): square geometry, Times titles, ruled
+   facts, no drop shadows. Overrides the base rules above; behaviour unchanged.
+   ========================================================================== */
+.pp-root { --pp-a: var(--pp-accent, var(--deep, #522607)); --pp-a-ink: #fff; }
+.pp-backdrop { background: color-mix(in oklab, var(--ink, #432102) 72%, transparent); backdrop-filter: none; }
+.pp-card { border-radius: 0; box-shadow: 0 0 0 1px var(--pp-line); }
+.pp-cta { border-radius: 0; font-weight: 400; font-size: .88rem; letter-spacing: .02em; min-height: 3.25rem; }
+.pp-cta:hover { filter: none; transform: none; background: var(--ink, #432102); }
+.pp-field, .pp-unit { border-radius: 0; }
+.pp-eyebrow { font-weight: 400; letter-spacing: .16em; color: var(--pp-muted); }
+.pp-close { border-radius: 0; box-shadow: none; background: transparent; }
+.pp-close:hover { background: color-mix(in oklab, var(--pp-fg) 8%, transparent); }
+.pp-meta li::before { border-radius: 0; background: var(--highlight, #f3aa14); }
+.pp-heading { letter-spacing: -0.02em; }
+
+/* Flyer campaign: flyer whole on deep brown | title, facts, registration. */
+.pp-flyer .pp-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "poster head" "poster foot"; grid-template-rows: 1fr auto; width: min(100%, 960px); max-height: min(92dvh, 720px); }
+.pp-flyer .pp-poster { grid-area: poster; border: 0; padding: clamp(1rem, 3cqi, 2rem); background: var(--deep, #522607); }
+.pp-flyer .pp-poster { overflow: visible; } /* the flyer is never cropped: if space runs out the card scrolls */
+.pp-flyer .pp-poster img { border-radius: 0; max-height: calc(min(92dvh, 720px) - 2 * clamp(1rem, 3cqi, 2rem)); }
+.pp-flyer .pp-head { grid-area: head; padding: clamp(1.75rem, 4.5cqi, 3rem) clamp(1.5rem, 4cqi, 2.75rem) 1rem; align-self: end; }
+.pp-flyer .pp-head .pp-heading { font-size: clamp(1.8rem, 4.6cqi, 3rem); line-height: 1; margin-top: .9rem; }
+.pp-flyer .pp-foot { grid-area: foot; padding: 1rem clamp(1.5rem, 4cqi, 2.75rem) clamp(1.5rem, 4cqi, 2.5rem); }
+.pp-facts { margin: 1.5rem 0 0; border-top: 1px solid var(--pp-line); font-size: .86rem; }
+.pp-facts div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .75rem; padding: .7rem 0; border-bottom: 1px solid var(--pp-line); }
+.pp-facts dt { font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--pp-muted); padding-top: .15rem; }
+.pp-facts dd { margin: 0; }
+.pp-seats { color: var(--pp-fg); font-weight: 400; }
+.pp-seats::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: .5rem; vertical-align: middle; background: var(--highlight, #f3aa14); }
+@container pp (max-width: 720px) {
+  .pp-flyer .pp-card { grid-template-columns: 1fr; grid-template-areas: "head" "poster" "foot"; grid-template-rows: auto auto auto; max-height: 94dvh; overflow: auto; }
+  .pp-flyer .pp-head { padding: 1.4rem 4rem .9rem 1.25rem; }
+  .pp-flyer .pp-head .pp-heading { font-size: clamp(1.5rem, 7cqi, 2rem); }
+  .pp-facts { margin-top: 1rem; }
+  .pp-flyer .pp-poster { padding: 1rem; }
+  .pp-flyer .pp-poster img { max-height: 46dvh; }
+  .pp-flyer .pp-foot { padding: .9rem 1.25rem 1.25rem; position: sticky; bottom: 0; background: var(--pp-bg); border-top: 1px solid var(--pp-line); }
+  .pp-card { border-radius: 0; }
 }
-.pp-reminder:hover { border-color: var(--highlight, #f3aa14); }
-.pp-reminder:focus-visible { outline: 2px solid var(--highlight, #f3aa14); outline-offset: 3px; }
-.pp-reminder-eyebrow { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--highlight, #f3aa14); }
-.pp-reminder-title { font-family: var(--site-display, Georgia), serif; font-size: 1.02rem; line-height: 1.2; }
-.pp-reminder-meta { font-size: 0.72rem; color: rgb(255 255 255 / 0.75); }
-@media (prefers-reduced-motion: reduce) { .pp-reminder { animation: none; } }
+

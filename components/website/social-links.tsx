@@ -4,6 +4,11 @@ const LABELS: Record<keyof Settings["social"], string> = {
   linkedin: "LinkedIn", instagram: "Instagram", x: "X", youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook", podcast: "Podcast", other: "Website",
 };
 
+/** The visitor-facing social profiles, in display order (only those filled in, in Studio). */
+export function socialList(social: Settings["social"]): { label: string; href: string }[] {
+  return (Object.keys(LABELS) as (keyof Settings["social"])[]).filter((k) => social[k]).map((k) => ({ label: LABELS[k], href: social[k] }));
+}
+
 export function SocialLinks({ social, className = "" }: { social: Settings["social"]; className?: string }) {
   const entries = (Object.keys(LABELS) as (keyof Settings["social"])[]).filter((k) => social[k]);
   if (!entries.length) return null;
