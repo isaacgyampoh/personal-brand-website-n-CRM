@@ -20,7 +20,7 @@ export function SiteFooter({ settings: s }: { settings: Settings }) {
     <footer>
       {/* Newsletter — subscribers go straight into Studio → Marketing (double opt-in). */}
       <section id="newsletter" className="tone-surface scroll-mt-24">
-        <div className="site-container ed-grid gap-y-10 py-16 md:py-24">
+        <div className="site-container ed-grid gap-y-10 py-14 md:py-20">
           <p className="marker col-span-12 md:col-span-3"><span>{s.navigation.newsletterEyebrow || "Newsletter"}</span></p>
           <div className="col-span-12 md:col-span-9 lg:col-span-5">
             <h2 className="display-md"><Emphasis text={s.navigation.newsletterHeading} /></h2>
@@ -76,7 +76,7 @@ export function SiteFooter({ settings: s }: { settings: Settings }) {
             </ul>
           </div>
         </div>
-        <p aria-hidden className="wordmark -mb-[0.12em] select-none px-[var(--gutter)] text-center text-[color-mix(in_oklab,#fff_92%,var(--ink))]">{shortName(s.profile.fullName || s.brand.name)}</p>
+        <p aria-hidden className="wordmark select-none px-[var(--gutter)] pb-[clamp(1.25rem,3vw,3rem)] pt-[clamp(1rem,2.5vw,2.5rem)] text-center text-[color-mix(in_oklab,#fff_92%,var(--ink))]">{shortName(s.profile.fullName || s.brand.name)}</p>
       </div>
     </footer>
   );

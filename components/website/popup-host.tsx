@@ -119,11 +119,21 @@ export function PopupHost() {
     track(reminder.id, "impression", path);
   }, [reminder, path]);
 
+  // The reminder steps aside while the footer is on screen (it would sit on the newsletter form and the closing wordmark).
+  const [atFooter, setAtFooter] = useState(false);
+  useEffect(() => {
+    const footer = reminder && !active ? document.querySelector("footer") : null;
+    if (!footer || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setAtFooter(e.isIntersecting), { rootMargin: "0px 0px -12% 0px" });
+    io.observe(footer);
+    return () => { io.disconnect(); setAtFooter(false); };
+  }, [reminder, active]);
+
   if (active) return <PopupView popup={active} onClose={close} onCta={cta} />;
   if (reminder) {
     const e = reminder.event;
     return (
-      <button type="button" onClick={reopen} className="pp-reminder" aria-label={`Registration open: ${reminder.heading}. Show details`}>
+      <button type="button" onClick={reopen} className="pp-reminder" data-hidden={atFooter || undefined} tabIndex={atFooter ? -1 : undefined} aria-hidden={atFooter || undefined} aria-label={`Registration open: ${reminder.heading}. Show details`}>
         <span className="pp-reminder-eyebrow">Registration open</span>
         <span className="pp-reminder-title">{reminder.heading}</span>
         {e && <span className="pp-reminder-meta">{[e.dateLabel.replace(/ at .*/, ""), e.priceLabel].join(" · ")}</span>}

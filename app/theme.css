@@ -285,6 +285,12 @@
 }
 .field:hover { border-color: color-mix(in oklab, var(--ink) 45%, transparent); }
 .field:focus { outline: 2px solid var(--brand-accent); outline-offset: 0; border-color: transparent; }
+/* Newsletter: deep brown on light sections (gold washes out on cream), gold on dark ones. */
+.nl-submit { background: var(--deep); color: #fff; }
+.nl-submit:hover { background: var(--ink); }
+.tone-ink .nl-submit, .on-dark .nl-submit { background: var(--highlight); color: var(--deep); }
+.tone-ink .nl-submit:hover, .on-dark .nl-submit:hover { background: color-mix(in oklab, var(--highlight) 85%, #fff); }
+.tone-surface .field { border-color: color-mix(in oklab, var(--ink) 30%, transparent); }
 .field-label { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .5rem; color: var(--muted-ink); }
 
 .card-frame { background: var(--paper); border: 1px solid var(--line); border-radius: 0; }

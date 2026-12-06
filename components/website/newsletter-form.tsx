@@ -26,7 +26,7 @@ export function NewsletterForm({ source, compact = false, buttonLabel = "Subscri
       <div className="flex flex-col gap-3 sm:flex-row">
         <label htmlFor={`${id}-email`} className="sr-only">Email address</label>
         <input id={`${id}-email`} name="email" type="email" required autoComplete="email" placeholder="Your email address" className="field flex-1 !text-[var(--ink)]" aria-invalid={Boolean(state && !state.ok && state.fieldErrors?.email)} />
-        <button type="submit" className="btn btn-accent" disabled={pending}>{pending ? "Sending…" : buttonLabel}</button>
+        <button type="submit" className="btn nl-submit" disabled={pending}>{pending ? "Sending…" : buttonLabel}</button>
       </div>
       <label className="flex items-start gap-3 text-sm leading-snug opacity-85">
         <input type="checkbox" name="consent" required className="mt-0.5 size-4 accent-[var(--brand-accent)]" />
