@@ -104,7 +104,7 @@ export function SiteHeader(props: Props) {
           </Link>
 
           <div className="flex items-center justify-end gap-6">
-            <nav aria-label="Main" className="hidden xl:block">
+            <nav aria-label="Main" className="hidden 2xl:block">
               <ul className="flex items-center gap-6">
                 {quick.map((l) => (
                   <li key={l.href}>
@@ -116,6 +116,9 @@ export function SiteHeader(props: Props) {
                 ))}
               </ul>
             </nav>
+            {props.cta.label && props.cta.href && (
+              <Link href={props.cta.href} className="head-cta hidden whitespace-nowrap xl:inline-flex">{props.cta.label}</Link>
+            )}
             <button
               ref={toggleRef}
               type="button"

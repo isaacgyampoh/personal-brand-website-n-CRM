@@ -170,7 +170,7 @@ export function Hero(p: BlockProps<"Hero"> & Numbered) {
             <h1 className="font-display text-[clamp(1.45rem,2.1vw,2.1rem)] leading-tight">{p.headline}{p.emphasis && <> <em className="text-[var(--highlight)]">{p.emphasis}</em></>}</h1>
             {p.eyebrow && <p className="t-label mt-3">{p.eyebrow}</p>}
             {p.body && <p className="lede mx-auto mt-6 max-w-[36rem]">{p.body}</p>}
-            {actions && <div className="mt-9 flex justify-center">{actions}</div>}
+            {actions && <div className="mt-9 flex justify-center [&>div]:justify-center">{actions}</div>}
           </div>
           {p.badgeTitle && (
             <p className="col-span-12 border-t border-[var(--line)] pt-5 text-center text-[0.78rem] tracking-[0.04em] text-[var(--muted-ink)] md:col-span-6 md:col-start-4">

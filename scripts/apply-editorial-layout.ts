@@ -1,6 +1,6 @@
 /**
  * One-off: arranges the site's existing, verified content for the Editorial
- * design — portrait hero with a statement, recognition figures, about, services,
+ * design — portrait hero with a statement, recognition figures, about, her approach, services,
  * masterclasses, speaking, photographs, organisations, reviews, closing call.
  * Sections that leave the homepage are HIDDEN, not deleted, so they can be shown
  * again in Studio. Every change goes through the app's services (page history
@@ -24,7 +24,7 @@ type Block = { type: string; props: Record<string, unknown> };
 type Doc = { root: unknown; content: Block[] };
 type PageRow = { id: string; seo: unknown; published_content: Doc | null; draft_content: Doc | null };
 
-const HOME_ORDER = ["Hero", "Stats", "ImageText", "Services", "Events", "Speaking", "Gallery", "Logos", "Testimonials", "CallToAction"];
+const HOME_ORDER = ["Hero", "Stats", "ImageText", "Statement", "Services", "Events", "Speaking", "Gallery", "Logos", "Testimonials", "CallToAction"];
 
 type Media = { url: string; alt: string; category: string; width: number | null; height: number | null };
 
@@ -93,6 +93,16 @@ async function main() {
     },
   };
 
+  // Her approach, in the words of her own biography (Studio → Profile → Long bio).
+  const statement: Block = {
+    type: "Statement",
+    props: {
+      ...(byType("Statement")?.props ?? { id: `Statement-${randomUUID()}` }),
+      statement: "Clarity, consistency and strategic networking — *positioning professionals as thought leaders* in their fields.",
+      attribution: "Esther's approach", tone: "surface",
+    },
+  };
+
   // Shapes matched to frames: a landscape photo for the large frame, portraits for the tall ones.
   const gallery = [
     ...img("fz77cfaj81uk", "On a panel with a student"),
@@ -105,7 +115,7 @@ async function main() {
   const set: Record<string, (p: Record<string, unknown>) => Record<string, unknown>> = {
     Hero: (p) => ({
       ...p, variant: "editorial", tone: "ink",
-      statement: "Be seen for your value",
+      statement: "Be seen for your *value*",
       eyebrow: s.brand.professionalTitle || p.eyebrow || "",
       headline: s.profile.fullName || s.brand.name, emphasis: "",
       primaryCta: { label: "Work with Esther", href: "/contact" },
@@ -123,7 +133,7 @@ async function main() {
 
   const visible: Block[] = [];
   for (const t of HOME_ORDER) {
-    const b = t === "Stats" ? stats : byType(t);
+    const b = t === "Stats" ? stats : t === "Statement" ? statement : byType(t);
     if (!b) continue;
     visible.push({ ...b, props: { ...(set[t]?.(b.props) ?? b.props), hidden: false } });
   }

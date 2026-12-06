@@ -78,19 +78,22 @@ app's services, so pages get revisions and an audit trail. It has been applied
 to the preview copy only.
 
 - **Homepage order:**
-  1. Portrait hero: "Be seen for your value" (from Esther's own call to
-     action), her name, title, "Work with Esther" and "Upcoming
-     masterclasses", and the Favikon credential line.
+  1. Portrait hero: "Be seen for your *value*" (from Esther's own call to
+     action; "value" in italic gold), her name, title, "Work with Esther"
+     and "Upcoming masterclasses", and the Favikon credential line.
   2. Recognition: No. 1 and No. 23 (Favikon 2026), 27.2k+ followers, 2,000+
      trained. These are exactly as recorded in her profile.
   3. About.
-  4. Services: all four, each linked to its booking or enquiry flow.
-  5. Masterclasses: the 360 flyer, whole.
-  6. Engagements.
-  7. Photographs.
-  8. Organisations.
-  9. Reviews (hidden while there are none).
-  10. Closing call.
+  4. Her approach, set large on cream: "Clarity, consistency and strategic
+     networking — positioning professionals as thought leaders in their
+     fields." This is taken from her own long bio (Studio → Profile).
+  5. Services: all four, each linked to its booking or enquiry flow.
+  6. Masterclasses: the 360 flyer, whole.
+  7. Engagements.
+  8. Photographs.
+  9. Organisations.
+  10. Reviews (hidden while there are none).
+  11. Closing call.
 - "What are you looking for?" is hidden, not deleted, so it can be shown again
   in Studio.
 - **Photography:**

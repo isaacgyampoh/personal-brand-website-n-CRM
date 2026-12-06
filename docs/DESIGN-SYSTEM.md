@@ -80,12 +80,12 @@ Measured contrast (WCAG 2.2):
 
 | Component | File | Notes |
 | --- | --- | --- |
-| Header | `site-header.tsx` | <ul><li>Professional line on the left, wordmark in the centre ("Esther Karikari" on phones), up to 3 quick links, and a Menu button.</li><li>Turns white over dark sections and becomes solid after scrolling.</li></ul> |
+| Header | `site-header.tsx` | <ul><li>Professional line on the left, wordmark in the centre ("Esther Karikari" on phones), and a Menu button.</li><li>From 1280px the header also carries the "Work with Esther" button; from 1536px, up to 3 quick links as well.</li><li>Turns white over dark sections and becomes solid after scrolling.</li></ul> |
 | Menu | `site-header.tsx` | <ul><li>Full-screen numbered menu (`role=dialog`).</li><li>Focus is trapped, Escape closes it, and page scrolling is locked.</li></ul> |
-| Booking button | `site-header.tsx` | <ul><li>A fixed "Work with Esther" button, from Studio → Navigation → Header button.</li><li>Hidden at the top of the page and over the footer.</li></ul> |
+| Booking button | `site-header.tsx` | <ul><li>A fixed "Work with Esther" button, from Studio → Navigation → Header button.</li><li>Phones and tablets only (below 1280px, where the header has no room for it). Hidden at the top of the page and over the footer.</li></ul> |
 | Footer | `site-footer.tsx` | <ul><li>Newsletter band, CTA, link columns (Studio → Navigation), social links and legal links.</li><li>Large name wordmark.</li></ul> |
 | Page header | `page-header.tsx` | Marker, title in `display-xl`, introduction set in the right-hand columns. |
-| Hero (homepage) | `blocks-static.tsx` → `Hero` | <ul><li>Centred portrait on deep brown with the statement in large uppercase underneath.</li><li>Name, title, CTAs and a verified credential line.</li><li>`--overlap` in `theme.css` can set the statement across the photo, but this is off because the portrait is too busy behind type.</li></ul> |
+| Hero (homepage) | `blocks-static.tsx` → `Hero` | <ul><li>Centred portrait in a gold hairline mount on deep brown, with the statement in large uppercase underneath; `*emphasis*` in the statement is set in italic gold.</li><li>Name, title, CTAs and a verified credential line.</li><li>`--overlap` in `theme.css` can set the statement across the photo, but this is off because the portrait is too busy behind type.</li></ul> |
 | Hero (page opener) | `Hero` (`variant: banner`) | Title and lead paragraph with a 4:5 photograph. |
 | Recognition | `Stats` (`layout: feature`) | The first figure is set very large; the rest follow as ruled rows. |
 | Services | `ServiceRow` (`cards.tsx`) | Numbered index rows showing the title, summary, terms and the real action: <ul><li>"Book a time" → `/book/<slug>`</li><li>"Enquire" → `/services/<slug>` → `/contact?service=`</li></ul> |
