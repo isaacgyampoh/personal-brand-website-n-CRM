@@ -9,7 +9,7 @@ export default async function CaseStudiesPage() {
   const items = await getPublicCaseStudies();
   return (
     <>
-      <PageHeader eyebrow="Portfolio" title="Selected *work*" intro="Client transformations, shared with their permission." />
+      <PageHeader eyebrow="Portfolio" title="Case *studies*" intro="Client stories, shared with their permission." />
       {!items.length ? <EmptyState title="Case studies will be published here." /> : (
         <ul className="site-container space-y-24 pb-28">
           {items.map((c, i) => (

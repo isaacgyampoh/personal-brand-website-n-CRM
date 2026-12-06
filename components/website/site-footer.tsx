@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Settings } from "@/features/settings/domain/schemas";
 import { NewsletterForm } from "./newsletter-form";
-import { socialList } from "./social-links";
+import { SocialLinks, socialList } from "./social-links";
 import { Emphasis } from "./emphasis";
 import { EmailLink } from "@/components/shared/email-text";
 
@@ -24,7 +24,7 @@ export function SiteFooter({ settings: s }: { settings: Settings }) {
           <p className="marker col-span-12 md:col-span-3"><span>{s.navigation.newsletterEyebrow || "Newsletter"}</span></p>
           <div className="col-span-12 md:col-span-9 lg:col-span-5">
             <h2 className="display-md"><Emphasis text={s.navigation.newsletterHeading} /></h2>
-            <p className="mt-5 max-w-md text-[0.92rem] text-[var(--muted-ink)]">Masterclass announcements, LinkedIn visibility tips and useful opportunities, sent to your inbox.</p>
+            <p className="mt-5 max-w-md text-[0.92rem] text-[var(--muted-ink)]">New masterclass dates, registration links and practical LinkedIn tips from Esther, by email.</p>
           </div>
           <div className="col-span-12 md:col-span-9 md:col-start-4 lg:col-span-4 lg:col-start-9 lg:self-end">
             <NewsletterForm source="footer" compact buttonLabel="Subscribe" />
@@ -52,7 +52,7 @@ export function SiteFooter({ settings: s }: { settings: Settings }) {
             {social.length > 0 && (
               <div>
                 <p className="t-label">Follow</p>
-                <ul className="mt-4 space-y-2">{social.map((l) => <li key={l.href}><a href={l.href} target="_blank" rel="noopener noreferrer me" className="link-u [background-size:0%_1px] hover:[background-size:100%_1px]">{l.label}</a></li>)}</ul>
+                <SocialLinks social={s.social} stacked className="mt-4" />
               </div>
             )}
             <div>

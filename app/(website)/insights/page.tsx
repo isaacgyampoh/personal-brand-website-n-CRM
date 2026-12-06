@@ -1,3 +1,4 @@
+import { Arrow } from "@/components/website/arrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPublicArticles } from "@/features/website/application/public-queries";
@@ -26,7 +27,7 @@ export default async function InsightsPage({ searchParams }: { searchParams: SP 
   const lead = page === 1 && !q && !sp.category && !sp.tag ? list[0] : null;
   return (
     <>
-      <PageHeader eyebrow="Insights" title="Notes on *visibility*, voice and authority">
+      <PageHeader eyebrow="Insights" title="Articles on LinkedIn and *personal branding*">
         <form role="search" className="mt-2 flex gap-2" action="/insights">
           <label htmlFor="q" className="sr-only">Search articles</label>
           <input id="q" name="q" defaultValue={q} placeholder="Search insights" className="field" />
@@ -50,7 +51,7 @@ export default async function InsightsPage({ searchParams }: { searchParams: SP 
             {(lead ? list.slice(1) : list).map((a) => <ArticleCard key={a.id} a={a} />)}
           </div>
           <nav aria-label="Pagination" className="mt-20 flex justify-between">
-            {page > 1 ? <Link className="btn btn-link" href={`/insights${qs({ page: String(page - 1) })}`}>← Newer</Link> : <span />}
+            {page > 1 ? <Link className="btn btn-link" href={`/insights${qs({ page: String(page - 1) })}`}><Arrow dir="left" /> Newer</Link> : <span />}
             {hasMore && <Link className="btn btn-link" href={`/insights${qs({ page: String(page + 1) })}`}>Older articles</Link>}
           </nav>
         </div>

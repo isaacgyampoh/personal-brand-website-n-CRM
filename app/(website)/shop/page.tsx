@@ -9,7 +9,7 @@ export default async function ShopPage() {
   const products = await getPublicProducts();
   return (
     <>
-      <PageHeader eyebrow="Resources" title="Tools for your *brand*" intro="Guides, templates and workbooks to put the strategy into practice." />
+      <PageHeader eyebrow="Resources" title="Guides and *templates*" intro="Guides, templates and workbooks to put the strategy into practice." />
       {products.length ? (
         <div className="site-container grid gap-x-8 gap-y-16 pb-28 sm:grid-cols-2 lg:grid-cols-4">
           {products.map((p) => <ProductCard key={p.id} p={p} />)}

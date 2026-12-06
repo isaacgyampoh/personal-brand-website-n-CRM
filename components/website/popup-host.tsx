@@ -130,7 +130,8 @@ export function PopupHost() {
   }, [reminder, active]);
 
   if (active) return <PopupView popup={active} onClose={close} onCta={cta} />;
-  if (reminder) {
+  // Not on the masterclass pages themselves, where the same event is already on screen.
+  if (reminder && !path.startsWith("/masterclasses")) {
     const e = reminder.event;
     return (
       <button type="button" onClick={reopen} className="pp-reminder" data-hidden={atFooter || undefined} tabIndex={atFooter ? -1 : undefined} aria-hidden={atFooter || undefined} aria-label={`Registration open: ${reminder.heading}. Show details`}>

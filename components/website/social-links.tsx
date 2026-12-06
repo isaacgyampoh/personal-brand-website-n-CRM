@@ -1,23 +1,42 @@
 import type { Settings } from "@/features/settings/domain/schemas";
+import { BRAND_PATHS } from "./brand-icons";
 
-const LABELS: Record<keyof Settings["social"], string> = {
+type Key = keyof Settings["social"];
+
+const LABELS: Record<Key, string> = {
   linkedin: "LinkedIn", instagram: "Instagram", x: "X", youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook", podcast: "Podcast", other: "Website",
 };
 
+export type SocialItem = { key: Key; label: string; href: string };
+
 /** The visitor-facing social profiles, in display order (only those filled in, in Studio). */
-export function socialList(social: Settings["social"]): { label: string; href: string }[] {
-  return (Object.keys(LABELS) as (keyof Settings["social"])[]).filter((k) => social[k]).map((k) => ({ label: LABELS[k], href: social[k] }));
+export function socialList(social: Settings["social"]): SocialItem[] {
+  return (Object.keys(LABELS) as Key[]).filter((k) => social[k]).map((k) => ({ key: k, label: LABELS[k], href: social[k] }));
 }
 
-export function SocialLinks({ social, className = "" }: { social: Settings["social"]; className?: string }) {
-  const entries = (Object.keys(LABELS) as (keyof Settings["social"])[]).filter((k) => social[k]);
-  if (!entries.length) return null;
+/** The platform's own mark (single colour, follows the text colour). "Website" uses a plain globe. */
+export function BrandIcon({ name, className = "size-[1.1rem]" }: { name: Key; className?: string }) {
+  const d = (BRAND_PATHS as Record<string, string>)[name];
+  return d ? (
+    <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`} fill="currentColor" aria-hidden focusable="false"><path d={d} /></svg>
+  ) : (
+    <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden focusable="false">
+      <circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+    </svg>
+  );
+}
+
+/** Logo + name for each profile (contact page, link-in-bio, footer). */
+export function SocialLinks({ social, className = "", stacked = false }: { social: Settings["social"]; className?: string; stacked?: boolean }) {
+  const items = socialList(social);
+  if (!items.length) return null;
   return (
-    <ul className={`flex flex-wrap gap-x-6 gap-y-2 ${className}`}>
-      {entries.map((k) => (
-        <li key={k}>
-          <a href={social[k]} target="_blank" rel="noopener noreferrer me" className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] opacity-80 hover:opacity-100">
-            {LABELS[k]}
+    <ul className={`${stacked ? "space-y-2" : "flex flex-wrap gap-x-6 gap-y-3"} ${className}`}>
+      {items.map((s) => (
+        <li key={s.key}>
+          <a href={s.href} target="_blank" rel="noopener noreferrer me" className="group inline-flex min-h-8 items-center gap-2.5">
+            <BrandIcon name={s.key} />
+            <span className="link-u [background-size:0%_1px] group-hover:[background-size:100%_1px]">{s.label}</span>
           </a>
         </li>
       ))}
@@ -25,29 +44,16 @@ export function SocialLinks({ social, className = "" }: { social: Settings["soci
   );
 }
 
-/* Simple, original line icons (no third-party icon fonts). */
-const ICONS: Partial<Record<keyof Settings["social"], React.ReactNode>> = {
-  linkedin: <path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7" />,
-  instagram: <><rect x="4" y="4" width="16" height="16" rx="4.5" /><circle cx="12" cy="12" r="3.6" /><path d="M16.6 7.4v.01" /></>,
-  facebook: <path d="M14.5 7.5H13a2 2 0 0 0-2 2V20M8.5 12.5h6" />,
-  tiktok: <path d="M13 4v10.5a3 3 0 1 1-3-3M13 4c.4 2.4 2 4 4.5 4.3" />,
-  x: <path d="M5 5l14 14M19 5L5 19" />,
-  youtube: <><rect x="3.5" y="6" width="17" height="12" rx="3.5" /><path d="M10.5 9.5v5l4-2.5z" /></>,
-  podcast: <><circle cx="12" cy="10" r="3" /><path d="M12 13v7M6.5 14a6.5 6.5 0 1 1 11 0" /></>,
-  other: <><circle cx="12" cy="12" r="8" /><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16" /></>,
-};
-
-/** Round icon buttons for social profiles (footer). */
-export function SocialIcons({ social, className = "" }: { social: Settings["social"]; className?: string }) {
-  const entries = (Object.keys(LABELS) as (keyof Settings["social"])[]).filter((k) => social[k]);
-  if (!entries.length) return null;
+/** Logos only, each a 44px target labelled with the platform's name (menu). */
+export function SocialIcons({ items, className = "" }: { items: SocialItem[]; className?: string }) {
+  if (!items.length) return null;
   return (
-    <ul className={`flex flex-wrap justify-center gap-3 ${className}`}>
-      {entries.map((k) => (
-        <li key={k}>
-          <a href={social[k]} target="_blank" rel="noopener noreferrer me" aria-label={LABELS[k]} title={LABELS[k]}
-            className="grid size-11 place-items-center rounded-full border border-white/25 transition hover:border-[var(--highlight)] hover:text-[var(--highlight)]">
-            <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{ICONS[k]}</svg>
+    <ul className={`flex flex-wrap gap-1 ${className}`}>
+      {items.map((s) => (
+        <li key={s.key}>
+          <a href={s.href} target="_blank" rel="noopener noreferrer me" aria-label={s.label} title={s.label}
+            className="grid size-11 place-items-center transition-colors hover:text-[var(--highlight)]">
+            <BrandIcon name={s.key} className="size-5" />
           </a>
         </li>
       ))}

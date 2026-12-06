@@ -1,5 +1,6 @@
 "use client";
 
+import { SocialIcons, type SocialItem } from "./social-links";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -15,7 +16,7 @@ type Props = {
   links: LinkItem[];
   /** Header button (Studio → Website → Navigation). Shown as the fixed booking button; empty label = none. */
   cta: LinkItem;
-  social?: { label: string; href: string }[];
+  social?: SocialItem[];
   email?: string;
 };
 
@@ -29,13 +30,12 @@ export function SiteHeader(props: Props) {
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(false);
   const [solid, setSolid] = useState(false);
-  const [fabHidden, setFabHidden] = useState(true);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => setOpen(false), [pathname]);
 
-  // Header tone follows the section underneath it; the booking button rests while the footer is in view.
+  // Header tone follows the section underneath it.
   useEffect(() => {
     const update = () => {
       const probe = 38;
@@ -45,9 +45,6 @@ export function SiteHeader(props: Props) {
       });
       setDark(over);
       setSolid(window.scrollY > 8);
-      const foot = document.querySelector("footer");
-      const footTop = foot ? foot.getBoundingClientRect().top : Infinity;
-      setFabHidden(window.scrollY < 240 || footTop < window.innerHeight - 40);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -117,7 +114,7 @@ export function SiteHeader(props: Props) {
               </ul>
             </nav>
             {props.cta.label && props.cta.href && (
-              <Link href={props.cta.href} className="head-cta hidden whitespace-nowrap xl:inline-flex">{props.cta.label}</Link>
+              <Link href={props.cta.href} className="head-cta hidden whitespace-nowrap md:inline-flex">{props.cta.label}</Link>
             )}
             <button
               ref={toggleRef}
@@ -169,9 +166,7 @@ export function SiteHeader(props: Props) {
               {!!props.social?.length && (
                 <div>
                   <p className="t-label">Follow</p>
-                  <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
-                    {props.social.map((s) => <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer me" className="link-u">{s.label}</a></li>)}
-                  </ul>
+                  <SocialIcons items={props.social} className="-ml-3 mt-1" />
                 </div>
               )}
               {props.cta.label && props.cta.href && <Link href={props.cta.href} onClick={() => setOpen(false)} className="btn btn-accent self-start">{props.cta.label}</Link>}
@@ -180,11 +175,6 @@ export function SiteHeader(props: Props) {
         </div>
       </div>
 
-      {props.cta.label && props.cta.href && !open && (
-        <Link href={props.cta.href} className="book-fab" data-hidden={fabHidden} tabIndex={fabHidden ? -1 : undefined} aria-hidden={fabHidden || undefined}>
-          {props.cta.label}
-        </Link>
-      )}
     </>
   );
 }

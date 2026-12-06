@@ -16,7 +16,7 @@ export default async function ServicesPage() {
   for (const s of services) groups.set(s.category, [...(groups.get(s.category) ?? []), s]);
   return (
     <>
-      <PageHeader eyebrow="1-on-1" title="Ways to work *together*" intro="One-to-one coaching for professionals and founders, and tailored LinkedIn and personal-branding training for teams and organisations." />
+      <PageHeader eyebrow="1-on-1" title="Coaching and *training*" intro="One-to-one coaching for professionals and founders, and tailored LinkedIn and personal-branding training for teams and organisations." />
       {!services.length && <EmptyState title="Services are being updated." body="Please check back soon or get in touch directly."><Link href="/contact" className="btn btn-primary">Contact</Link></EmptyState>}
       <div className="site-container pb-24">
         {[...groups].map(([category, list]) => (

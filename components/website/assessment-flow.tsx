@@ -1,4 +1,5 @@
 "use client";
+import { Arrow } from "./arrow";
 
 import { useState, useTransition } from "react";
 import { submitAssessmentAction } from "@/features/website/presentation/public-actions";
@@ -29,7 +30,7 @@ export function AssessmentFlow({ slug, questions }: { slug: string; questions: Q
               </button>
             ))}
           </div>
-          {i > 0 && <button type="button" className="btn btn-link mt-6 !p-0" onClick={() => setI(i - 1)}>← Back</button>}
+          {i > 0 && <button type="button" className="btn btn-link mt-6 !p-0" onClick={() => setI(i - 1)}><Arrow dir="left" /> Back</button>}
         </fieldset>
       ) : (
         <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); setError(null); start(async () => {

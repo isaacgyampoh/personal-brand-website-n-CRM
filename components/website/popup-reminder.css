@@ -17,4 +17,10 @@
 .pp-reminder-eyebrow { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--highlight, #f3aa14); }
 .pp-reminder-title { font-family: var(--font-display, "Times New Roman"), serif; font-size: 1.1rem; line-height: 1.2; }
 .pp-reminder-meta { font-size: 0.72rem; color: rgb(255 255 255 / 0.78); }
+/* Phones: one slim line (title only) so it never covers a form or a button for long. */
+@media (max-width: 639px) {
+  .pp-reminder { left: .75rem; bottom: .75rem; max-width: calc(100vw - 1.5rem); padding: .55rem .9rem .6rem; }
+  .pp-reminder-eyebrow, .pp-reminder-meta { display: none; }
+  .pp-reminder-title { font-size: .95rem; }
+}
 @media (prefers-reduced-motion: reduce) { .pp-reminder { animation: none; transition: none; } }

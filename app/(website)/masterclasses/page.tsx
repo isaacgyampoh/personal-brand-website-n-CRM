@@ -21,7 +21,7 @@ export default async function MasterclassesPage() {
   const sets = await srcSetsFor(open.map((e) => e.flyerUrl || e.coverUrl).filter((u): u is string => Boolean(u))).catch(() => ({} as Record<string, string>));
   return (
     <>
-      <PageHeader eyebrow="Masterclasses" title="Learn in the *room*" intro="Live masterclasses, workshops and group programmes — online and in person. Register directly; seats and fees are always current." />
+      <PageHeader eyebrow="Masterclasses" title="Upcoming *masterclasses*" intro="Live masterclasses, workshops and group programmes, online and in person. Dates, fees and seats are kept up to date here." />
       <section className="site-container pb-24" aria-labelledby="upcoming">
         <h2 id="upcoming" className="sr-only">Open for registration</h2>
         {open.length ? (

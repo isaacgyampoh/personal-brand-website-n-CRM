@@ -1,3 +1,4 @@
+import { Arrow } from "@/components/website/arrow";
 import type { Metadata } from "next";
 import { getPublicAppearances } from "@/features/website/application/public-queries";
 import { getPublicSettings } from "@/lib/cache";
@@ -27,7 +28,7 @@ export default async function MediaPage() {
                     <span className="text-sm text-[var(--muted-ink)] md:col-span-2">{i.appearedOn ? new Date(i.appearedOn).toLocaleDateString("en-GB", { month: "short", year: "numeric" }) : ""}</span>
                     <span className="display-sm md:col-span-6">{i.title}</span>
                     <span className="md:col-span-3">{i.outlet}</span>
-                    {i.url && <span aria-hidden className="text-right md:col-span-1">↗</span>}
+                    {i.url && <span aria-hidden className="text-right md:col-span-1"><Arrow dir="up-right" /></span>}
                   </div>
                 );
                 return <li key={i.id}>{i.url ? <a href={i.url} target="_blank" rel="noopener noreferrer" className="block hover:text-[var(--brand-accent)]">{inner}</a> : inner}</li>;

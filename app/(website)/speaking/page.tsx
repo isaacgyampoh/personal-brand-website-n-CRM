@@ -23,7 +23,7 @@ export default async function SpeakingPage() {
   return (
     <>
       {/* The page always opens with a banner and its main heading, unless the Studio content starts with its own hero. */}
-      {(content?.content[0] as { type?: string } | undefined)?.type !== "Hero" && <PageHeader eyebrow="Speaking" title="On stage, in the *room*" intro="Keynotes, panels and workshops on LinkedIn visibility, personal branding and building authority online — tailored to your audience." />}
+      {(content?.content[0] as { type?: string } | undefined)?.type !== "Hero" && <PageHeader eyebrow="Speaking" title="Speaking and *training*" intro="Keynotes, panels and workshops on LinkedIn visibility and personal branding for universities, schools, businesses and professional communities." />}
       {content?.content.length ? <RenderBlocks blocks={content.content} /> : null}
       {topics.length > 0 && (
         <section className="site-container section-y-sm" aria-labelledby="topics">

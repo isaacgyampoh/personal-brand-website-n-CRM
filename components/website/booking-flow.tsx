@@ -1,4 +1,5 @@
 "use client";
+import { Arrow } from "./arrow";
 
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { bookingDaysAction, bookingSlotsAction, createBookingAction } from "@/features/website/presentation/public-actions";
@@ -91,9 +92,9 @@ export function BookingFlow(props: { serviceSlug: string; serviceName: string; p
         <div className="grid gap-10 md:grid-cols-[1.15fr_1fr]">
           <div>
             <div className="mb-4 flex items-center justify-between">
-              <button type="button" className="inline-flex size-11 items-center justify-center disabled:opacity-30" disabled={!canPrev} onClick={() => setMonth(({ y, m }) => (m === 1 ? { y: y - 1, m: 12 } : { y, m: m - 1 }))} aria-label="Previous month">←</button>
+              <button type="button" className="inline-flex size-11 items-center justify-center disabled:opacity-30" disabled={!canPrev} onClick={() => setMonth(({ y, m }) => (m === 1 ? { y: y - 1, m: 12 } : { y, m: m - 1 }))} aria-label="Previous month"><Arrow dir="left" /></button>
               <p className="font-display text-2xl" aria-live="polite">{monthLabel}</p>
-              <button type="button" className="inline-flex size-11 items-center justify-center" onClick={() => setMonth(({ y, m }) => (m === 12 ? { y: y + 1, m: 1 } : { y, m: m + 1 }))} aria-label="Next month">→</button>
+              <button type="button" className="inline-flex size-11 items-center justify-center" onClick={() => setMonth(({ y, m }) => (m === 12 ? { y: y + 1, m: 1 } : { y, m: m + 1 }))} aria-label="Next month"><Arrow /></button>
             </div>
             <div className="grid grid-cols-7 text-center text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-[var(--muted-ink)]" aria-hidden>
               {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => <span key={d} className="py-2">{d}</span>)}

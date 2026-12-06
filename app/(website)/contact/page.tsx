@@ -23,7 +23,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const type = TYPES.find((t) => t.key === sp.type)?.key ?? "contact";
   return (
     <>
-      <PageHeader eyebrow="Contact" title="Let's *talk*" intro="Coaching, corporate training, speaking or a partnership — choose the kind of enquiry and send a message. Every message is read personally." />
+      <PageHeader eyebrow="Contact" title="Contact *Esther*" intro="Coaching, corporate training, speaking or a partnership. Choose the kind of enquiry and send a message." />
       <div className="site-container ed-grid gap-y-16 pb-28">
         <aside className="col-span-12 space-y-12 md:col-span-4">
           <nav aria-label="Enquiry type">

@@ -85,15 +85,15 @@ to the preview copy only.
      trained. These are exactly as recorded in her profile.
   3. About.
   4. Her approach, set large on cream: "Clarity, consistency and strategic
-     networking — positioning professionals as thought leaders in their
-     fields." This is taken from her own long bio (Studio → Profile).
+     networking." This is taken from her own long bio (Studio → Profile).
   5. Services: all four, each linked to its booking or enquiry flow.
   6. Masterclasses: the 360 flyer, whole.
   7. Engagements.
   8. Photographs.
   9. Organisations.
   10. Reviews (hidden while there are none).
-  11. Closing call.
+  11. Closing call: "Work with Esther" (the same plain closing on About and
+      Portfolio).
 - "What are you looking for?" is hidden, not deleted, so it can be shown again
   in Studio.
 - **Photography:**

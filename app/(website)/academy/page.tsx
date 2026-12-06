@@ -9,7 +9,7 @@ export default async function AcademyPage() {
   const courses = (await getPublicCourses()).filter((c) => c.visibility === "public");
   return (
     <>
-      <PageHeader eyebrow="Academy" title="Learn at your *own pace*" intro="Self-paced programmes and recorded classes you can return to whenever you need them." />
+      <PageHeader eyebrow="Academy" title="Online *courses*" intro="Self-paced programmes and recorded classes you can return to whenever you need them." />
       {courses.length ? (
         <div className="site-container grid gap-x-10 gap-y-16 pb-28 md:grid-cols-2 lg:grid-cols-3">
           {courses.map((c) => <CourseCard key={c.id} c={c} />)}

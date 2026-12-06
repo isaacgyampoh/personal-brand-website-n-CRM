@@ -121,7 +121,7 @@ export const settingSchemas = {
       ]),
     footerNote: z.string().max(300).default(""),
     newsletterEyebrow: z.string().max(40).default("Newsletter"),
-    newsletterHeading: z.string().max(160).default("Notes on building a brand that *outlasts* the feed."),
+    newsletterHeading: z.string().max(160).default("Hear about the next *masterclass*"),
   }),
   announcement: z.object({
     enabled: z.boolean().default(false),

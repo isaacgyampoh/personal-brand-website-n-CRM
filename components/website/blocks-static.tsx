@@ -372,7 +372,7 @@ export function Logos(p: BlockProps<"Logos"> & Numbered) {
                 {i.logoUrl
                   ? <span className="flex flex-1 items-center justify-center"><Img src={i.logoUrl} alt="" className="h-[clamp(4.5rem,8vw,7rem)] w-[72%] object-contain opacity-85 grayscale transition duration-500 group-hover:opacity-100 group-hover:grayscale-0" /></span>
                   : <span className="flex flex-1 items-center justify-center px-3 text-center font-display text-xl">{i.name}</span>}
-                <span className="t-label block w-full truncate px-4 pb-3 text-left normal-case tracking-[0.02em]">{i.name}</span>
+                <span className="t-label block w-full px-4 pb-3 text-left normal-case leading-snug tracking-[0.02em]">{i.name}</span>
               </>
             );
             return (

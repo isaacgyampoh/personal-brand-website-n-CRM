@@ -57,6 +57,7 @@ async function main() {
       { label: "Newsletter", href: "/#newsletter" }, { label: "Contact", href: "/contact" },
     ],
     cta: { label: "Work with Esther", href: "/contact" },
+    newsletterHeading: "Hear about the next *masterclass*",
   }, actor);
   console.log("settings: square corners; navigation reordered; header button → /contact");
 
@@ -98,7 +99,7 @@ async function main() {
     type: "Statement",
     props: {
       ...(byType("Statement")?.props ?? { id: `Statement-${randomUUID()}` }),
-      statement: "Clarity, consistency and strategic networking — *positioning professionals as thought leaders* in their fields.",
+      statement: "Clarity, consistency and *strategic networking*.",
       attribution: "Esther's approach", tone: "surface",
     },
   };
@@ -108,9 +109,15 @@ async function main() {
     ...img("fz77cfaj81uk", "On a panel with a student"),
     ...img("z0lix9r_ehjd", "Stanbic Bank SB Incubator"),
     ...img("ot1w9jlco0yx", "Panel conversation"),
-    ...img("ruurrp0t3tbm", "Receiving a citation — Get Your Answers Consult"),
+    ...img("ruurrp0t3tbm", "Receiving a citation from Get Your Answers Consult"),
     ...img("h677fr8_c3o4", "With participants"),
   ];
+
+  // One plain closing call, shared by every page that ends with one.
+  const closing = {
+    eyebrow: "Next step", heading: "Work with *Esther*",
+    body: "Book one-to-one coaching, bring Esther in to train your team, or invite her to speak at your event.",
+  };
 
   const set: Record<string, (p: Record<string, unknown>) => Record<string, unknown>> = {
     Hero: (p) => ({
@@ -118,17 +125,20 @@ async function main() {
       statement: "Be seen for your *value*",
       eyebrow: s.brand.professionalTitle || p.eyebrow || "",
       headline: s.profile.fullName || s.brand.name, emphasis: "",
+      // Plain wording from her own short bio (Studio → Business profile).
+      body: "I help professionals, founders and organisations communicate their value and use LinkedIn to grow.",
+      badgeTitle: "Ranked No. 1 in Personal Branding & Thought Leadership, Ghana", badgeText: "Favikon, 2026",
       primaryCta: { label: "Work with Esther", href: "/contact" },
       secondaryCta: { label: "Upcoming masterclasses", href: "/masterclasses" },
     }),
     ImageText: (p) => ({ ...p, imageSide: "left", tone: "paper" }),
-    Services: (p) => ({ ...p, source: "all", limit: 6, tone: "paper", eyebrow: "Services", heading: "Ways to work *together*", intro: "One-to-one coaching for professionals and founders, and tailored training for teams and organisations." }),
-    Events: (p) => ({ ...p, tone: "ink", eyebrow: "Masterclasses", heading: "Learn with Esther *live*" }),
+    Services: (p) => ({ ...p, source: "all", limit: 6, tone: "paper", eyebrow: "Services", heading: "Coaching and *training*", intro: "One-to-one coaching for professionals and founders, and tailored training for teams and organisations." }),
+    Events: (p) => ({ ...p, tone: "ink", eyebrow: "Masterclasses", heading: "Upcoming *masterclasses*" }),
     Speaking: (p) => ({ ...p, tone: "paper" }),
-    Gallery: (p) => ({ ...p, layout: "feature", tone: "surface", eyebrow: "In the room", heading: "Classes, talks & *events*", images: gallery.length ? gallery : p.images }),
+    Gallery: (p) => ({ ...p, layout: "feature", tone: "surface", eyebrow: "Photographs", heading: "From recent *events*", images: gallery.length ? gallery : p.images }),
     Logos: (p) => ({ ...p, tone: "paper" }),
     Testimonials: (p) => ({ ...p, tone: "paper", eyebrow: "Kind words" }),
-    CallToAction: (p) => ({ ...p, tone: "ink", heading: "Let's build your *visibility*" }),
+    CallToAction: (p) => ({ ...p, ...closing, tone: "ink" }),
   };
 
   const visible: Block[] = [];
@@ -151,7 +161,7 @@ async function main() {
     const content = aboutDoc.content.map((b, i) => {
       if (b.type === "Hero" && i === 0) return { ...b, props: { ...b.props, variant: "banner", tone: "paper", ...(mic ? { imageUrl: mic.url, imageAlt: mic.alt } : {}) } };
       if (b.type === "Gallery") return { ...b, props: { ...b.props, layout: "row", tone: "surface", images: events.length ? events : b.props.images } };
-      if (b.type === "CallToAction") return { ...b, props: { ...b.props, tone: "ink" } };
+      if (b.type === "CallToAction") return { ...b, props: { ...b.props, ...closing, tone: "ink" } };
       return b;
     });
     await saveDraft(about.id, { root: aboutDoc.root ?? { props: {} }, content }, about.seo ?? {}, actor);
@@ -165,9 +175,11 @@ async function main() {
   const citation = find("ruurrp0t3tbm");
   if (portfolio && pDoc) {
     const content = pDoc.content.map((b, i) => {
-      if (b.type === "Hero" && i === 0) return { ...b, props: { ...b.props, variant: "banner", tone: "paper", ...(citation ? { imageUrl: citation.url, imageAlt: citation.alt } : {}) } };
+      if (b.type === "Hero" && i === 0) return { ...b, props: { ...b.props, variant: "banner", tone: "paper", ...(citation ? { imageUrl: citation.url, imageAlt: citation.alt } : {}),
+        ...(/moments from the work/.test(String(b.props.body ?? "")) ? { body: "Recognition, the organisations Esther has worked with, and photographs from her talks and classes." } : {}) } };
       if (b.type === "Stats") return { ...b, props: { ...stats.props, id: b.props.id } };
-      if (b.type === "Gallery") return { ...b, props: { ...b.props, layout: "feature", tone: "surface" } };
+      if (b.type === "Gallery") return { ...b, props: { ...b.props, layout: "feature", tone: "surface", heading: "From recent *events*" } };
+      if (b.type === "CallToAction") return { ...b, props: { ...b.props, ...closing, tone: "ink" } };
       return b;
     });
     await saveDraft(portfolio.id, { root: pDoc.root ?? { props: {} }, content }, portfolio.seo ?? {}, actor);
