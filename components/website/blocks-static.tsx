@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { preload } from "react-dom";
 import type { BlockProps } from "@/features/website-builder/domain/blocks";
-import { Emphasis, Paragraphs } from "./emphasis";
+import { Emphasis, Paragraphs, RisingWords } from "./emphasis";
 import { NewsletterForm } from "./newsletter-form";
 
 /**
@@ -162,11 +162,11 @@ export function Hero(p: BlockProps<"Hero"> & Numbered) {
           )}
         </div>
         <div className="relative" style={{ ["--clip-bottom" as string]: "calc(100% + var(--hs) * var(--overlap))" }}>
-          <p className="hero-ed__title" aria-hidden={statement === p.headline ? true : undefined}><Emphasis text={statement} /></p>
-          <div className="hero-ed__ink" aria-hidden><p className="hero-ed__title"><Emphasis text={statement} /></p></div>
+          <p className="hero-ed__title" aria-hidden={statement === p.headline ? true : undefined}><RisingWords text={statement} /></p>
+          <div className="hero-ed__ink" aria-hidden><p className="hero-ed__title"><RisingWords text={statement} /></p></div>
         </div>
         <div className="ed-grid mt-8 gap-y-10 md:mt-14">
-          <div className="col-span-12 text-center md:col-span-8 md:col-start-3 lg:col-span-6 lg:col-start-4">
+          <div className="hero-follow col-span-12 text-center md:col-span-8 md:col-start-3 lg:col-span-6 lg:col-start-4">
             <h1 className="font-display text-[clamp(1.45rem,2.1vw,2.1rem)] leading-tight">{p.headline}{p.emphasis && <> <em className="text-[var(--highlight)]">{p.emphasis}</em></>}</h1>
             {p.eyebrow && <p className="t-label mt-3">{p.eyebrow}</p>}
             {p.body && <p className="lede mx-auto mt-6 max-w-[36rem]">{p.body}</p>}
@@ -315,7 +315,7 @@ export function Stats(p: BlockProps<"Stats"> & Numbered) {
       <section className={`${toneClass(p.tone)} section-y`}>
         <div className="site-container ed-grid gap-y-10">
           <Marker n={p._n} text={p.eyebrow || "Recognition"} className="col-span-12" />
-          <p className="rise col-span-12 font-display text-[clamp(6rem,24vw,26rem)] leading-[.78] tracking-[-0.06em] md:col-span-7">{lead.value}</p>
+          <p className="rise col-span-12 font-display text-[clamp(6rem,24vw,26rem)] leading-[.78] tracking-[-0.06em] md:col-span-7"><span data-count>{lead.value}</span></p>
           <div className="rise col-span-12 md:col-span-5 md:self-end md:pb-[2vw]">
             <p className="display-md">{lead.label}</p>
             {lead.note && <p className="t-label mt-4">{lead.note}</p>}
@@ -326,7 +326,7 @@ export function Stats(p: BlockProps<"Stats"> & Numbered) {
               {rest.map((i, n) => (
                 <div key={n} className="rise grid grid-cols-[minmax(6.5rem,auto)_1fr] items-baseline gap-x-6 border-t border-[var(--line)] py-5 last:border-b md:grid-cols-[12rem_1fr_auto] md:py-6">
                   <dt className="sr-only">{i.label}</dt>
-                  <dd className="font-display text-[clamp(1.8rem,3vw,3rem)] leading-none tracking-[-0.02em]">{i.value}</dd>
+                  <dd className="font-display text-[clamp(1.8rem,3vw,3rem)] leading-none tracking-[-0.02em]"><span data-count>{i.value}</span></dd>
                   <dd className="text-[0.95rem]">{i.label}</dd>
                   {i.note && <dd className="t-label col-start-2 md:col-start-3">{i.note}</dd>}
                 </div>
@@ -345,7 +345,7 @@ export function Stats(p: BlockProps<"Stats"> & Numbered) {
           {items.map((i, n) => (
             <div key={n} className="rise border-b border-[var(--line)] py-8 pr-6 md:border-b-0 md:py-10">
               <dt className="sr-only">{i.label}</dt>
-              <dd className="font-display text-[clamp(2.6rem,5.5vw,5.6rem)] leading-none tracking-[-0.04em]">{i.value}</dd>
+              <dd className="font-display text-[clamp(2.6rem,5.5vw,5.6rem)] leading-none tracking-[-0.04em]"><span data-count>{i.value}</span></dd>
               <dd className="mt-5 text-[0.92rem]">{i.label}</dd>
               {i.note && <dd className="t-label mt-2">{i.note}</dd>}
             </div>

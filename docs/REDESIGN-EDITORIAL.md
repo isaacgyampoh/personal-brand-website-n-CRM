@@ -332,6 +332,35 @@ Lighthouse 12, mobile with simulated throttling, median of 5 runs (local):
   in the gitignored `.data/preview` folder. Production accounts are
   untouched.
 
+## Motion (December 2026)
+
+All motion works in every browser, including iPhone Safari. The previous scroll effects ran in
+Chrome only. Engine: `components/website/motion.ts`; styles: the "Motion" part of `app/theme.css`.
+
+- **Homepage hero:**
+  - the portrait settles from a gentle zoom;
+  - the gold frame opens out around it;
+  - the statement rises word by word;
+  - the name, title, intro and buttons follow.
+- **Scroll reveals:**
+  - sections fade and rise as they arrive, one after another;
+  - photographs open like a curtain, then settle;
+  - the social media rows wipe in from the left.
+- **Figures:** the recognition figures and follower counts count up to their exact published
+  text.
+- **Safety rules:**
+  - The script hides only content below the first screen, and only on its way to revealing it.
+    Without JavaScript, with "reduce motion" on, or for anything already on screen, content is
+    shown straight away. Nothing flashes, and the largest paint is not delayed.
+  - Text always ends fully opaque.
+  - Count-ups hold each figure's width, so nothing moves.
+- **Checks:**
+  - CLS 0.
+  - Lighthouse mobile medians unchanged: Home 94 (LCP 2.95 s), Contact 97, About 94.
+  - axe: 0 issues on 13 pages at 1440 and 390 px, before and after scrolling.
+  - e2e: 48/48 passed.
+  - WebKit (iPhone 14) over HTTPS: 36 reveals, none left hidden.
+
 ## Screenshots and comparisons
 
 These are stored outside the repository, in `.data/preview/screens/`

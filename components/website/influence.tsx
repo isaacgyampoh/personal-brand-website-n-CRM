@@ -37,7 +37,7 @@ export function InfluenceSection({ settings, n, eyebrow, heading, intro, tone = 
         <div className="ed-grid gap-y-12">
           {combined && (
             <div className="rise col-span-12 md:col-span-3">
-              <p className="font-display text-[clamp(3.2rem,7vw,6rem)] leading-[0.9] tracking-[-0.03em] text-[var(--figure)]">{combined.text}</p>
+              <p className="font-display text-[clamp(3.2rem,7vw,6rem)] leading-[0.9] tracking-[-0.03em] text-[var(--figure)]" data-count>{combined.text}</p>
               <p className="t-label mt-4">Combined followers</p>
               <p className="mt-2 max-w-[16rem] text-[0.8rem] leading-relaxed text-[var(--muted-ink)]">
                 Across {joinNames(combined.platforms)}, counted on each platform (not unique people).
@@ -48,7 +48,7 @@ export function InfluenceSection({ settings, n, eyebrow, heading, intro, tone = 
             {list.map((p) => {
               const [main, ...rest] = p.metrics;
               return (
-                <li key={p.platform}>
+                <li key={p.platform} className="draw">
                   <a href={p.href} target="_blank" rel="noopener noreferrer me"
                     className="index-row group grid grid-cols-[1.75rem_1fr_auto] items-center gap-x-4 gap-y-1 py-5 md:grid-cols-[2.25rem_1fr_minmax(9rem,auto)_5rem] md:py-6">
                     <BrandIcon name={p.platform} className="size-6 md:size-7" />
@@ -59,7 +59,7 @@ export function InfluenceSection({ settings, n, eyebrow, heading, intro, tone = 
                     <span className="text-right">
                       {main ? (
                         <>
-                          <span className="block font-display text-[clamp(1.6rem,3vw,2.4rem)] leading-none">{main.text}</span>
+                          <span className="block font-display text-[clamp(1.6rem,3vw,2.4rem)] leading-none" data-count>{main.text}</span>
                           <span className="t-label mt-1.5 block">{main.label}</span>
                           {rest.map((m) => <span key={m.key} className="mt-1 block text-[0.78rem] text-[var(--muted-ink)]">{m.text} {m.label}</span>)}
                         </>

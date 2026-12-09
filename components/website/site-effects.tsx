@@ -2,11 +2,15 @@
 
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect } from "react";
+import { startMotion } from "./motion";
 
-/** Privacy-respecting, cookieless page-view beacon. (Section motion is pure CSS: app/theme.css.) */
+/** Privacy-respecting, cookieless page-view beacon, and the scroll reveals (./motion.ts). */
 function Effects() {
   const pathname = usePathname();
   const search = useSearchParams();
+
+  // Re-run on every page (client navigations render new sections).
+  useEffect(() => startMotion(), [pathname]);
 
   useEffect(() => {
     const nav = navigator as Navigator & { globalPrivacyControl?: boolean };

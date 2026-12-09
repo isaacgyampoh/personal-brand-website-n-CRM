@@ -12,6 +12,23 @@ export function Emphasis({ text }: { text: string }) {
   );
 }
 
+/**
+ * Like <Emphasis>, but each word sits in its own mask so it can rise into place (hero statement).
+ * Spaces stay real text, so the line wraps and reads exactly as before.
+ */
+export function RisingWords({ text }: { text: string }) {
+  let i = 0;
+  const words = (t: string) => t.split(/(\s+)/).map((w, k) =>
+    /^\s+$/.test(w) || !w ? <Fragment key={k}>{w}</Fragment> : <span key={k} className="hw"><span style={{ ["--i" as string]: i++ }}>{w}</span></span>);
+  return (
+    <>
+      {text.split(/(\*[^*]+\*)/g).map((p, k) =>
+        p.startsWith("*") && p.endsWith("*") && p.length > 2 ? <em key={k}>{words(p.slice(1, -1))}</em> : <Fragment key={k}>{words(p)}</Fragment>,
+      )}
+    </>
+  );
+}
+
 /** Splits text into paragraphs on blank lines. */
 export function Paragraphs({ text, className }: { text: string; className?: string }) {
   return (
